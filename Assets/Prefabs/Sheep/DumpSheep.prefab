@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7893862820760881029}
+  - component: {fileID: 9069547732638985596}
   m_Layer: 0
   m_Name: DumpSheep
   m_TagString: Untagged
@@ -34,6 +35,28 @@ Transform:
   - {fileID: 81169124755626550}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &9069547732638985596
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5269138220977548256}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 81ecd05db3fb3e947a12bdffc907c0b8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1589639725945988072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -116,9 +139,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7893862820760881029}
     m_Modifications:
+    - target: {fileID: -8705750936366302153, guid: a858de881daf6ca41ada169504de5571, type: 3}
+      propertyPath: m_Name
+      value: eye
+      objectReference: {fileID: 0}
     - target: {fileID: -8653719598885068355, guid: a858de881daf6ca41ada169504de5571, type: 3}
       propertyPath: m_Name
-      value: Face_02
+      value: Face
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: a858de881daf6ca41ada169504de5571, type: 3}
       propertyPath: m_LocalPosition.x
@@ -164,9 +191,21 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 14
       objectReference: {fileID: 0}
+    - target: {fileID: -4306939716131016577, guid: a858de881daf6ca41ada169504de5571, type: 3}
+      propertyPath: m_Name
+      value: eye_w
+      objectReference: {fileID: 0}
     - target: {fileID: -2660274661319661030, guid: a858de881daf6ca41ada169504de5571, type: 3}
       propertyPath: m_SortingOrder
       value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -294557710306383311, guid: a858de881daf6ca41ada169504de5571, type: 3}
+      propertyPath: m_Name
+      value: face
+      objectReference: {fileID: 0}
+    - target: {fileID: 3103601674592111360, guid: a858de881daf6ca41ada169504de5571, type: 3}
+      propertyPath: m_Name
+      value: nose
       objectReference: {fileID: 0}
     - target: {fileID: 4271708713155209115, guid: a858de881daf6ca41ada169504de5571, type: 3}
       propertyPath: m_SortingOrder

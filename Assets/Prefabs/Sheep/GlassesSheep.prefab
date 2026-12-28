@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5106982738615880375}
+  - component: {fileID: 3680138060659470064}
   m_Layer: 0
   m_Name: GlassesSheep
   m_TagString: Untagged
@@ -34,6 +35,28 @@ Transform:
   - {fileID: 5257007195383898485}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &3680138060659470064
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8371272670257287722}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 81ecd05db3fb3e947a12bdffc907c0b8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1684732151742801708
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44,11 +67,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8653719598885068355, guid: acc89cf0e6db038409f4e12a61b3b0e0, type: 3}
       propertyPath: m_Name
-      value: Face_03
+      value: Face
       objectReference: {fileID: 0}
     - target: {fileID: -8647080097497132772, guid: acc89cf0e6db038409f4e12a61b3b0e0, type: 3}
       propertyPath: m_SortingOrder
       value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: -8035418209773973089, guid: acc89cf0e6db038409f4e12a61b3b0e0, type: 3}
+      propertyPath: m_Name
+      value: nose
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: acc89cf0e6db038409f4e12a61b3b0e0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -101,6 +128,18 @@ PrefabInstance:
     - target: {fileID: -1834378858529022103, guid: acc89cf0e6db038409f4e12a61b3b0e0, type: 3}
       propertyPath: m_SortingOrder
       value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306122249032086124, guid: acc89cf0e6db038409f4e12a61b3b0e0, type: 3}
+      propertyPath: m_Name
+      value: eye
+      objectReference: {fileID: 0}
+    - target: {fileID: 4730627882439247261, guid: acc89cf0e6db038409f4e12a61b3b0e0, type: 3}
+      propertyPath: m_Name
+      value: eye_w
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724999087194883862, guid: acc89cf0e6db038409f4e12a61b3b0e0, type: 3}
+      propertyPath: m_Name
+      value: face
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
