@@ -1160,6 +1160,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sketch
       objectReference: {fileID: 0}
+    - target: {fileID: 5328045949397424543, guid: 69741b64fb809194c845584ef73b3023, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8118815872013820467, guid: 69741b64fb809194c845584ef73b3023, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1284,6 +1288,10 @@ PrefabInstance:
     - target: {fileID: 7653215275994694735, guid: 2c3e801516f05f14e875441127abaa5f, type: 3}
       propertyPath: m_Name
       value: Sheep
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653215275994694735, guid: 2c3e801516f05f14e875441127abaa5f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
