@@ -16,6 +16,6 @@ public class SimilarityDisplay : MonoBehaviour
     public void Show(float percent)
     {
         if (label != null)
-            label.text = "유사도: " + percent.ToString("0") + "%";
+            label.text = "smiliar: " + percent.ToString("0") + "%";
     }
 }

@@ -12,6 +12,69 @@ public static class SpriteCutUtility
         public float t;
     }
 
+    public static bool PointInPolygon(Vector2 point, IList<Vector2> polygon)
+    {
+        if (polygon == null || polygon.Count < 3)
+            return false;
+
+        bool inside = false;
+        int count = polygon.Count;
+
+        for (int i = 0, j = count - 1; i < count; j = i++)
+        {
+            Vector2 a = polygon[i];
+            Vector2 b = polygon[j];
+
+            bool crosses = (a.y > point.y) != (b.y > point.y);
+            if (!crosses)
+                continue;
+
+            float x = (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x;
+            if (point.x < x)
+                inside = !inside;
+        }
+
+        return inside;
+    }
+
+    public static bool PointTouchesPolygon(Vector2 point, IList<Vector2> polygon, float radius)
+    {
+        if (polygon == null || polygon.Count < 3)
+            return false;
+
+        if (PointInPolygon(point, polygon))
+            return true;
+
+        for (int i = 0; i < polygon.Count; i++)
+        {
+            Vector2 a = polygon[i];
+            Vector2 b = polygon[(i + 1) % polygon.Count];
+            if (DistancePointToSegment(point, a, b) <= radius)
+                return true;
+        }
+
+        return false;
+    }
+
+    public static bool SegmentHitsPolygon(Vector2 start, Vector2 end, IList<Vector2> polygon, float radius)
+    {
+        if (polygon == null || polygon.Count < 3)
+            return false;
+
+        if (PointTouchesPolygon(start, polygon, radius) || PointTouchesPolygon(end, polygon, radius))
+            return true;
+
+        for (int i = 0; i < polygon.Count; i++)
+        {
+            Vector2 a = polygon[i];
+            Vector2 b = polygon[(i + 1) % polygon.Count];
+            if (TryIntersect(start, end, a, b, out _, out _))
+                return true;
+        }
+
+        return false;
+    }
+
     public static List<Vector2> GetWorldOutline(SpriteRenderer renderer)
     {
         Sprite sprite = renderer.sprite;
