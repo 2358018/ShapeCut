@@ -1,0 +1,611 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class CutCursor : MonoBehaviour
+{
+    public enum ControlScheme
+    {
+        Wasd,
+        ArrowKeys
+    }
+
+    public float moveSpeed = 5f;
+    [Tooltip("시작할 때 나아가는 방향. 이 반대 방향으로는 갈 수 없습니다.")]
+    public Vector2 startDirection = Vector2.down;
+    Vector2 moveDirection;
+    public float pointSpacing = 0.05f;
+    public float touchRadius = 0.08f;
+    public ControlScheme controls = ControlScheme.Wasd;
+    public Color cursorColor = Color.yellow;
+    [Tooltip("자르는 선의 두께")]
+    public float lineWidth = 0.04f;
+    [Tooltip("잘린 면 아웃라인 두께 (그림 기준 px)")]
+    public float cutOutlinePixels = 5f;
+    public Color cutOutlineColor = Color.black;
+    public SpriteRenderer sketch;
+    [Tooltip("중심 띠로 인정할 여유값 (0.01 = 1px)")]
+    public float stripTolerance = 0.01f;
+    [Header("가위 모양")]
+    public GameObject scissorsPrefab;
+    [Tooltip("가위 크기")]
+    public float scissorsScale = 0.2f;
+    [Tooltip("프리팹 중심에서 날 끝까지의 거리")]
+    public Vector2 scissorsTip = new Vector2(0f, 2.9f);
+    [Tooltip("1초에 회전하는 각도. 클수록 빨리 돕니다.")]
+    public float turnSpeed = 720f;
+    // 가위 손잡이 레이어 이름에 들어 있는 글자 (PSD: "레이어 1 복사", "레이어 2 복사 2")
+    const string HandleLayerKeyword = "복사";
+
+    readonly List<SpriteRenderer> handleRenderers = new List<SpriteRenderer>();
+    Transform scissorsPivot;
+    float targetAngle;
+    readonly List<Vector2> path = new List<Vector2>();
+    LineRenderer line;
+    bool cutting;
+    Vector2 previousPosition;
+    SceneDivider divider;
+    float allowedSide;
+    CircleCollider2D cursorCollider;
+
+    void Awake()
+    {
+        line = gameObject.AddComponent<LineRenderer>();
+        line.positionCount = 0;
+        line.startWidth = lineWidth;
+        line.endWidth = lineWidth;
+        line.useWorldSpace = true;
+        line.material = new Material(Shader.Find("Sprites/Default"));
+        line.startColor = cursorColor;
+        line.endColor = cursorColor;
+        line.sortingOrder = 10;
+
+        previousPosition = transform.position;
+        CreateCursorVisual();
+        moveDirection = startDirection.normalized;
+        targetAngle = Vector2.SignedAngle(Vector2.up, moveDirection);
+        if (scissorsPivot != null)
+            scissorsPivot.localRotation = Quaternion.Euler(0f, 0f, targetAngle);
+        cursorCollider = GetComponent<CircleCollider2D>();
+        divider = FindFirstObjectByType<SceneDivider>();
+        if (divider != null)
+            allowedSide = divider.GetSide(transform.position);
+    }
+
+    void Update()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+            return;
+        
+        Vector3 beforeMove = transform.position;
+        UpdateMoveDirection(ReadMoveInput(keyboard));
+        transform.position += (Vector3)(moveDirection * moveSpeed * Time.deltaTime);
+        KeepInsideScreen();
+        RotateScissors(moveDirection);
+        // 가운데 선을 넘지 못하게, 자기 쪽 경계로만 밀어냅니다.
+        if (divider != null)
+        {
+            Vector2 clamped = divider.ClampToSide(transform.position, allowedSide, GetCenterMargin());
+            transform.position = new Vector3(clamped.x, clamped.y, transform.position.z);
+        }
+
+        Vector2 current = transform.position;
+        bool touchingNow = IsTouchingCuttable(current);
+        bool crossed = SegmentHitsCuttable(previousPosition, current);
+
+        // 스프라이트에 닿거나 가로지르면 자르기를 시작합니다.
+        if (!cutting && (touchingNow || crossed))
+            BeginCut(previousPosition);
+
+        if (cutting)
+            RecordPoint();
+
+        // 스프라이트 밖으로 나가면 자르기를 끝냅니다.
+        if (cutting && !touchingNow)
+            EndCut();
+
+        previousPosition = current;
+    }
+     
+    // 커서 중심이 가운데 선에 가장 가까이 갈 수 있는 거리
+    float GetCenterMargin()
+    {
+        float cursorRadius = cursorCollider != null ? cursorCollider.radius : 0f;
+        return cursorRadius + divider.lineWidth * 0.5f;
+    }
+
+    // 조각의 모든 점이 중심축 근처에 있으면, 더 자를 수 없는 띠입니다.
+    bool IsCenterStrip(List<Vector2> piece)
+    {
+        if (divider == null || piece == null)
+            return false;
+
+        float limit = GetCenterMargin() + stripTolerance;
+        foreach (Vector2 point in piece)
+        {
+            if (Mathf.Abs(divider.GetSide(point)) > limit)
+                return false;
+        }
+
+        return true;
+    }
+    // 키를 누르면 방향을 바꿉니다. 안 누르면 가던 방향을 유지합니다.
+    void UpdateMoveDirection(Vector2 input)
+    {
+        // 시작 방향의 반대쪽으로 가려는 만큼은 지웁니다.
+        Vector2 forward = startDirection.normalized;
+        float along = Vector2.Dot(input, forward);
+        if (along < 0f)
+            input -= forward * along;
+
+        if (input.sqrMagnitude > 0.0001f)
+            moveDirection = input.normalized;
+    }
+    // 자동으로 움직이므로 화면 밖으로 나가지 않게 막습니다.
+    void KeepInsideScreen()
+    {
+        Camera cam = Camera.main;
+        if (cam == null)
+            return;
+
+        float halfHeight = cam.orthographicSize;
+        float halfWidth = halfHeight * cam.aspect;
+        Vector3 center = cam.transform.position;
+        Vector3 position = transform.position;
+        position.x = Mathf.Clamp(position.x, center.x - halfWidth, center.x + halfWidth);
+        position.y = Mathf.Clamp(position.y, center.y - halfHeight, center.y + halfHeight);
+        transform.position = position;
+    }
+    Vector2 ReadMoveInput(Keyboard keyboard)
+    {
+        Vector2 input = Vector2.zero;
+
+        if (controls == ControlScheme.Wasd)
+        {
+            if (keyboard.wKey.isPressed) input.y += 1f;
+            if (keyboard.sKey.isPressed) input.y -= 1f;
+            if (keyboard.aKey.isPressed) input.x -= 1f;
+            if (keyboard.dKey.isPressed) input.x += 1f;
+        }
+        else
+        {
+            if (keyboard.upArrowKey.isPressed) input.y += 1f;
+            if (keyboard.downArrowKey.isPressed) input.y -= 1f;
+            if (keyboard.leftArrowKey.isPressed) input.x -= 1f;
+            if (keyboard.rightArrowKey.isPressed) input.x += 1f;
+        }
+
+        return input;
+    }
+    
+    bool IsTouchingCuttable(Vector2 point)
+    {
+        Cuttable[] targets = FindObjectsByType<Cuttable>(FindObjectsSortMode.None);
+        foreach (Cuttable target in targets)
+        {
+            if (!TryGetOutlines(target, out List<List<Vector2>> outlines))
+                continue;
+
+            if (SpriteCutUtility.PointTouchesAnyOutline(point, outlines, touchRadius))
+                return true;
+        }
+
+        return false;
+    }
+
+    bool SegmentHitsCuttable(Vector2 start, Vector2 end)
+    {
+        Cuttable[] targets = FindObjectsByType<Cuttable>(FindObjectsSortMode.None);
+        foreach (Cuttable target in targets)
+        {
+            if (!TryGetOutlines(target, out List<List<Vector2>> outlines))
+                continue;
+
+            if (SpriteCutUtility.SegmentHitsAnyOutline(start, end, outlines, touchRadius))
+                return true;
+        }
+
+        return false;
+    }
+
+    bool TryGetOutlines(Cuttable target, out List<List<Vector2>> outlines)
+    {
+        outlines = null;
+        if (target == null || target.cut || target.AlreadyCutBy(controls))
+            return false;
+
+        SpriteRenderer renderer = target.GetComponent<SpriteRenderer>();
+        if (renderer == null || renderer.sprite == null)
+            return false;
+
+        outlines = SpriteCutUtility.GetWorldOutlines(renderer);
+        return outlines != null && outlines.Count > 0;
+    }
+
+    void BeginCut(Vector2 start)
+    {
+        cutting = true;
+        path.Clear();
+        path.Add(start);
+        DrawPath();
+    }
+
+    void RecordPoint()
+    {
+        Vector2 current = transform.position;
+        if (path.Count > 0 && (current - path[path.Count - 1]).sqrMagnitude < pointSpacing * pointSpacing)
+            return;
+
+        path.Add(current);
+        DrawPath();
+    }
+
+    void EndCut()
+    {
+        if (!cutting)
+            return;
+
+        cutting = false;
+        RecordPoint();
+
+        bool waitingForOtherCursor = false;
+        if (path.Count >= 2)
+            waitingForOtherCursor = TryRegisterCuts();
+
+        path.Clear();
+
+        // 다른 커서를 기다리는 동안에는 먼저 그은 선을 남겨 둡니다.
+        if (!waitingForOtherCursor)
+            line.positionCount = 0;
+    }
+
+        bool TryRegisterCuts()
+    {
+        bool registeredAny = false;
+        bool performedAny = false;
+        var readyTargets = new List<Cuttable>();
+
+        Cuttable[] targets = FindObjectsByType<Cuttable>(FindObjectsSortMode.None);
+        foreach (Cuttable target in targets)
+        {
+            if (target == null || target.cut || target.AlreadyCutBy(controls))
+                continue;
+
+            // 같은 커서 선이라도, 그림마다 외곽선이 다르므로 따로 검사합니다.
+            if (!CanCut(target, path))
+            {
+                Debug.Log(target.name + " 은(는) 이번 선으로 잘리지 않습니다.");
+                continue;
+            }
+
+            target.SaveCut(controls, path);
+            registeredAny = true;
+            Debug.Log(target.name + " 에 이번 커서 선을 저장했습니다.");
+
+            if (target.BothCutsReady)
+                readyTargets.Add(target);
+        }
+
+        // 준비된 그림이 있으면 한 번의 동작으로 모두 자릅니다.
+        List<Vector2> similarityPiece = null;
+        float bestArea = -1f;
+
+        foreach (Cuttable target in readyTargets)
+        {
+            List<Vector2> kept = PerformCombinedCut(target);
+            performedAny = true;
+
+            if (kept == null || kept.Count < 3)
+                continue;
+
+            float area = Mathf.Abs(GetArea(kept));
+            if (area > bestArea)
+            {
+                bestArea = area;
+                similarityPiece = kept;
+            }
+        }
+
+        if (performedAny)
+        {
+            if (similarityPiece != null)
+                ShowSimilarity(similarityPiece);
+            else if (SimilarityDisplay.Instance != null)
+                SimilarityDisplay.Instance.Show(0f);
+
+            ClearAllCutLines();
+        }
+
+        return registeredAny && !performedAny;
+    }
+
+    bool CanCut(Cuttable target, List<Vector2> cutLine)
+    {
+        SpriteRenderer renderer = target.GetComponent<SpriteRenderer>();
+        if (renderer == null || renderer.sprite == null)
+            return false;
+
+        List<Vector2> outline = SpriteCutUtility.GetWorldOutline(renderer);
+        if (!SpriteCutUtility.TryGetCutPath(cutLine, outline, out List<Vector2> cutPath))
+            return false;
+
+        return SpriteCutUtility.SplitAlongPath(outline, cutPath, out _, out _);
+    }
+
+    List<Vector2> PerformCombinedCut(Cuttable target)
+    {
+        SpriteRenderer renderer = target.GetComponent<SpriteRenderer>();
+        if (renderer == null || renderer.sprite == null)
+            return null;
+
+        // 이 그림만의 외곽선으로 자릅니다.
+        List<Vector2> outline = SpriteCutUtility.GetWorldOutline(renderer);
+
+        // 1) WASD 커서로 자른 뒤, 왼쪽 조각을 끕니다.
+        if (!TrySplit(outline, target.wasdPath, out List<Vector2> firstA, out List<Vector2> firstB))
+            return null;
+
+        ChoosePieces(firstA, firstB, false, out List<Vector2> afterWasd, out List<Vector2> leftDiscard);
+
+        // 2) 방향키 커서로 남은 조각을 자른 뒤, 오른쪽 조각을 끕니다.
+        List<Vector2> kept = afterWasd;
+        List<Vector2> rightDiscard = null;
+        if (TrySplit(afterWasd, target.arrowPath, out List<Vector2> secondA, out List<Vector2> secondB))
+            ChoosePieces(secondA, secondB, true, out kept, out rightDiscard);
+
+        target.cut = true;
+
+        GameObject leftPiece = CreatePiece(target.gameObject, renderer, leftDiscard, "Left");
+        leftPiece.SetActive(false);
+
+        if (rightDiscard != null)
+        {
+            GameObject rightPiece = CreatePiece(target.gameObject, renderer, rightDiscard, "Right");
+            rightPiece.SetActive(false);
+        }
+
+        // 중심축의 얇은 띠만 남았다면 조각을 만들지 않고 모두 지웁니다.
+        bool removeAll = IsCenterStrip(kept);
+        if (!removeAll)
+        {
+            GameObject keptPiece = CreatePiece(target.gameObject, renderer, kept, "Kept");
+            AddCutOutline(keptPiece, renderer, kept, outline);
+        }
+
+        Destroy(target.gameObject);
+        return removeAll ? null : kept;
+    }
+
+    bool TrySplit(List<Vector2> outline, List<Vector2> cutLine, out List<Vector2> pieceA, out List<Vector2> pieceB)
+    {
+        pieceA = null;
+        pieceB = null;
+        if (cutLine == null)
+            return false;
+
+        if (!SpriteCutUtility.TryGetCutPath(cutLine, outline, out List<Vector2> cutPath))
+            return false;
+
+        return SpriteCutUtility.SplitAlongPath(outline, cutPath, out pieceA, out pieceB);
+    }
+
+    void ChoosePieces(
+        List<Vector2> pieceA,
+        List<Vector2> pieceB,
+        bool hideRight,
+        out List<Vector2> kept,
+        out List<Vector2> discarded)
+    {
+        Vector2 centerA = GetCenter(pieceA);
+        Vector2 centerB = GetCenter(pieceB);
+        List<Vector2> left = centerA.x <= centerB.x ? pieceA : pieceB;
+        List<Vector2> right = centerA.x <= centerB.x ? pieceB : pieceA;
+
+        if (hideRight)
+        {
+            kept = left;
+            discarded = right;
+        }
+        else
+        {
+            kept = right;
+            discarded = left;
+        }
+    }
+
+    void ClearAllCutLines()
+    {
+        CutCursor[] cursors = FindObjectsByType<CutCursor>(FindObjectsSortMode.None);
+        foreach (CutCursor cursor in cursors)
+            cursor.ClearCutLine();
+    }
+
+    public void ClearCutLine()
+    {
+        path.Clear();
+        if (line != null)
+            line.positionCount = 0;
+    }
+    float GetArea(List<Vector2> polygon)
+    {
+        float area = 0f;
+        for (int i = 0; i < polygon.Count; i++)
+        {
+            Vector2 a = polygon[i];
+            Vector2 b = polygon[(i + 1) % polygon.Count];
+            area += a.x * b.y - b.x * a.y;
+        }
+        return area * 0.5f;
+    }
+    Vector2 GetCenter(List<Vector2> polygon)
+    {
+        Vector2 sum = Vector2.zero;
+        foreach (Vector2 point in polygon)
+            sum += point;
+        return sum / polygon.Count;
+    }
+    GameObject CreatePiece(GameObject source, SpriteRenderer renderer, List<Vector2> polygon, string suffix)
+    {
+        var piece = new GameObject(source.name + "_" + suffix);
+        piece.transform.SetPositionAndRotation(source.transform.position, source.transform.rotation);
+        piece.transform.localScale = source.transform.lossyScale;
+
+        var filter = piece.AddComponent<MeshFilter>();
+        filter.sharedMesh = SpriteCutUtility.BuildMesh(polygon, renderer);
+
+        var meshRenderer = piece.AddComponent<MeshRenderer>();
+        meshRenderer.sharedMaterial = renderer.sharedMaterial;
+        meshRenderer.sortingLayerID = renderer.sortingLayerID;
+        meshRenderer.sortingOrder = renderer.sortingOrder;
+
+        var block = new MaterialPropertyBlock();
+        renderer.GetPropertyBlock(block);
+        block.SetTexture("_MainTex", renderer.sprite.texture);
+        meshRenderer.SetPropertyBlock(block);
+        return piece;
+    }
+    // 잘린 면을 따라 아웃라인을 그립니다.
+    void AddCutOutline(GameObject piece, SpriteRenderer renderer, List<Vector2> polygon, List<Vector2> originalOutline)
+    {
+        // 그림의 1px이 게임 화면에서 차지하는 크기
+        float pixelSize = Mathf.Abs(renderer.transform.lossyScale.x) / renderer.sprite.pixelsPerUnit;
+        float width = cutOutlinePixels * pixelSize;
+        if (width <= 0f)
+            return;
+
+        foreach (List<Vector2> edge in SpriteCutUtility.GetCutEdges(polygon, originalOutline))
+        {
+            // 조각보다 아주 조금 앞에 놓습니다.
+            var outlineObject = new GameObject("CutOutline");
+            outlineObject.transform.position = new Vector3(0f, 0f, piece.transform.position.z - 0.01f);
+            outlineObject.transform.SetParent(piece.transform, true);
+
+            var outlineLine = outlineObject.AddComponent<LineRenderer>();
+            outlineLine.useWorldSpace = false;
+            outlineLine.material = new Material(Shader.Find("Sprites/Default"));
+            outlineLine.startColor = cutOutlineColor;
+            outlineLine.endColor = cutOutlineColor;
+            outlineLine.startWidth = width;
+            outlineLine.endWidth = width;
+            outlineLine.numCornerVertices = 4;
+            outlineLine.numCapVertices = 4;
+            outlineLine.sortingLayerID = renderer.sortingLayerID;
+            outlineLine.sortingOrder = renderer.sortingOrder;
+
+            outlineLine.positionCount = edge.Count;
+            for (int i = 0; i < edge.Count; i++)
+                outlineLine.SetPosition(i, edge[i]);
+        }
+    }
+
+    void DrawPath()
+    {   
+        line.positionCount = path.Count;
+        for (int i = 0; i < path.Count; i++)
+            line.SetPosition(i, path[i]);
+    }
+
+        void CreateCursorVisual()
+    {
+        // 가위가 연결되지 않았으면 예전처럼 점을 보여 줍니다.
+        if (scissorsPrefab == null)
+        {
+            CreateDotVisual();
+            return;
+        }
+
+        // 회전의 중심이 되는 빈 오브젝트 (커서 위치 = 날 끝)
+        scissorsPivot = new GameObject("ScissorsPivot").transform;
+        scissorsPivot.SetParent(transform, false);
+
+        // 가위를 만들고, 날 끝이 회전 중심에 오도록 옮깁니다.
+        GameObject scissors = Instantiate(scissorsPrefab, scissorsPivot);
+        scissors.transform.localRotation = Quaternion.identity;
+        scissors.transform.localScale = Vector3.one * scissorsScale;
+        scissors.transform.localPosition = -(Vector3)scissorsTip * scissorsScale;
+
+        // 가위 전체를 양과 자르는 선보다 앞에 그립니다.
+        var group = scissors.AddComponent<UnityEngine.Rendering.SortingGroup>();
+        group.sortingOrder = 11;
+
+        // 손잡이만 골라 두었다가 cursorColor로 칠합니다. (날은 원래 색 유지)
+        foreach (SpriteRenderer part in scissors.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (part.name.Contains(HandleLayerKeyword))
+                handleRenderers.Add(part);
+        }
+
+        if (handleRenderers.Count == 0)
+            Debug.LogWarning("이름에 '" + HandleLayerKeyword + "'가 들어간 가위 손잡이를 찾지 못했습니다.");
+
+        ApplyCursorColor();
+    }
+
+    // 가위 손잡이와 자르는 선에 cursorColor를 적용합니다.
+    void ApplyCursorColor()
+    {
+        foreach (SpriteRenderer handle in handleRenderers)
+        {
+            if (handle != null)
+                handle.color = cursorColor;
+        }
+
+        if (line != null)
+        {
+            line.startColor = cursorColor;
+            line.endColor = cursorColor;
+        }
+    }
+
+    // 플레이 중에 인스펙터에서 색을 바꿔도 바로 반영합니다.
+    void OnValidate()
+    {
+        if (Application.isPlaying)
+            ApplyCursorColor();
+    }
+
+    void RotateScissors(Vector2 input)
+    {
+        if (scissorsPivot == null)
+            return;
+
+        // 키를 누르고 있을 때만 방향을 바꾸고, 멈추면 마지막 방향을 유지합니다.
+        if (input.sqrMagnitude > 0f)
+            targetAngle = Vector2.SignedAngle(Vector2.up, input);
+
+        float angle = Mathf.MoveTowardsAngle(
+            scissorsPivot.localEulerAngles.z, targetAngle, turnSpeed * Time.deltaTime);
+        scissorsPivot.localRotation = Quaternion.Euler(0f, 0f, angle);
+    }
+
+    void CreateDotVisual()
+    {
+        var visual = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        visual.name = "CursorVisual";
+        visual.transform.SetParent(transform, false);
+        visual.transform.localScale = Vector3.one * 0.15f;
+        Destroy(visual.GetComponent<Collider>());
+
+        var renderer = visual.GetComponent<MeshRenderer>();
+        renderer.sharedMaterial = new Material(Shader.Find("Sprites/Default"));
+        renderer.sharedMaterial.color = cursorColor;
+        renderer.sortingOrder = 11;
+    }
+    void ShowSimilarity(List<Vector2> keptPiece)
+    {
+        if (sketch == null)
+        {
+            Debug.LogWarning("밑그림(sketch)이 비어 있습니다.");
+            return;
+        }
+
+        List<Vector2> sketchOutline = SpriteCutUtility.GetWorldOutline(sketch);
+        float percent = ShapeSimilarity.Compare(keptPiece, sketchOutline);
+
+        if (SimilarityDisplay.Instance != null)
+            SimilarityDisplay.Instance.Show(percent);
+
+        Debug.Log("유사도: " + percent.ToString("0.0") + "%");
+    }
+}

@@ -75,16 +75,89 @@ public static class SpriteCutUtility
         return false;
     }
 
-    public static List<Vector2> GetWorldOutline(SpriteRenderer renderer)
+        public static bool PointTouchesAnyOutline(
+        Vector2 point,
+        List<List<Vector2>> outlines,
+        float radius)
     {
+        if (outlines == null)
+            return false;
+
+        foreach (List<Vector2> outline in outlines)
+        {
+            if (PointTouchesPolygon(point, outline, radius))
+                return true;
+        }
+
+        return false;
+    }
+
+    public static bool SegmentHitsAnyOutline(
+        Vector2 start,
+        Vector2 end,
+        List<List<Vector2>> outlines,
+        float radius)
+    {
+        if (outlines == null)
+            return false;
+
+        foreach (List<Vector2> outline in outlines)
+        {
+            if (SegmentHitsPolygon(start, end, outline, radius))
+                return true;
+        }
+
+        return false;
+    }
+
+    public static List<List<Vector2>> GetWorldOutlines(SpriteRenderer renderer)
+    {
+        var outlines = new List<List<Vector2>>();
+        if (renderer == null || renderer.sprite == null)
+            return outlines;
+
         Sprite sprite = renderer.sprite;
+        int shapeCount = sprite.GetPhysicsShapeCount();
         var localPoints = new List<Vector2>();
 
-        if (sprite.GetPhysicsShapeCount() > 0)
-            sprite.GetPhysicsShape(0, localPoints);
-        else
-            localPoints.AddRange(sprite.vertices);
+        for (int shape = 0; shape < shapeCount; shape++)
+        {
+            localPoints.Clear();
+            sprite.GetPhysicsShape(shape, localPoints);
+            if (localPoints.Count < 3)
+                continue;
 
+            outlines.Add(ToWorldPoints(renderer, localPoints));
+        }
+
+        return outlines;
+    }
+
+    public static List<Vector2> GetWorldOutline(SpriteRenderer renderer)
+    {
+        List<List<Vector2>> outlines = GetWorldOutlines(renderer);
+        if (outlines.Count == 0)
+            return new List<Vector2>();
+
+        // 자르기는 가장 바깥의 큰 외곽선 하나를 사용합니다.
+        List<Vector2> best = outlines[0];
+        float bestArea = Mathf.Abs(SignedArea(best));
+
+        for (int i = 1; i < outlines.Count; i++)
+        {
+            float area = Mathf.Abs(SignedArea(outlines[i]));
+            if (area > bestArea)
+            {
+                best = outlines[i];
+                bestArea = area;
+            }
+        }
+
+        return best;
+    }
+
+    static List<Vector2> ToWorldPoints(SpriteRenderer renderer, List<Vector2> localPoints)
+    {
         var worldPoints = new List<Vector2>(localPoints.Count);
         foreach (Vector2 local in localPoints)
         {
@@ -169,6 +242,62 @@ public static class SpriteCutUtility
         pieceA = Combine(chainA, cutPath);
         pieceB = Combine(chainB, cutPath);
         return pieceA.Count >= 3 && pieceB.Count >= 3;
+    }
+    // 조각의 테두리 중에서 '새로 잘린 면'만 골라 돌려줍니다.
+    public static List<List<Vector2>> GetCutEdges(IList<Vector2> piece, IList<Vector2> originalOutline)
+    {
+        var edges = new List<List<Vector2>>();
+        int count = piece.Count;
+        var isCut = new bool[count];
+        int start = 0;
+
+        for (int i = 0; i < count; i++)
+        {
+            isCut[i] = IsCutEdge(piece[i], piece[(i + 1) % count], originalOutline);
+            if (!isCut[i])
+                start = i;
+        }
+
+        List<Vector2> current = null;
+        for (int n = 0; n < count; n++)
+        {
+            int i = (start + n) % count;
+            if (!isCut[i])
+            {
+                current = null;
+                continue;
+            }
+
+            if (current == null)
+            {
+                current = new List<Vector2> { piece[i] };
+                edges.Add(current);
+            }
+            current.Add(piece[(i + 1) % count]);
+        }
+
+        return edges;
+    }
+
+    // 원래 외곽선에서 떨어져 있고 그림 안쪽을 지나면 잘린 면입니다.
+    static bool IsCutEdge(Vector2 a, Vector2 b, IList<Vector2> outline)
+    {
+        const float tolerance = 0.01f;
+        Vector2 middle = (a + b) * 0.5f;
+        if (!PointInPolygon(middle, outline))
+            return false;
+
+        return DistanceToOutline(a, outline) > tolerance
+            || DistanceToOutline(middle, outline) > tolerance
+            || DistanceToOutline(b, outline) > tolerance;
+    }
+
+    static float DistanceToOutline(Vector2 point, IList<Vector2> outline)
+    {
+        float best = float.MaxValue;
+        for (int i = 0; i < outline.Count; i++)
+            best = Mathf.Min(best, DistancePointToSegment(point, outline[i], outline[(i + 1) % outline.Count]));
+        return best;
     }
 
     public static Mesh BuildMesh(IList<Vector2> worldPolygon, SpriteRenderer source)
