@@ -146,7 +146,7 @@ Transform:
   m_GameObject: {fileID: 280011159}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 5, z: 0}
+  m_LocalPosition: {x: -0.05, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -166,6 +166,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CutCursor
   moveSpeed: 3
   startDirection: {x: 0, y: -1}
+  minTurnGap: 0.2
   pointSpacing: 0.05
   touchRadius: 0.08
   controls: 0
@@ -679,7 +680,7 @@ Transform:
   m_GameObject: {fileID: 880011159}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 5, z: 0}
+  m_LocalPosition: {x: 0.05, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -699,6 +700,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CutCursor
   moveSpeed: 3
   startDirection: {x: 0, y: -1}
+  minTurnGap: 0.2
   pointSpacing: 0.05
   touchRadius: 0.08
   controls: 1
@@ -778,6 +780,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
   previewSeconds: 3
+  failSimilarity: 60
+  restartDelay: 1.5
   cursors:
   - {fileID: 280011161}
   - {fileID: 880011161}

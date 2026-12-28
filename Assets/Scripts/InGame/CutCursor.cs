@@ -13,7 +13,23 @@ public class CutCursor : MonoBehaviour
     public float moveSpeed = 5f;
     [Tooltip("시작할 때 나아가는 방향. 이 반대 방향으로는 갈 수 없습니다.")]
     public Vector2 startDirection = Vector2.down;
+    [Tooltip("옆으로 가다가 반대쪽으로 꺾으려면 앞으로 이만큼 나아가야 합니다.")]
+    public float minTurnGap = 0.2f;
     Vector2 moveDirection;
+    float lastSide;          // 마지막으로 옆으로 간 쪽 (-1, 0, 1)
+    float forwardSinceSide;  // 그 뒤로 앞으로 나아간 거리
+
+    // StageManager가 성공/실패를 판단할 때 읽는 값입니다.
+    public bool HasRegisteredCut { get; private set; }     // 이 커서가 하나라도 잘랐는지
+    public bool ReachedEnd { get; private set; }           // 더 나아갈 수 없는 끝에 도착했는지
+    public bool CutCompleted { get; private set; }         // 두 커서의 자르기가 모두 끝났는지
+    public float SimilarityPercent { get; private set; }   // 그때의 유사도
+
+    // 앞으로 나아가는 방향 (비어 있으면 아래쪽)
+    Vector2 Forward
+    {
+        get { return startDirection.sqrMagnitude > 0.0001f ? startDirection.normalized : Vector2.down; }
+    }
     public float pointSpacing = 0.05f;
     public float touchRadius = 0.08f;
     public ControlScheme controls = ControlScheme.Wasd;
@@ -62,7 +78,7 @@ public class CutCursor : MonoBehaviour
 
         previousPosition = transform.position;
         CreateCursorVisual();
-        moveDirection = startDirection.normalized;
+        moveDirection = Forward;
         targetAngle = Vector2.SignedAngle(Vector2.up, moveDirection);
         if (scissorsPivot != null)
             scissorsPivot.localRotation = Quaternion.Euler(0f, 0f, targetAngle);
@@ -78,17 +94,9 @@ public class CutCursor : MonoBehaviour
         if (keyboard == null)
             return;
         
-        Vector3 beforeMove = transform.position;
         UpdateMoveDirection(ReadMoveInput(keyboard));
-        transform.position += (Vector3)(moveDirection * moveSpeed * Time.deltaTime);
-        KeepInsideScreen();
+        Move(moveSpeed * Time.deltaTime);
         RotateScissors(moveDirection);
-        // 가운데 선을 넘지 못하게, 자기 쪽 경계로만 밀어냅니다.
-        if (divider != null)
-        {
-            Vector2 clamped = divider.ClampToSide(transform.position, allowedSide, GetCenterMargin());
-            transform.position = new Vector3(clamped.x, clamped.y, transform.position.z);
-        }
 
         Vector2 current = transform.position;
         bool touchingNow = IsTouchingCuttable(current);
@@ -106,6 +114,17 @@ public class CutCursor : MonoBehaviour
             EndCut();
 
         previousPosition = current;
+
+        // 더 나아갈 수 없으면 끝에 도착한 것입니다.
+        if (!ReachedEnd && !CanMoveForward())
+        {
+            if (cutting)
+            {
+                Debug.LogWarning(name + ": 그림 밖으로 나가기 전에 화면 끝에 닿았습니다. 그림과 화면 끝 사이에 틈을 두세요.");
+                EndCut();
+            }
+            ReachedEnd = true;
+        }
     }
      
     // 커서 중심이 가운데 선에 가장 가까이 갈 수 있는 거리
@@ -134,29 +153,93 @@ public class CutCursor : MonoBehaviour
     void UpdateMoveDirection(Vector2 input)
     {
         // 시작 방향의 반대쪽으로 가려는 만큼은 지웁니다.
-        Vector2 forward = startDirection.normalized;
+        Vector2 forward = Forward;
         float along = Vector2.Dot(input, forward);
         if (along < 0f)
             input -= forward * along;
 
-        if (input.sqrMagnitude > 0.0001f)
-            moveDirection = input.normalized;
-    }
-    // 자동으로 움직이므로 화면 밖으로 나가지 않게 막습니다.
-    void KeepInsideScreen()
-    {
-        Camera cam = Camera.main;
-        if (cam == null)
+        if (input.sqrMagnitude <= 0.0001f)
             return;
 
-        float halfHeight = cam.orthographicSize;
-        float halfWidth = halfHeight * cam.aspect;
-        Vector3 center = cam.transform.position;
-        Vector3 position = transform.position;
-        position.x = Mathf.Clamp(position.x, center.x - halfWidth, center.x + halfWidth);
-        position.y = Mathf.Clamp(position.y, center.y - halfHeight, center.y + halfHeight);
-        transform.position = position;
+        Vector2 direction = input.normalized;
+        if (IsTurningBack(direction))
+            return;
+
+        moveDirection = direction;
     }
+
+    // 옆으로 가다가 곧바로 반대쪽 옆으로 가려는지 검사합니다. (선이 겹치는 것을 막습니다)
+    bool IsTurningBack(Vector2 direction)
+    {
+        bool sideways = Mathf.Abs(Vector2.Dot(direction, Forward)) < 0.01f;
+        return sideways
+            && GetSideAmount(direction) * lastSide < 0f
+            && forwardSinceSide < minTurnGap;
+    }
+
+    // 앞 방향을 기준으로 옆으로 얼마나 갔는지. 부호가 다르면 서로 반대쪽입니다.
+    float GetSideAmount(Vector2 move)
+    {
+        Vector2 forward = Forward;
+        return forward.x * move.y - forward.y * move.x;
+    }
+
+    void Move(float distance)
+    {
+        Vector2 before = transform.position;
+        Vector2 desired = before + moveDirection * distance;
+        Vector2 next = ClampPosition(desired);
+
+        // 화면 옆이나 가운데 선에 막히면, 남은 거리만큼 앞으로 꺾어서 나아갑니다.
+        if ((next - desired).sqrMagnitude > 0.00000001f)
+        {
+            float remaining = Mathf.Max(0f, distance - (next - before).magnitude);
+            next = ClampPosition(next + Forward * remaining);
+            moveDirection = Forward;
+        }
+
+        transform.position = new Vector3(next.x, next.y, transform.position.z);
+
+        Vector2 moved = next - before;
+        float forwardMove = Vector2.Dot(moved, Forward);
+        float sideMove = GetSideAmount(moved);
+        if (Mathf.Abs(sideMove) > 0.00001f && forwardMove < 0.00001f)
+        {
+            lastSide = Mathf.Sign(sideMove);
+            forwardSinceSide = 0f;
+        }
+        else
+        {
+            forwardSinceSide += forwardMove;
+        }
+    }
+
+    // 화면 밖으로 나가거나 가운데 선을 넘지 않는 위치로 고칩니다.
+    Vector2 ClampPosition(Vector2 position)
+    {
+        Camera cam = Camera.main;
+        if (cam != null)
+        {
+            float halfHeight = cam.orthographicSize;
+            float halfWidth = halfHeight * cam.aspect;
+            Vector2 center = cam.transform.position;
+            position.x = Mathf.Clamp(position.x, center.x - halfWidth, center.x + halfWidth);
+            position.y = Mathf.Clamp(position.y, center.y - halfHeight, center.y + halfHeight);
+        }
+
+        if (divider != null)
+            position = divider.ClampToSide(position, allowedSide, GetCenterMargin());
+
+        return position;
+    }
+
+    bool CanMoveForward()
+    {
+        Vector2 position = transform.position;
+        Vector2 next = ClampPosition(position + Forward * 0.01f);
+        return Vector2.Dot(next - position, Forward) > 0.0001f;
+    }
+
     Vector2 ReadMoveInput(Keyboard keyboard)
     {
         Vector2 input = Vector2.zero;
@@ -281,6 +364,7 @@ public class CutCursor : MonoBehaviour
 
             target.SaveCut(controls, path);
             registeredAny = true;
+            HasRegisteredCut = true;
             Debug.Log(target.name + " 에 이번 커서 선을 저장했습니다.");
 
             if (target.BothCutsReady)
@@ -309,10 +393,11 @@ public class CutCursor : MonoBehaviour
 
         if (performedAny)
         {
-            if (similarityPiece != null)
-                ShowSimilarity(similarityPiece);
-            else if (SimilarityDisplay.Instance != null)
-                SimilarityDisplay.Instance.Show(0f);
+            SimilarityPercent = similarityPiece != null ? GetSimilarity(similarityPiece) : 0f;
+            CutCompleted = true;
+
+            if (SimilarityDisplay.Instance != null)
+                SimilarityDisplay.Instance.Show(SimilarityPercent);
 
             ClearAllCutLines();
         }
@@ -592,20 +677,17 @@ public class CutCursor : MonoBehaviour
         renderer.sharedMaterial.color = cursorColor;
         renderer.sortingOrder = 11;
     }
-    void ShowSimilarity(List<Vector2> keptPiece)
+    float GetSimilarity(List<Vector2> keptPiece)
     {
         if (sketch == null)
         {
-            Debug.LogWarning("밑그림(sketch)이 비어 있습니다.");
-            return;
+            Debug.LogWarning("밑그림(sketch)이 비어 있어 유사도를 0%로 계산합니다.");
+            return 0f;
         }
 
         List<Vector2> sketchOutline = SpriteCutUtility.GetWorldOutline(sketch);
         float percent = ShapeSimilarity.Compare(keptPiece, sketchOutline);
-
-        if (SimilarityDisplay.Instance != null)
-            SimilarityDisplay.Instance.Show(percent);
-
         Debug.Log("유사도: " + percent.ToString("0.0") + "%");
+        return percent;
     }
 }
