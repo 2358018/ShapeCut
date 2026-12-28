@@ -55,6 +55,7 @@ public class CutCursor : MonoBehaviour
 
     readonly List<SpriteRenderer> handleRenderers = new List<SpriteRenderer>();
     Transform scissorsPivot;
+    Animator scissorsAnimator;
     float targetAngle;
     readonly List<Vector2> path = new List<Vector2>();
     LineRenderer line;
@@ -74,7 +75,7 @@ public class CutCursor : MonoBehaviour
         line.material = new Material(Shader.Find("Sprites/Default"));
         line.startColor = cursorColor;
         line.endColor = cursorColor;
-        line.sortingOrder = 10;
+        line.sortingOrder = 30;
 
         previousPosition = transform.position;
         CreateCursorVisual();
@@ -99,6 +100,7 @@ public class CutCursor : MonoBehaviour
         RotateScissors(moveDirection);
 
         Vector2 current = transform.position;
+        SetScissorsMoving(current != previousPosition);
         bool touchingNow = IsTouchingCuttable(current);
         bool crossed = SegmentHitsCuttable(previousPosition, current);
 
@@ -127,6 +129,19 @@ public class CutCursor : MonoBehaviour
         }
     }
      
+    // 카운트다운이나 결과 화면에서 커서가 꺼지면 가위질도 멈춥니다.
+    void OnDisable()
+    {
+        SetScissorsMoving(false);
+    }
+
+    // 커서가 움직일 때만 가위 애니메이션을 재생합니다.
+    void SetScissorsMoving(bool moving)
+    {
+        if (scissorsAnimator != null)
+            scissorsAnimator.speed = moving ? 1f : 0f;
+    }
+
     // 커서 중심이 가운데 선에 가장 가까이 갈 수 있는 거리
     float GetCenterMargin()
     {
@@ -610,9 +625,13 @@ public class CutCursor : MonoBehaviour
         scissors.transform.localScale = Vector3.one * scissorsScale;
         scissors.transform.localPosition = -(Vector3)scissorsTip * scissorsScale;
 
+        // 움직이기 전까지는 가위질을 멈춰 둡니다.
+        scissorsAnimator = scissors.GetComponentInChildren<Animator>();
+        SetScissorsMoving(false);
+
         // 가위 전체를 양과 자르는 선보다 앞에 그립니다.
         var group = scissors.AddComponent<UnityEngine.Rendering.SortingGroup>();
-        group.sortingOrder = 11;
+        group.sortingOrder = 31;
 
         // 손잡이만 골라 두었다가 cursorColor로 칠합니다. (날은 원래 색 유지)
         foreach (SpriteRenderer part in scissors.GetComponentsInChildren<SpriteRenderer>(true))
@@ -675,7 +694,7 @@ public class CutCursor : MonoBehaviour
         var renderer = visual.GetComponent<MeshRenderer>();
         renderer.sharedMaterial = new Material(Shader.Find("Sprites/Default"));
         renderer.sharedMaterial.color = cursorColor;
-        renderer.sortingOrder = 11;
+        renderer.sortingOrder = 31;
     }
     float GetSimilarity(List<Vector2> keptPiece)
     {
