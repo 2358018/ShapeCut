@@ -100,7 +100,7 @@ ScriptedImporter:
     spritePosition: {x: 0, y: 0}
   multiSpriteImportData: []
   layeredSpriteImportData:
-  - name: body
+  - name: "body \uBCF5\uC0AC"
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -112,7 +112,7 @@ ScriptedImporter:
       y: 4
       width: 428
       height: 270
-    spriteID: 5ecb0cfac5654264fa24dbd4ce5375cc
+    spriteID: d69a574b03a8bce4c89dcae97e82c0ed
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -121,7 +121,7 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
-    spritePosition: {x: 15, y: 22}
+    spritePosition: {x: 15, y: 10}
   spriteImportData: []
   rigSpriteImportData: []
   sharedRigSpriteImportData: []
@@ -193,216 +193,16 @@ ScriptedImporter:
   resliceFromLayer: 0
   pSDLayerImportSetting: []
   psdLayers:
-  - name: "\uD3F4\uB354 3 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 1
+  - name: "body \uBCF5\uC0AC"
+    spriteName: "body \uBCF5\uC0AC"
+    isGroup: 0
     parentIndex: -1
-    spriteID: 8a29a7c8a00209e4eaf6ac7cf3e793bc
+    spriteID: d69a574b03a8bce4c89dcae97e82c0ed
     layerID: 0
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "eye3 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 0
-    spriteID: e2d65bebd37501c4a80d6045d36be415
-    layerID: 1125303819
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "eye_w3 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 0
-    spriteID: 3306fac3e87ca3d4e9279fd45c605512
-    layerID: 1853312343
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "nose3 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 0
-    spriteID: e37fab02561658f44bbdeb78926aee58
-    layerID: 48090317
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "eye2 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 0
-    spriteID: 4143a16de373d16408490a291aa19fce
-    layerID: 1266466320
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "eye_w2 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 0
-    spriteID: 80c3f4b6ac2842b46bac1932d3eb50a3
-    layerID: 1712149842
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "nose2 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 0
-    spriteID: e1745c933c9d81748955f9f910e90ff6
-    layerID: 48090350
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "eye1 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 0
-    spriteID: 4d2f4dfab90202946a59430c875a07e3
-    layerID: -561739647
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
-  - name: "eye_w \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 0
-    spriteID: 7dc77f58406fab9409b8aacaabd16e56
-    layerID: -1657029518
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
-  - name: "nose \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 0
-    spriteID: 5ab0506dc0a600141a8588bb60390872
-    layerID: -91326922
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
-  - name: "\uD3F4\uB354 2 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 1
-    parentIndex: -1
-    spriteID: 134f40fca971ca14a94ace5e7da2e6a1
-    layerID: 1749249643
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "eye3 \uBCF5\uC0AC 2"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 10
-    spriteID: a1bad1bfd52ffcd48a9fffc10c5175eb
-    layerID: -94758147
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
-  - name: "eye_w3 \uBCF5\uC0AC 2"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 10
-    spriteID: e92d210e920fbc241ba744b2b2d866d7
-    layerID: -395156315
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
-  - name: "nose3 \uBCF5\uC0AC 2"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 10
-    spriteID: 30933bec409a095418f748cb886ad9ef
-    layerID: 612397683
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
-  - name: "face \uBCF5\uC0AC 2"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 10
-    spriteID: c61d215ef422ebe4088e53cc3ec9be1f
-    layerID: 317577570
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
-  - name: "eye \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 10
-    spriteID: 378e6f084ae00574e8761c847934e33a
-    layerID: 1153175104
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "face2 \uBCF5\uC0AC 2"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 10
-    spriteID: e53e44e14e09eb7469cd2d326fb41cea
-    layerID: 1818642850
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "face2 \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 10
-    spriteID: 4bdde3f53ff8926488c535fc78e0b1d7
-    layerID: -495636728
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: "face \uBCF5\uC0AC"
-    spriteName: 
-    isGroup: 0
-    parentIndex: 10
-    spriteID: 81c2b13397317744ebf9f85aa6c377ad
-    layerID: 356895696
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
-  - name: body
-    spriteName: body
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 5ecb0cfac5654264fa24dbd4ce5375cc
-    layerID: -911353822
     mosaicPosition: {x: 4, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: "\uB808\uC774\uC5B4 1"
-    spriteName: 
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 166cb8765eec09b4e9599732cf8d995e
-    layerID: 1553084317
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
   - name: "\uC6A9\uC9C0"
     spriteName: 
     isGroup: 0
