@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using System.Collections;
 public class SceneDivider : MonoBehaviour
 {
     [Header("선의 방향")]
@@ -10,7 +10,7 @@ public class SceneDivider : MonoBehaviour
     public float lineLength = 20f;
     public float lineWidth = 0.06f;
     public Color lineColor = Color.white;
-
+    public float fadeSeconds = 0.5f;
     LineRenderer line;
     EdgeCollider2D edge;
     void Awake()
@@ -52,7 +52,27 @@ public class SceneDivider : MonoBehaviour
         edge.points = new Vector2[] { localStart, localEnd };
         edge.edgeRadius = lineWidth * 0.5f;
     }
+// 성공했을 때 가운데 선을 숨깁니다.
+    public void Hide()
+    {
+        edge.enabled = false;
+        StartCoroutine(FadeOut());
+    }
 
+    IEnumerator FadeOut()
+    {
+        float time = 0f;
+        while (time < fadeSeconds)
+        {
+            time += Time.deltaTime;
+            Color color = lineColor;
+            color.a = Mathf.Lerp(lineColor.a, 0f, time / fadeSeconds);
+            line.startColor = color;
+            line.endColor = color;
+            yield return null;
+        }
+        line.enabled = false;
+    }   
     // 선이 뻗어 나가는 방향
     public Vector2 GetLineDirection()
     {

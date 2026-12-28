@@ -782,6 +782,7 @@ MonoBehaviour:
   previewSeconds: 3
   failSimilarity: 60
   restartDelay: 1.5
+  divider: {fileID: 1592132812}
   cursors:
   - {fileID: 280011161}
   - {fileID: 880011161}

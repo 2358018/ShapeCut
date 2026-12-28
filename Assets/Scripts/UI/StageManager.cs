@@ -16,6 +16,7 @@ public class StageManager : MonoBehaviour
     public float restartDelay = 1.5f;
 
     [Header("연결")]
+    public SceneDivider divider;
     public CutCursor[] cursors;
     public TextMeshProUGUI countdownText;
 
@@ -55,6 +56,8 @@ public class StageManager : MonoBehaviour
         countdownText.gameObject.SetActive(true);
         countdownText.text = success ? "SUCCESS!" : "FAIL";
 
+        if (success && divider != null)
+            divider.Hide();
         // 5) 실패하면 잠시 뒤 스테이지를 처음부터 다시 시작합니다.
         if (!success)
         {
