@@ -10,7 +10,43 @@ public class CutCursor : MonoBehaviour
         ArrowKeys
     }
 
+    public enum MoveMode
+    {
+        Instant,  // 누른 방향으로 바로 꺾는 방식
+        Steer     // 좌우 키로 진행 각도를 서서히 돌리는 방식
+    }
+
+    // 두 커서가 함께 쓰는 이동 방식. static이라서 실패 후 다시 시작해도 유지됩니다.
+    public static MoveMode CurrentMoveMode { get; private set; }
+
+    public static void ToggleMoveMode()
+    {
+        CurrentMoveMode = CurrentMoveMode == MoveMode.Instant ? MoveMode.Steer : MoveMode.Instant;
+    }
+
+    // 플레이를 새로 시작하면 항상 기존 방식부터 시작합니다.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetMoveMode()
+    {
+        CurrentMoveMode = MoveMode.Instant;
+    }
+
     public float moveSpeed = 5f;
+    [Header("각도 회전 방식 (좌우로 서서히 휘기)")]
+    [Range(0f, 180f)]
+    [Tooltip("최대로 꺾이는 각도. 0이면 직진, 90이면 완전히 옆, 180이면 시작 방향의 반대쪽입니다.")]
+    public float maxSteerAngle = 180f;
+    [Min(0f)]
+    [Tooltip("키를 누를 때 1초에 꺾이는 각도. 클수록 빨리 꺾입니다.")]
+    public float steerSpeed = 240f;
+    [Min(0f)]
+    [Tooltip("키를 뗐을 때 1초에 직진 쪽으로 돌아오는 각도. 0이면 꺾인 각도를 그대로 유지합니다.")]
+    public float steerReturnSpeed = 240f;
+    [Min(0f)]
+    [Tooltip("S나 아래 방향키를 누르는 동안 1초에 직진 쪽으로 맞춰지는 각도. 0이면 보정하지 않습니다.")]
+    public float steerAlignSpeed = 360f;
+
+    [Header("이동 공통")]
     [Tooltip("시작할 때 나아가는 방향. 이 반대 방향으로는 갈 수 없습니다.")]
     public Vector2 startDirection = Vector2.down;
     [Tooltip("옆으로 가다가 반대쪽으로 꺾으려면 앞으로 이만큼 나아가야 합니다.")]
@@ -20,6 +56,8 @@ public class CutCursor : MonoBehaviour
     Vector2 moveDirection;
     float lastSide;          // 마지막으로 옆으로 간 쪽 (-1, 0, 1)
     float forwardSinceSide;  // 그 뒤로 앞으로 나아간 거리
+    MoveMode activeMoveMode; // 이 커서가 지금 쓰고 있는 이동 방식
+    float steerAngle;        // 각도 회전 방식에서 직진 기준으로 꺾인 각도 (양수면 화면 오른쪽)
 
     // StageManager가 성공/실패를 판단할 때 읽는 값입니다.
     public bool HasRegisteredCut { get; private set; }     // 이 커서가 하나라도 잘랐는지
@@ -107,8 +145,17 @@ public class CutCursor : MonoBehaviour
         if (keyboard == null)
             return;
         
-        UpdateMoveDirection(ReadMoveInput(keyboard));
-        Move(moveSpeed * Time.deltaTime);
+        ApplyMoveMode();
+        Vector2 input = ReadMoveInput(keyboard);
+        if (activeMoveMode == MoveMode.Steer)
+        {
+            MoveWithSteering(input.x, input.y < 0f, Time.deltaTime);
+        }
+        else
+        {
+            UpdateMoveDirection(input);
+            Move(moveSpeed * Time.deltaTime);
+        }
         RotateScissors(moveDirection);
 
         Vector2 current = transform.position;
@@ -231,6 +278,52 @@ public class CutCursor : MonoBehaviour
     {
         Vector2 forward = Forward;
         return forward.x * move.y - forward.y * move.x;
+    }
+
+    // 이동 방식이 바뀌었으면, 이전 방식의 움직임을 지우고 직진부터 다시 시작합니다.
+    void ApplyMoveMode()
+    {
+        if (activeMoveMode == CurrentMoveMode)
+            return;
+
+        activeMoveMode = CurrentMoveMode;
+        steerAngle = 0f;
+        moveDirection = Forward;
+    }
+
+    // 각도 회전 방식: 진행 각도를 서서히 돌립니다. 이동 속도는 항상 moveSpeed로 일정합니다.
+    // align: S나 아래 방향키를 누르고 있으면 true. 중심축과 평행한 직진 방향으로 서서히 맞춥니다.
+    void MoveWithSteering(float sideInput, bool align, float deltaTime)
+    {
+        // 앞 방향에 수직이면서 화면 오른쪽을 향하는 방향
+        Vector2 forward = Forward;
+        Vector2 side = new Vector2(-forward.y, forward.x);
+        if (side.x < 0f)
+            side = -side;
+
+        float previousAngle = steerAngle;
+        // 좌우 키가 먼저이고, 좌우를 누르지 않을 때만 보정합니다.
+        float rotateSpeed = steerReturnSpeed;
+        if (Mathf.Abs(sideInput) > 0.01f)
+            rotateSpeed = steerSpeed;
+        else if (align)
+            rotateSpeed = steerAlignSpeed;
+        steerAngle = Mathf.MoveTowards(steerAngle, sideInput * maxSteerAngle, rotateSpeed * deltaTime);
+
+        // 회전 전후의 중간 각도로 움직여서 프레임 수가 달라도 거의 같은 곡선이 나오게 합니다.
+        float radians = (previousAngle + steerAngle) * 0.5f * Mathf.Deg2Rad;
+        Vector2 direction = forward * Mathf.Cos(radians) + side * Mathf.Sin(radians);
+
+        Vector2 desired = (Vector2)transform.position + direction * (moveSpeed * deltaTime);
+        Vector2 next = ClampPosition(desired);
+        transform.position = new Vector3(next.x, next.y, transform.position.z);
+
+        // 화면 옆이나 가운데 선에 막히면 각도를 되돌리고 직진합니다.
+        bool blocked = (next - desired).sqrMagnitude > 0.00000001f;
+        if (blocked)
+            steerAngle = 0f;
+
+        moveDirection = blocked ? forward : direction;
     }
 
     void Move(float distance)

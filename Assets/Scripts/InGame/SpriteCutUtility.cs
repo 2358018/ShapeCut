@@ -210,9 +210,45 @@ public static class SpriteCutUtility
         for (int i = enter.segment + 1; i <= exit.segment; i++)
             AddUniquePoint(cutPath, path[i]);
         AddUniquePoint(cutPath, exit.point);
+        RemoveLoops(cutPath);
 
         return cutPath.Count >= 2 &&
                (cutPath[cutPath.Count - 1] - cutPath[0]).sqrMagnitude > 0.0004f;
+    }
+
+    // 선이 자기 자신과 교차하거나 맞닿아 생긴 고리를 지웁니다. 그렇지 않은 선은 그대로 둡니다.
+    static void RemoveLoops(List<Vector2> path)
+    {
+        for (int i = 0; i < path.Count - 3; i++)
+        {
+            // 가장 나중에 만나는 곳부터 찾아서, 그 사이의 고리를 한 번에 지웁니다.
+            for (int j = path.Count - 2; j >= i + 2; j--)
+            {
+                if (!SegmentsMeet(path[i], path[i + 1], path[j], path[j + 1], out Vector2 hit))
+                    continue;
+
+                path.RemoveRange(i + 1, j - i);
+                path.Insert(i + 1, hit);
+                break;
+            }
+        }
+    }
+
+    // 두 선분이 교차하거나 거의 맞닿았는지 검사합니다. 지나온 선 위를 나란히 다시 지나는 경우도 찾습니다.
+    static bool SegmentsMeet(Vector2 a, Vector2 b, Vector2 p, Vector2 q, out Vector2 hit)
+    {
+        const float touchDistance = 0.01f;
+        if (TryIntersect(a, b, p, q, out hit, out _))
+            return true;
+
+        hit = a;
+        if (DistancePointToSegment(a, p, q) <= touchDistance) return true;
+        hit = b;
+        if (DistancePointToSegment(b, p, q) <= touchDistance) return true;
+        hit = p;
+        if (DistancePointToSegment(p, a, b) <= touchDistance) return true;
+        hit = q;
+        return DistancePointToSegment(q, a, b) <= touchDistance;
     }
 
     public static bool SplitAlongPath(
