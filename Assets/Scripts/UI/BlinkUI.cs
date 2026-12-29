@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class BlinkUI : MonoBehaviour
 {
-    [Tooltip("한 번 깜빡이는 데 걸리는 시간(초)")]
-    public float blinkSeconds = 0.5f;
+    [Min(1)]
+    [Tooltip("대기 시간 동안 깜빡이는 횟수. 2이면 대기 시간의 절반마다 한 번 깜빡입니다.")]
+    public int blinkCount = 2;
     [Range(0f, 1f)]
     [Tooltip("가장 흐려졌을 때의 투명도")]
     public float minAlpha = 0.1f;
@@ -13,6 +14,7 @@ public class BlinkUI : MonoBehaviour
     public CanvasGroup[] keyGuides;   // KeyBoard, ArrowKey
 
     float time;
+    float blinkSeconds = 1.5f;   // 한 번 깜빡이는 데 걸리는 시간. Show에서 계산합니다.
     void Start()
     {
         // 화살표를 각 커서의 진행 방향으로 돌립니다.
@@ -41,8 +43,17 @@ public class BlinkUI : MonoBehaviour
             guide.alpha = alpha;
     }
 
-    // StageManager가 대기 시작과 START 때 부릅니다.
-    public void SetVisible(bool visible)
+    // StageManager가 대기를 시작할 때 부릅니다. waitSeconds 동안 blinkCount번 깜빡입니다.
+    public void Show(float waitSeconds)
+    {
+        blinkSeconds = Mathf.Max(0.1f, waitSeconds / Mathf.Max(1, blinkCount));
+        SetVisible(true);
+    }
+
+    // StageManager가 START 때 부릅니다.
+    public void Hide() { SetVisible(false); }
+
+    void SetVisible(bool visible)
     {
         time = 0f;
         enabled = visible;

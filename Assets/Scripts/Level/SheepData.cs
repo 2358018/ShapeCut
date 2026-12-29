@@ -11,6 +11,8 @@ public class LevelSettings
     [Range(-2f, 2f)]
     [Tooltip("중심축과 가위 시작 위치를 옆으로 옮기는 거리 (월드 단위). 양수면 오른쪽, 축이 가로에 가까우면 아래쪽입니다.")]
     public float axisOffset;
+    [Tooltip("켜면 방향키 가위가 중심축의 반대쪽 끝에서 출발해, 두 가위가 서로 반대 방향으로 움직입니다.")]
+    public bool arrowStartsOpposite;
     [Range(-180f, 180f)]
     [Tooltip("밑그림을 돌리는 각도. 양수면 시계 반대 방향입니다.")]
     public float sketchRotation;

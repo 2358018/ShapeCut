@@ -90,6 +90,12 @@ public class CutCursor : MonoBehaviour
         }
     }
 
+    // 앞으로 가는 키의 정반대 키만 막습니다. 두 이동 방식과 StartGuide의 키 이미지가 함께 씁니다.
+    public bool IsKeyAllowed(Vector2 keyDirection)
+    {
+        return Vector2.Dot(keyDirection, ForwardKeyDirection) > -0.5f;
+    }
+
     // 옆으로 꺾는 키의 화면 방향. 세로로 가면 오른쪽(A/D), 가로로 가면 위쪽(W/S)입니다.
     Vector2 SideKeyDirection
     {
@@ -437,20 +443,26 @@ public class CutCursor : MonoBehaviour
 
         if (controls == ControlScheme.Wasd)
         {
-            if (keyboard.wKey.isPressed) input.y += 1f;
-            if (keyboard.sKey.isPressed) input.y -= 1f;
-            if (keyboard.aKey.isPressed) input.x -= 1f;
-            if (keyboard.dKey.isPressed) input.x += 1f;
+            input += ReadKey(keyboard.wKey.isPressed, Vector2.up);
+            input += ReadKey(keyboard.sKey.isPressed, Vector2.down);
+            input += ReadKey(keyboard.aKey.isPressed, Vector2.left);
+            input += ReadKey(keyboard.dKey.isPressed, Vector2.right);
         }
         else
         {
-            if (keyboard.upArrowKey.isPressed) input.y += 1f;
-            if (keyboard.downArrowKey.isPressed) input.y -= 1f;
-            if (keyboard.leftArrowKey.isPressed) input.x -= 1f;
-            if (keyboard.rightArrowKey.isPressed) input.x += 1f;
+            input += ReadKey(keyboard.upArrowKey.isPressed, Vector2.up);
+            input += ReadKey(keyboard.downArrowKey.isPressed, Vector2.down);
+            input += ReadKey(keyboard.leftArrowKey.isPressed, Vector2.left);
+            input += ReadKey(keyboard.rightArrowKey.isPressed, Vector2.right);
         }
 
         return input;
+    }
+
+    // 막힌 키는 누르지 않은 것으로 봅니다. 합치기 전에 걸러야 앞으로 가는 키와 상쇄되지 않습니다.
+    Vector2 ReadKey(bool pressed, Vector2 direction)
+    {
+        return pressed && IsKeyAllowed(direction) ? direction : Vector2.zero;
     }
     
     bool IsTouchingCuttable(Vector2 point)

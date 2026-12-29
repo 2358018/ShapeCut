@@ -18,7 +18,7 @@ MonoBehaviour:
   sketchFill: {fileID: 0}
   sketchScale: 2
   levels:
-  - axisAngle: 0
+  - axisAngle: 90
     axisOffset: 0
     sketchRotation: 0
   - axisAngle: 0

@@ -109,7 +109,7 @@ public class StageManager : MonoBehaviour
             resultPanel.levelSelectButton.onClick.AddListener(GoToLevelSelect);
         // 1) 예고: 커서를 멈추고 밑그림을 보여줍니다.
         SetCursors(false);
-        blinkUI.SetVisible(true);
+        blinkUI.Show(previewSeconds);
         countdownText.gameObject.SetActive(true);
 
         // 2) 대기: 남은 초를 표시합니다.
@@ -124,7 +124,7 @@ public class StageManager : MonoBehaviour
         // 3) 플레이: 결과가 나올 때까지 매 프레임 확인합니다.
         phase = Phase.Playing;
         SetCursors(true);
-        blinkUI.SetVisible(false);
+        blinkUI.Hide();
         countdownText.text = "START!";
 
         float playTime = 0f;

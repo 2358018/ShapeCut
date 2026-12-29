@@ -111,14 +111,18 @@ public class LevelLoader : MonoBehaviour
         Vector2 center = (Vector2)divider.transform.position - left * level.axisOffset;
         divider.transform.position = new Vector3(center.x, center.y, divider.transform.position.z);
 
-        // 축의 끝에서 중심 쪽으로 출발합니다.
-        Vector2 toStart = divider.GetLineDirection();
-        Vector2 start = center + toStart * Mathf.Min(maxStartDistance, GetDistanceToScreenEdge(center, toStart));
-
         foreach (CutCursor cursor in cursors)
         {
+            bool isWasd = cursor.controls == CutCursor.ControlScheme.Wasd;
+
+            // 축의 끝에서 중심 쪽으로 출발합니다. 방향키 가위만 반대쪽 끝에서 출발할 수도 있습니다.
+            Vector2 toStart = divider.GetLineDirection();
+            if (level.arrowStartsOpposite && !isWasd)
+                toStart = -toStart;
+            Vector2 start = center + toStart * Mathf.Min(maxStartDistance, GetDistanceToScreenEdge(center, toStart));
+
             // WASD 가위는 항상 화면 왼쪽(축이 가로면 위쪽), 방향키 가위는 그 반대쪽입니다.
-            float side = cursor.controls == CutCursor.ControlScheme.Wasd ? 1f : -1f;
+            float side = isWasd ? 1f : -1f;
             Vector2 position = start + left * (side * CursorGap);
             cursor.startDirection = -toStart;
             cursor.transform.position = new Vector3(position.x, position.y, cursor.transform.position.z);

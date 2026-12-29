@@ -123,23 +123,32 @@ public class StartGuide : MonoBehaviour
         if (guide.cursor == null)
             return;
 
-        Vector2 forward = guide.cursor.ForwardKeyDirection;
-        SetKey(guide.up, Vector2.up, forward);
-        SetKey(guide.down, Vector2.down, forward);
-        SetKey(guide.left, Vector2.left, forward);
-        SetKey(guide.right, Vector2.right, forward);
+        SetKey(guide.up, Vector2.up, guide.cursor);
+        SetKey(guide.down, Vector2.down, guide.cursor);
+        SetKey(guide.left, Vector2.left, guide.cursor);
+        SetKey(guide.right, Vector2.right, guide.cursor);
     }
 
-    // 앞으로 가는 키는 크게, 쓰지 않는 반대쪽 키는 흐리게, 옆으로 꺾는 키는 그대로 둡니다.
-    void SetKey(Graphic key, Vector2 direction, Vector2 forward)
+    // 앞으로 가는 키는 크게, 쓰지 않는 반대쪽 키는 깜빡이지 않고 흐리게, 옆으로 꺾는 키는 그대로 둡니다.
+    void SetKey(Graphic key, Vector2 direction, CutCursor cursor)
     {
         if (key == null)
             return;
 
-        float match = Vector2.Dot(direction, forward);
-        key.rectTransform.localScale = Vector3.one * (match > 0.5f ? forwardKeyScale : 1f);
+        bool isForward = Vector2.Dot(direction, cursor.ForwardKeyDirection) > 0.5f;
+        bool unused = !cursor.IsKeyAllowed(direction);   // 실제로 막히는 키와 항상 같습니다.
+        key.rectTransform.localScale = Vector3.one * (isForward ? forwardKeyScale : 1f);
         Color color = key.color;
-        color.a = match < -0.5f ? unusedKeyAlpha : 1f;
+        color.a = unused ? unusedKeyAlpha : 1f;
         key.color = color;
+
+        // BlinkUI는 키 묶음 전체의 투명도를 바꾸므로, 쓰지 않는 키는 그 영향을 받지 않게 해서 깜빡임을 막습니다.
+        if (unused)
+        {
+            CanvasGroup group = key.GetComponent<CanvasGroup>();
+            if (group == null)
+                group = key.gameObject.AddComponent<CanvasGroup>();
+            group.ignoreParentGroups = true;
+        }
     }
 }
