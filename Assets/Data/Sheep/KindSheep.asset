@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d777591524dc51647b4db3fd719ed113, type: 3}
+  m_Name: KindSheep
+  m_EditorClassIdentifier: Assembly-CSharp::SheepData
+  displayName: "\uCC29\uD55C \uC591"
+  sheepPrefab: {fileID: 1774319206536095359, guid: 4ddb10075636c1642ad7700144f1f4be, type: 3}
+  sketch: {fileID: 1421140745704639278, guid: 17cd970d508758345bb4f62e22de7da1, type: 3}
+  sketchFill: {fileID: 0}
+  sketchScale: 2
+  levels:
+  - axisAngle: 0
+    axisOffset: 0
+    sketchRotation: 0
+  - axisAngle: 0
+    axisOffset: 0
+    sketchRotation: 20
+  - axisAngle: 15
+    axisOffset: 0
+    sketchRotation: 0
+  - axisAngle: -20
+    axisOffset: 0.5
+    sketchRotation: -15
+  - axisAngle: 30
+    axisOffset: -0.5
+    sketchRotation: 35
+  - axisAngle: 180
+    axisOffset: 0.5
+    sketchRotation: 45

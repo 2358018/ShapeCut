@@ -367,8 +367,15 @@ public class CutCursor : MonoBehaviour
             float halfHeight = cam.orthographicSize;
             float halfWidth = halfHeight * cam.aspect;
             Vector2 center = cam.transform.position;
-            position.x = Mathf.Clamp(position.x, center.x - halfWidth, center.x + halfWidth);
-            position.y = Mathf.Clamp(position.y, center.y - halfHeight - bottomExtra, center.y + halfHeight);
+            Vector2 min = center - new Vector2(halfWidth, halfHeight);
+            Vector2 max = center + new Vector2(halfWidth, halfHeight);
+
+            // 나아가는 쪽의 화면 끝만 조금 더 나갈 수 있습니다.
+            Vector2 exit = GetExitDirection();
+            min += Vector2.Min(exit, Vector2.zero) * bottomExtra;
+            max += Vector2.Max(exit, Vector2.zero) * bottomExtra;
+            position.x = Mathf.Clamp(position.x, min.x, max.x);
+            position.y = Mathf.Clamp(position.y, min.y, max.y);
         }
 
         if (divider != null)
@@ -377,11 +384,24 @@ public class CutCursor : MonoBehaviour
         return position;
     }
 
+    // 앞으로 곧장 갔을 때 먼저 닿는 화면 끝의 방향 (위, 아래, 왼쪽, 오른쪽 중 하나)
+    Vector2 GetExitDirection()
+    {
+        Vector2 forward = Forward;
+        Camera cam = Camera.main;
+        float aspect = cam != null ? cam.aspect : 1f;
+        return Mathf.Abs(forward.x) > Mathf.Abs(forward.y) * aspect
+            ? new Vector2(Mathf.Sign(forward.x), 0f)
+            : new Vector2(0f, Mathf.Sign(forward.y));
+    }
+
+    // 축이 기울어져 있으면 화면 끝에 닿은 뒤에도 옆으로 미끄러질 수 있으므로,
+    // 나가는 쪽으로 더 갈 수 있는지만 봅니다.
     bool CanMoveForward()
     {
         Vector2 position = transform.position;
         Vector2 next = ClampPosition(position + Forward * 0.01f);
-        return Vector2.Dot(next - position, Forward) > 0.0001f;
+        return Vector2.Dot(next - position, GetExitDirection()) > 0.0001f;
     }
 
     Vector2 ReadMoveInput(Keyboard keyboard)
@@ -654,10 +674,11 @@ public class CutCursor : MonoBehaviour
         out List<Vector2> kept,
         out List<Vector2> discarded)
     {
-        Vector2 centerA = GetCenter(pieceA);
-        Vector2 centerB = GetCenter(pieceB);
-        List<Vector2> left = centerA.x <= centerB.x ? pieceA : pieceB;
-        List<Vector2> right = centerA.x <= centerB.x ? pieceB : pieceA;
+        // 축이 기울어져도 맞도록, 화면이 아니라 중심축을 기준으로 왼쪽과 오른쪽을 나눕니다.
+        Vector2 rightward = divider != null ? -divider.GetLeftNormal() : Vector2.right;
+        bool aIsLeft = Vector2.Dot(GetCenter(pieceA), rightward) <= Vector2.Dot(GetCenter(pieceB), rightward);
+        List<Vector2> left = aIsLeft ? pieceA : pieceB;
+        List<Vector2> right = aIsLeft ? pieceB : pieceA;
 
         if (hideRight)
         {

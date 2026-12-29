@@ -88,6 +88,14 @@ public class SceneDivider : MonoBehaviour
         return new Vector2(-direction.y, direction.x);
     }
 
+    // 선에 수직이면서 화면 왼쪽을 향하는 방향. 선이 가로면 위쪽입니다.
+    public Vector2 GetLeftNormal()
+    {
+        Vector2 normal = GetNormal();
+        bool pointsLeft = Mathf.Abs(normal.x) > 0.01f ? normal.x < 0f : normal.y > 0f;
+        return pointsLeft ? normal : -normal;
+    }
+
     // 점이 선의 어느 쪽에 있는지. 양수면 한쪽, 음수면 반대쪽
     public float GetSide(Vector2 point)
     {

@@ -16,6 +16,7 @@ public class ResultPanel : MonoBehaviour
     public Button restartButton;
     [Tooltip("성공했을 때 처음 선택되는 버튼")]
     public Button nextButton;
+    public Button levelSelectButton;
     [Tooltip("달성도가 다 올라간 뒤에 나타날 버튼들")]
     public GameObject[] buttons;
 

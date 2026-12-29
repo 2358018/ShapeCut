@@ -47,6 +47,12 @@ public class StageManager : MonoBehaviour
     public SketchView sketchView;
     public GameObject sketchButton;
     public Key sketchKey = Key.H;
+    [Header("씬 이동")]
+    [Tooltip("레벨 선택 씬 이름. Build Profiles의 Scene List에 켜져 있어야 합니다.")]
+    public string levelSelectSceneName = "LevelSelect";
+    [Tooltip("마지막 레벨까지 끝낸 뒤 넘어갈 씬 이름")]
+    public string endingSceneName = "Ending";
+
     const float StartTextSeconds = 0.7f;
 
     enum Phase
@@ -97,6 +103,10 @@ public class StageManager : MonoBehaviour
             resultPanel = FindFirstObjectByType<ResultPanel>(FindObjectsInactive.Include);
         if (resultPanel != null && resultPanel.restartButton != null)
             resultPanel.restartButton.onClick.AddListener(RestartStage);
+        if (resultPanel != null && resultPanel.nextButton != null)
+            resultPanel.nextButton.onClick.AddListener(GoToNextLevel);
+        if (resultPanel != null && resultPanel.levelSelectButton != null)
+            resultPanel.levelSelectButton.onClick.AddListener(GoToLevelSelect);
         // 1) 예고: 커서를 멈추고 밑그림을 보여줍니다.
         SetCursors(false);
         blinkUI.SetVisible(true);
@@ -129,6 +139,7 @@ public class StageManager : MonoBehaviour
 
         // 4) 결과: 커서를 멈추고 성공/실패를 표시합니다.
         phase = Phase.Result;
+        SaveResult(success);
         if (sketchView != null) sketchView.SetVisible(false);
         if (sketchButton != null) sketchButton.SetActive(true);
         SetCursors(false);
@@ -191,6 +202,30 @@ public class StageManager : MonoBehaviour
     void RestartStage()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    void SaveResult(bool success)
+    {
+        LevelLoader loader = LevelLoader.Instance;
+        if (loader != null && loader.Sheep != null)
+            LevelProgress.Record(loader.Sheep, GameSession.LevelIndex, success, GetFinalSimilarity());
+    }
+
+    // 같은 게임 씬을 다시 불러오면 LevelLoader가 다음 레벨로 꾸밉니다.
+    void GoToNextLevel()
+    {
+        LevelLoader loader = LevelLoader.Instance;
+        if (loader == null || loader.database == null)
+            GoToLevelSelect();
+        else if (GameSession.MoveNext(loader.database))
+            RestartStage();
+        else
+            SceneManager.LoadScene(endingSceneName);
+    }
+
+    void GoToLevelSelect()
+    {
+        SceneManager.LoadScene(levelSelectSceneName);
     }
 
     // 결과가 정해졌으면 true를 돌려주고, success에 성공 여부를 담습니다.

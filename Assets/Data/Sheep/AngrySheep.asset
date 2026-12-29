@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d777591524dc51647b4db3fd719ed113, type: 3}
+  m_Name: AngrySheep
+  m_EditorClassIdentifier: Assembly-CSharp::SheepData
+  displayName: "\uD654\uB09C \uC591"
+  sheepPrefab: {fileID: 7381898829486292502, guid: 968da36bb1dcbc1418ff31fc4392ef84, type: 3}
+  sketch: {fileID: 835916052855280126, guid: 88ec28614aa52194e9d5c86b6978821c, type: 3}
+  sketchFill: {fileID: 0}
+  sketchScale: 2
+  levels:
+  - axisAngle: 0
+    axisOffset: 0
+    sketchRotation: 0
+  - axisAngle: 0
+    axisOffset: 0
+    sketchRotation: 20
+  - axisAngle: 15
+    axisOffset: 0
+    sketchRotation: 0
+  - axisAngle: -20
+    axisOffset: 0.5
+    sketchRotation: -15
+  - axisAngle: 30
+    axisOffset: -0.5
+    sketchRotation: 35
+  - axisAngle: 180
+    axisOffset: 0.5
+    sketchRotation: 45
