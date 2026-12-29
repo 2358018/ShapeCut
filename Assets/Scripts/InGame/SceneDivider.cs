@@ -11,6 +11,7 @@ public class SceneDivider : MonoBehaviour
     public float lineWidth = 0.06f;
     public Color lineColor = Color.white;
     public float fadeSeconds = 0.5f;
+    public int lineLayer = 25;
     LineRenderer line;
     EdgeCollider2D edge;
     void Awake()
@@ -23,7 +24,7 @@ public class SceneDivider : MonoBehaviour
         line.material = new Material(Shader.Find("Sprites/Default"));
         line.startColor = lineColor;
         line.endColor = lineColor;
-        line.sortingOrder = 5;
+        line.sortingOrder = lineLayer;
 
         edge = GetComponent<EdgeCollider2D>();
         if (edge == null)

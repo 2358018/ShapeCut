@@ -26,7 +26,7 @@ public class CutCursor : MonoBehaviour
     public float SimilarityPercent { get; private set; }   // 그때의 유사도
 
     // 앞으로 나아가는 방향 (비어 있으면 아래쪽)
-    Vector2 Forward
+    public Vector2 Forward
     {
         get { return startDirection.sqrMagnitude > 0.0001f ? startDirection.normalized : Vector2.down; }
     }

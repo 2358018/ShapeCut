@@ -296,10 +296,79 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 508518645807292750, guid: 5e52d23ab4381d0408c49fe4f7432ff9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8447746508128602}
+    - targetCorrespondingSourceObject: {fileID: 7517389981532399526, guid: 5e52d23ab4381d0408c49fe4f7432ff9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 582324360315886622}
+    - targetCorrespondingSourceObject: {fileID: -3810377206268488507, guid: 5e52d23ab4381d0408c49fe4f7432ff9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5789443662022584534}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: 5e52d23ab4381d0408c49fe4f7432ff9, type: 3}
+--- !u!1 &1478191005432921542 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7517389981532399526, guid: 5e52d23ab4381d0408c49fe4f7432ff9, type: 3}
+  m_PrefabInstance: {fileID: 8993887161485892192}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &582324360315886622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478191005432921542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb6423adb7dc3de4a9312774de1ec6d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cuttable
+  cut: 0
+  wasdPath: []
+  arrowPath: []
+--- !u!1 &4021264381551513253 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3810377206268488507, guid: 5e52d23ab4381d0408c49fe4f7432ff9, type: 3}
+  m_PrefabInstance: {fileID: 8993887161485892192}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5789443662022584534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4021264381551513253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb6423adb7dc3de4a9312774de1ec6d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cuttable
+  cut: 0
+  wasdPath: []
+  arrowPath: []
 --- !u!4 &7782047205753742270 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7552582706839291426, guid: 5e52d23ab4381d0408c49fe4f7432ff9, type: 3}
   m_PrefabInstance: {fileID: 8993887161485892192}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8925619595252972334 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 508518645807292750, guid: 5e52d23ab4381d0408c49fe4f7432ff9, type: 3}
+  m_PrefabInstance: {fileID: 8993887161485892192}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8447746508128602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8925619595252972334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb6423adb7dc3de4a9312774de1ec6d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cuttable
+  cut: 0
+  wasdPath: []
+  arrowPath: []
