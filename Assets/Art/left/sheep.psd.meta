@@ -976,39 +976,12 @@ ScriptedImporter:
       width: 209
       height: 194
     spriteID: e424e6d2525aa1c4384ab3a2072fab29
-    spriteBone:
-    - name: bone_10
-      guid: 988fb30141bd7d443b98d62250e413c8
-      position: {x: 177.05699, y: 164.84937, z: 0}
-      rotation: {x: 0, y: 0, z: -0.9456829, w: 0.32509056}
-      length: 108.11051
-      parentId: -1
-      color:
-        serializedVersion: 2
-        rgba: 4294934528
-    - name: bone_15
-      guid: 605c7a451fd08d242bc9adec89bc7758
-      position: {x: 108.11046, y: -0.000019291656, z: 0}
-      rotation: {x: 0, y: 0, z: -0.0095168045, w: 0.9999547}
-      length: 70.973015
-      parentId: 0
-      color:
-        serializedVersion: 2
-        rgba: 4278255615
-    - name: bone_16
-      guid: 58370b38bff242145a20cf223ae50b4a
-      position: {x: 70.972946, y: -0.000053735712, z: 0}
-      rotation: {x: 0, y: 0, z: -0.05471042, w: 0.9985023}
-      length: 31.080944
-      parentId: 1
-      color:
-        serializedVersion: 2
-        rgba: 4278255360
+    spriteBone: []
     spriteOutline: []
     vertices:
     - position: {x: 86.166, y: 0.0009994507}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1018,7 +991,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 112.328, y: 0.013000488}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1029,7 +1002,7 @@ ScriptedImporter:
     - position: {x: 138.491, y: 0.11299896}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1039,7 +1012,7 @@ ScriptedImporter:
     - position: {x: 151.028, y: 0.40299988}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1049,7 +1022,7 @@ ScriptedImporter:
     - position: {x: 157, y: 1}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1059,7 +1032,7 @@ ScriptedImporter:
     - position: {x: 160.754, y: 1.9759978}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1069,7 +1042,7 @@ ScriptedImporter:
     - position: {x: 161, y: 2}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1079,7 +1052,7 @@ ScriptedImporter:
     - position: {x: 162, y: 3}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1089,7 +1062,7 @@ ScriptedImporter:
     - position: {x: 165, y: 3}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1099,7 +1072,7 @@ ScriptedImporter:
     - position: {x: 168, y: 5}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1109,7 +1082,7 @@ ScriptedImporter:
     - position: {x: 170, y: 5}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1119,7 +1092,7 @@ ScriptedImporter:
     - position: {x: 179.222, y: 9.223999}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1129,7 +1102,7 @@ ScriptedImporter:
     - position: {x: 187, y: 17}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1139,7 +1112,7 @@ ScriptedImporter:
     - position: {x: 187, y: 18}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1149,7 +1122,7 @@ ScriptedImporter:
     - position: {x: 192, y: 23}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1158,7 +1131,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 200, y: 36.517}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1168,7 +1141,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 204.024, y: 48.431}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1178,7 +1151,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 208, y: 63.468}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1188,7 +1161,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 208.446, y: 66.448}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1198,7 +1171,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 209, y: 67}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1208,7 +1181,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 208.927, y: 93.165}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1218,7 +1191,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 208.532, y: 119.27}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1228,7 +1201,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 205.08, y: 134.51599}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1238,7 +1211,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 196, y: 157.569}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1248,7 +1221,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 180.151, y: 179.086}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1258,7 +1231,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 166.254, y: 187.741}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1268,7 +1241,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 144.925, y: 193.638}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1278,7 +1251,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 114.831, y: 193.587}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1288,7 +1261,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 89.506, y: 191.5}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1298,7 +1271,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 67.006, y: 185.601}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1308,7 +1281,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 47.952, y: 173.95}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1319,7 +1292,7 @@ ScriptedImporter:
     - position: {x: 28.822, y: 151.82}
       boneWeight:
         weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -1328,7 +1301,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 16.945, y: 128}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1338,7 +1311,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 8.928001, y: 107.237}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1348,7 +1321,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 3, y: 85.03}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1358,7 +1331,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 0.7429962, y: 74.685}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1368,7 +1341,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 0.2519989, y: 69.573}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1378,7 +1351,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 0.3219986, y: 41.519}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1388,7 +1361,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 2, y: 39}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1398,7 +1371,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 3, y: 35}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1408,7 +1381,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 13, y: 22}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1418,7 +1391,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 24.986, y: 12.264}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1428,7 +1401,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 33.878998, y: 7.4710007}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1438,7 +1411,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 44.829, y: 3.2200012}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1448,7 +1421,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 45.94, y: 3}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1458,7 +1431,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 48, y: 3}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1468,7 +1441,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 49, y: 2}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1478,7 +1451,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 55.751, y: 1}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1488,7 +1461,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 59, y: 1}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1498,7 +1471,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 60, y: 0}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -1579,16 +1552,16 @@ ScriptedImporter:
     - name: bone_8
       guid: a868c74933ab459418d921855f4f2daa
       position: {x: 132.38655, y: -2.1428223, z: 0}
-      rotation: {x: 0, y: 0, z: 0.63605446, w: 0.7716442}
-      length: 211.98807
+      rotation: {x: 0, y: 0, z: 0.6360545, w: 0.7716441}
+      length: 211.9881
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4278255488
     - name: bone_9
       guid: 231de6d0a96a5604fb3cec218deae71c
-      position: {x: 211.98798, y: -0.000015189864, z: 0}
-      rotation: {x: 0, y: 0, z: -0.074500404, w: 0.997221}
+      position: {x: 211.98813, y: -0.000017633376, z: 0}
+      rotation: {x: 0, y: 0, z: -0.0745005, w: 0.997221}
       length: 211.61836
       parentId: 0
       color:
@@ -2520,24 +2493,24 @@ ScriptedImporter:
       guid: 09ae0341cc96a6a4ea95d5cee3ccf3f9
       position: {x: 727.87854, y: 261.14493, z: 0}
       rotation: {x: 0, y: 0, z: -0.9999972, w: 0.002360775}
-      length: 306.35928
+      length: 306.35922
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4278190335
     - name: bone_2
       guid: 53f5d543ef434c94a8a92ff6454e5573
-      position: {x: 306.3592, y: -0.000009178354, z: 0}
+      position: {x: 306.35913, y: -0.000008890174, z: 0}
       rotation: {x: 0, y: 0, z: -0.010383874, w: 0.9999461}
-      length: 270.2639
+      length: 270.26395
       parentId: 1
       color:
         serializedVersion: 2
         rgba: 4278255615
     - name: bone_3
       guid: 1778f1a574edd454d905d157ebd83574
-      position: {x: 270.26392, y: 0.00011263539, z: 0}
-      rotation: {x: 0, y: 0, z: -0.013860228, w: 0.999904}
+      position: {x: 270.26398, y: 0.00017366269, z: 0}
+      rotation: {x: 0, y: 0, z: -0.013860231, w: 0.999904}
       length: 198.16505
       parentId: 2
       color:
@@ -4720,24 +4693,24 @@ ScriptedImporter:
       guid: 09ae0341cc96a6a4ea95d5cee3ccf3f9
       position: {x: 817.87854, y: 294.14493, z: 0}
       rotation: {x: 0, y: 0, z: -0.9999972, w: 0.002360775}
-      length: 306.35925
+      length: 306.3592
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4278190335
     - name: bone_2
       guid: 53f5d543ef434c94a8a92ff6454e5573
-      position: {x: 306.3592, y: -0.00000764327, z: 0}
+      position: {x: 306.35913, y: -0.00000735509, z: 0}
       rotation: {x: 0, y: 0, z: -0.010383873, w: 0.9999461}
-      length: 270.2639
+      length: 270.26395
       parentId: 0
       color:
         serializedVersion: 2
         rgba: 4278255615
     - name: bone_3
       guid: 1778f1a574edd454d905d157ebd83574
-      position: {x: 270.2639, y: 0.000090776324, z: 0}
-      rotation: {x: 0, y: 0, z: -0.013860227, w: 0.999904}
+      position: {x: 270.26395, y: 0.00015180363, z: 0}
+      rotation: {x: 0, y: 0, z: -0.01386023, w: 0.999904}
       length: 198.16504
       parentId: 1
       color:
@@ -4782,48 +4755,21 @@ ScriptedImporter:
     - name: bone_8
       guid: a868c74933ab459418d921855f4f2daa
       position: {x: 199.38655, y: 143.85715, z: 0}
-      rotation: {x: 0, y: 0, z: 0.63605446, w: 0.7716442}
-      length: 211.98807
+      rotation: {x: 0, y: 0, z: 0.6360545, w: 0.7716441}
+      length: 211.9881
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4278255488
     - name: bone_9
       guid: 231de6d0a96a5604fb3cec218deae71c
-      position: {x: 211.98807, y: -0.0000074751392, z: 0}
-      rotation: {x: 0, y: 0, z: -0.074500404, w: 0.997221}
+      position: {x: 211.98813, y: -0.000013368676, z: 0}
+      rotation: {x: 0, y: 0, z: -0.0745005, w: 0.997221}
       length: 211.61836
       parentId: 7
       color:
         serializedVersion: 2
         rgba: 4286643968
-    - name: bone_10
-      guid: 988fb30141bd7d443b98d62250e413c8
-      position: {x: -17.793116, y: 14.334056, z: 0}
-      rotation: {x: 0, y: -0, z: -0.956858, w: 0.290556}
-      length: 108.11052
-      parentId: 3
-      color:
-        serializedVersion: 2
-        rgba: 4294934528
-    - name: bone_15
-      guid: 605c7a451fd08d242bc9adec89bc7758
-      position: {x: 108.110504, y: 0.000054714208, z: 0}
-      rotation: {x: 0, y: 0, z: -0.00951679, w: 0.9999547}
-      length: 70.973015
-      parentId: 9
-      color:
-        serializedVersion: 2
-        rgba: 4278255615
-    - name: bone_16
-      guid: 58370b38bff242145a20cf223ae50b4a
-      position: {x: 70.97299, y: -0.0000005163174, z: 0}
-      rotation: {x: 0, y: 0, z: -0.054710437, w: 0.9985023}
-      length: 31.080942
-      parentId: 10
-      color:
-        serializedVersion: 2
-        rgba: 4278255360
     - name: bone_17
       guid: dcf8843258cab4741b57a6e85503bcb2
       position: {x: 57.491478, y: 387.358, z: 0}
@@ -4838,10 +4784,19 @@ ScriptedImporter:
       position: {x: 100.92279, y: -0.0000133130725, z: 0}
       rotation: {x: 0, y: 0, z: -0.24520741, w: 0.9694707}
       length: 111.26897
-      parentId: 12
+      parentId: 9
       color:
         serializedVersion: 2
         rgba: 4278255360
+    - name: bone_10
+      guid: 58e8b179177ae484a82e9d0b61e67aad
+      position: {x: 208.83022, y: 377.50754, z: 0}
+      rotation: {x: 0, y: 0, z: -0.9396519, w: 0.34213206}
+      length: 108.26851
+      parentId: -1
+      color:
+        serializedVersion: 2
+        rgba: 4286578943
     parts:
     - spritePosition:
         x: 51
@@ -4849,7 +4804,7 @@ ScriptedImporter:
         width: 216
         height: 114
       spriteId: 51abb0387bd86a94d9f4680357ece158
-      bones: 0d0000000c000000
+      bones: 0a00000009000000
       parentGroup: 0
       order: 0
     - spritePosition:
@@ -4867,7 +4822,7 @@ ScriptedImporter:
         width: 209
         height: 194
       spriteId: e424e6d2525aa1c4384ab3a2072fab29
-      bones: 090000000a0000000b000000
+      bones: 
       parentGroup: 0
       order: 0
     - spritePosition:
