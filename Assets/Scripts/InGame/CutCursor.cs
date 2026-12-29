@@ -67,6 +67,9 @@ public class CutCursor : MonoBehaviour
     int lastSnip;    // 마지막으로 확인한 가위질 횟수
     float targetAngle;
     readonly List<Vector2> path = new List<Vector2>();
+    // 이번에 잘려 나간 조각들
+    readonly List<WoolPiece> leftPieces = new List<WoolPiece>();
+    readonly List<WoolPiece> rightPieces = new List<WoolPiece>();
     LineRenderer line;
     bool cutting;
     Vector2 previousPosition;
@@ -389,7 +392,7 @@ public class CutCursor : MonoBehaviour
             line.positionCount = 0;
     }
 
-        bool TryRegisterCuts()
+    bool TryRegisterCuts()
     {
         bool registeredAny = false;
         bool performedAny = false;
@@ -442,6 +445,7 @@ public class CutCursor : MonoBehaviour
 
         if (performedAny)
         {
+            DropPieces();
             // 잘리지 않은 그림도 화면에 그대로 남으므로 함께 채점합니다.
             AddUncutOutlines(targets, remainingPieces);
 
@@ -457,7 +461,24 @@ public class CutCursor : MonoBehaviour
 
         return registeredAny && !performedAny;
     }
+    // 모아 둔 조각을 왼쪽끼리, 오른쪽끼리 묶어 떨어뜨립니다.
+    void DropPieces()
+    {
+        if (WoolDropper.Instance != null)
+        {
+            WoolDropper.Instance.Drop(leftPieces, -1f);
+            WoolDropper.Instance.Drop(rightPieces, 1f);
+        }
+        else
+        {
+            Debug.LogWarning("WoolDropper가 없어 잘린 양털을 숨깁니다.");
+            foreach (WoolPiece item in leftPieces) item.piece.SetActive(false);
+            foreach (WoolPiece item in rightPieces) item.piece.SetActive(false);
+        }
 
+        leftPieces.Clear();
+        rightPieces.Clear();
+    }
     bool CanCut(Cuttable target, List<Vector2> cutLine)
     {
         SpriteRenderer renderer = target.GetComponent<SpriteRenderer>();
@@ -495,12 +516,14 @@ public class CutCursor : MonoBehaviour
         target.cut = true;
 
         GameObject leftPiece = CreatePiece(target.gameObject, renderer, leftDiscard, "Left");
-        leftPiece.SetActive(false);
+        AddCutOutline(leftPiece, renderer, leftDiscard, outline);
+        leftPieces.Add(new WoolPiece { piece = leftPiece, outline = leftDiscard });
 
         if (rightDiscard != null)
         {
             GameObject rightPiece = CreatePiece(target.gameObject, renderer, rightDiscard, "Right");
-            rightPiece.SetActive(false);
+            AddCutOutline(rightPiece, renderer, rightDiscard, outline);
+            rightPieces.Add(new WoolPiece { piece = rightPiece, outline = rightDiscard });
         }
 
         // 위아래 재봉선을 지웁니다. 얇은 띠만 남았다면 조각을 만들지 않고 모두 지웁니다.

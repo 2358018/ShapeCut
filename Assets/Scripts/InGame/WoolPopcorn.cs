@@ -134,12 +134,46 @@ public class WoolPopcorn : MonoBehaviour
         float amount = Mathf.Pow(Random.value, smallBias);
         return Mathf.Lerp(scaleRange.x, scaleRange.y, amount);
     }
-
+    // 가위질할 때 나오는 헤어볼. 개수 제한을 넘으면 건너뜁니다.
     void SpawnBall(Vector2 position)
     {
-        if (hairballs == null || hairballs.Length == 0)
-            return;
         if (ballCount >= maxBalls || airborneBalls.Count >= maxAirborne)
+            return;
+
+        // 왼쪽 커서는 왼쪽으로, 오른쪽 커서는 오른쪽으로 보냅니다.
+        float side = position.x < centerX ? -1f : 1f;
+        float targetX = centerX + side * Random.Range(landingDistance.x, landingDistance.y);
+        CreateBall(position, targetX, Random.Range(upSpeed.x, upSpeed.y));
+    }
+
+    // 사라지는 양털에서 나오는 헤어볼. WoolDropper가 개수를 정하므로 제한을 받지 않습니다.
+    public void SpawnFromWool(Vector2 position, float side, Vector2 upRange, Vector2 spread)
+    {
+        float targetX = position.x + side * Random.Range(spread.x, spread.y);
+        CreateBall(position, targetX, Random.Range(upRange.x, upRange.y));
+    }
+
+    // 헤어볼 하나가 차지하는 평균 면적. 그림은 타원으로, 크기는 scaleRange와 smallBias로 계산합니다.
+    public float GetAverageBallArea()
+    {
+        if (hairballs == null || hairballs.Length == 0)
+            return 0f;
+
+        float spriteArea = 0f;
+        foreach (Sprite sprite in hairballs)
+            spriteArea += sprite.bounds.size.x * sprite.bounds.size.y * Mathf.PI * 0.25f;
+        spriteArea /= hairballs.Length;
+
+        float min = scaleRange.x;
+        float range = scaleRange.y - scaleRange.x;
+        float scaleSquared = min * min
+            + 2f * min * range / (smallBias + 1f)
+            + range * range / (2f * smallBias + 1f);
+        return spriteArea * scaleSquared;
+    }
+    void CreateBall(Vector2 position, float targetX, float up)
+    {
+        if (hairballs == null || hairballs.Length == 0)
             return;
 
         ballCount++;
@@ -175,27 +209,21 @@ public class WoolPopcorn : MonoBehaviour
         body.linearDamping = 0f;
         body.angularDamping = 3f;
         body.interpolation = RigidbodyInterpolation2D.Interpolate;
-        body.linearVelocity = GetPopVelocity(position, radius);
+        body.linearVelocity = GetPopVelocity(position, radius, targetX, up);
         body.angularVelocity = spinSpeed * Random.Range(-1f, 1f);
         airborneBalls.Add(body);
 
         StartCoroutine(PopVisual(visual.transform, sprite.bounds.center, scale));
     }
 
-    // 정해 둔 곳에 떨어지도록 옆으로 가는 속도를 계산합니다.
-    Vector2 GetPopVelocity(Vector2 position, float radius)
+    // targetX에 떨어지도록 옆으로 가는 속도를 계산합니다.
+    Vector2 GetPopVelocity(Vector2 position, float radius, float targetX, float up)
     {
-        // 왼쪽 커서는 왼쪽으로, 오른쪽 커서는 오른쪽으로 보냅니다.
-        float side = position.x < centerX ? -1f : 1f;
-        float targetX = centerX + side * Random.Range(landingDistance.x, landingDistance.y);
-
-        float up = Random.Range(upSpeed.x, upSpeed.y);
         float gravity = -Physics2D.gravity.y * gravityScale;
         float height = position.y - (floorY + radius);
         float airTime = (up + Mathf.Sqrt(up * up + 2f * gravity * height)) / gravity;
         return new Vector2((targetX - position.x) / airTime, up);
     }
-
     void FixedUpdate()
     {
         for (int i = airborneBalls.Count - 1; i >= 0; i--)

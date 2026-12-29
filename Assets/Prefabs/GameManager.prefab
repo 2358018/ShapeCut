@@ -48,6 +48,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6097319185308514082}
   - component: {fileID: 781501743126368184}
+  - component: {fileID: 6735401032945787976}
   m_Layer: 0
   m_Name: WoollPopcorn
   m_TagString: Untagged
@@ -89,8 +90,8 @@ MonoBehaviour:
   spawnInterval: 0.04
   scaleRange: {x: 0.1, y: 0.24}
   smallBias: 2
-  snipCount: {x: 3, y: 5}
-  maxAirborne: 25
+  snipCount: {x: 1, y: 3}
+  maxAirborne: 18
   maxBalls: 150
   upSpeed: {x: 5, y: 8}
   gravityScale: 1.5
@@ -102,6 +103,24 @@ MonoBehaviour:
   friction: 0.6
   hairballLayer: 8
   sortingOrder: 28
+--- !u!114 &6735401032945787976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1615885183080035478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28c0fa197b4011d4b9e30b887636bc7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WoolDropper
+  fadeTime: 0.6
+  endScale: 0.85
+  fillRatio: 1
+  ballRange: {x: 5, y: 20}
+  popUpSpeed: {x: 2, y: 4}
+  spread: {x: 0.3, y: 1.5}
 --- !u!1 &2874535008781758672
 GameObject:
   m_ObjectHideFlags: 0
@@ -767,7 +786,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
   previewSeconds: 3
   failSimilarity: 60
-  restartDelay: 1.5
+  restartDelay: 2.5
   divider: {fileID: 7408160984385889747}
   cursors:
   - {fileID: 6617887192916133671}
