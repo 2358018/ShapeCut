@@ -20,19 +20,25 @@ MonoBehaviour:
   levels:
   - axisAngle: 0
     axisOffset: 0
+    arrowStartsOpposite: 0
+    sketchRotation: 0
+  - axisAngle: 90
+    axisOffset: 0
+    arrowStartsOpposite: 0
     sketchRotation: 0
   - axisAngle: 0
     axisOffset: 0
-    sketchRotation: 20
-  - axisAngle: 15
-    axisOffset: 0
+    arrowStartsOpposite: 0
+    sketchRotation: 25
+  - axisAngle: -22
+    axisOffset: 0.4
+    arrowStartsOpposite: 0
     sketchRotation: 0
-  - axisAngle: -20
-    axisOffset: 0.5
-    sketchRotation: -15
-  - axisAngle: 30
+  - axisAngle: 20
     axisOffset: -0.5
-    sketchRotation: 35
+    arrowStartsOpposite: 1
+    sketchRotation: 30
   - axisAngle: 180
-    axisOffset: 0.5
-    sketchRotation: 45
+    axisOffset: 0.6
+    arrowStartsOpposite: 1
+    sketchRotation: 35

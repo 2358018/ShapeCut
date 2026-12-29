@@ -106,7 +106,7 @@ public static class LevelSetupTool
                 data.sketch = LoadSprite(GuideFolder + seed.sketchFile, seed.sketchId);
                 data.sketchFill = seed.fillId != 0 ? LoadSprite(GuideFolder + seed.sketchFile, seed.fillId) : null;
                 data.sketchScale = seed.scale;
-                data.levels = CreateDefaultLevels();
+                data.levels = CreateRecommendedLevels(seed.prefab);
                 AssetDatabase.CreateAsset(data, path);
             }
             sheepList.Add(data);
@@ -122,18 +122,102 @@ public static class LevelSetupTool
         AssetDatabase.SaveAssets();
     }
 
-    // 임시 난이도입니다. Assets/Data/Sheep의 파일에서 양마다 따로 조절하세요.
-    static LevelSettings[] CreateDefaultLevels()
+    // 양마다 도형에 맞춘 추천 난이도입니다. 이미 있는 파일은 덮어쓰지 않습니다.
+    static LevelSettings[] CreateRecommendedLevels(string prefab)
     {
-        return new[]
+        switch (prefab)
         {
-            new LevelSettings(),
-            new LevelSettings { sketchRotation = 20f },
-            new LevelSettings { axisAngle = 15f },
-            new LevelSettings { axisAngle = -20f, axisOffset = 0.5f, sketchRotation = -15f },
-            new LevelSettings { axisAngle = 30f, axisOffset = -0.5f, sketchRotation = 35f },
-            new LevelSettings { axisAngle = 180f, axisOffset = 0.5f, sketchRotation = 45f },
-        };
+            case "KindSheep":
+                return new[]
+                {
+                    new LevelSettings(),
+                    new LevelSettings { axisAngle = 90f },
+                    new LevelSettings { axisAngle = 20f },
+                    new LevelSettings { axisOffset = 0.55f },
+                    new LevelSettings { axisAngle = 90f, axisOffset = 0.6f },
+                    new LevelSettings { axisAngle = 25f, axisOffset = 0.75f, arrowStartsOpposite = true },
+                };
+            case "SleepySheep":
+                return new[]
+                {
+                    new LevelSettings(),
+                    new LevelSettings { sketchRotation = 12f },
+                    new LevelSettings { sketchRotation = 30f },
+                    new LevelSettings { axisAngle = 18f, axisOffset = 0.3f, sketchRotation = -20f },
+                    new LevelSettings { axisAngle = -22f, axisOffset = 0.4f, sketchRotation = 90f },
+                    new LevelSettings { axisAngle = 180f, axisOffset = 0.45f, sketchRotation = 180f, arrowStartsOpposite = true },
+                };
+            case "GlassesSheep":
+                return new[]
+                {
+                    new LevelSettings(),
+                    new LevelSettings { axisAngle = 12f },
+                    new LevelSettings { sketchRotation = 20f },
+                    new LevelSettings { axisAngle = -18f, axisOffset = 0.35f, sketchRotation = 15f },
+                    new LevelSettings { axisAngle = 25f, axisOffset = -0.5f, sketchRotation = -30f },
+                    new LevelSettings { axisAngle = 30f, axisOffset = 0.55f, sketchRotation = 28f, arrowStartsOpposite = true },
+                };
+            case "HigeSheep":
+                return new[]
+                {
+                    new LevelSettings(),
+                    new LevelSettings { sketchRotation = 10f },
+                    new LevelSettings { sketchRotation = 22f },
+                    new LevelSettings { axisAngle = 20f, axisOffset = 0.35f },
+                    new LevelSettings { axisAngle = -25f, axisOffset = -0.45f, sketchRotation = 28f },
+                    new LevelSettings { axisAngle = 180f, axisOffset = 0.55f, sketchRotation = 35f, arrowStartsOpposite = true },
+                };
+            case "BraveSheep":
+                return new[]
+                {
+                    new LevelSettings(),
+                    new LevelSettings { sketchRotation = 10f },
+                    new LevelSettings { axisAngle = 15f },
+                    new LevelSettings { axisOffset = 0.3f, sketchRotation = 18f },
+                    new LevelSettings { axisAngle = -20f, axisOffset = 0.4f, sketchRotation = -22f },
+                    new LevelSettings { axisAngle = 25f, axisOffset = 0.5f, sketchRotation = 28f, arrowStartsOpposite = true },
+                };
+            case "AngrySheep":
+                return new[]
+                {
+                    new LevelSettings(),
+                    new LevelSettings { axisAngle = 15f },
+                    new LevelSettings { axisAngle = -25f },
+                    new LevelSettings { axisOffset = 0.3f, sketchRotation = -30f },
+                    new LevelSettings { axisAngle = 20f, axisOffset = -0.4f, sketchRotation = 180f },
+                    new LevelSettings { axisAngle = 180f, axisOffset = 0.45f, sketchRotation = -40f, arrowStartsOpposite = true },
+                };
+            case "DumpSheep":
+                return new[]
+                {
+                    new LevelSettings(),
+                    new LevelSettings { sketchRotation = 15f },
+                    new LevelSettings { axisAngle = 90f },
+                    new LevelSettings { axisOffset = 0.35f, sketchRotation = -22f },
+                    new LevelSettings { axisAngle = 90f, axisOffset = -0.45f, sketchRotation = 25f },
+                    new LevelSettings { axisAngle = -28f, axisOffset = 0.55f, sketchRotation = 32f, arrowStartsOpposite = true },
+                };
+            case "StoneSheep":
+                return new[]
+                {
+                    new LevelSettings(),
+                    new LevelSettings { axisAngle = 90f },
+                    new LevelSettings { sketchRotation = 25f },
+                    new LevelSettings { axisAngle = -22f, axisOffset = 0.4f },
+                    new LevelSettings { axisAngle = 20f, axisOffset = -0.5f, sketchRotation = 30f, arrowStartsOpposite = true },
+                    new LevelSettings { axisAngle = 180f, axisOffset = 0.6f, sketchRotation = 35f, arrowStartsOpposite = true },
+                };
+            default:
+                return new[]
+                {
+                    new LevelSettings(),
+                    new LevelSettings { sketchRotation = 15f },
+                    new LevelSettings { axisAngle = 20f },
+                    new LevelSettings { axisOffset = 0.4f, sketchRotation = 25f },
+                    new LevelSettings { axisAngle = -25f, axisOffset = -0.5f, sketchRotation = 35f },
+                    new LevelSettings { axisAngle = 180f, axisOffset = 0.6f, sketchRotation = 45f, arrowStartsOpposite = true },
+                };
+        }
     }
 
     // ---------------------------------------------------------------- 게임 씬

@@ -18,21 +18,27 @@ MonoBehaviour:
   sketchFill: {fileID: 0}
   sketchScale: 2
   levels:
-  - axisAngle: 90
+  - axisAngle: 0
     axisOffset: 0
+    arrowStartsOpposite: 0
     sketchRotation: 0
   - axisAngle: 0
     axisOffset: 0
-    sketchRotation: 20
-  - axisAngle: 15
+    arrowStartsOpposite: 0
+    sketchRotation: 15
+  - axisAngle: 20
     axisOffset: 0
+    arrowStartsOpposite: 0
     sketchRotation: 0
-  - axisAngle: -20
-    axisOffset: 0.5
-    sketchRotation: -15
-  - axisAngle: 30
+  - axisAngle: 0
+    axisOffset: 0.4
+    arrowStartsOpposite: 0
+    sketchRotation: 25
+  - axisAngle: -25
     axisOffset: -0.5
+    arrowStartsOpposite: 0
     sketchRotation: 35
   - axisAngle: 180
-    axisOffset: 0.5
+    axisOffset: 0.6
+    arrowStartsOpposite: 1
     sketchRotation: 45
