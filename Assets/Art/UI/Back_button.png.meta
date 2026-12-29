@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: 8faa6c3875cc6e64597ee80818bfb435
+guid: c1f93fccb70d92d4e8898f28ff685286
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6294243155114217349
-    second: Sheep_01_0
+      213: -230752141206553591
+    second: Back_button_0
+  - first:
+      213: 835496876515467706
+    second: Back_button_1
+  - first:
+      213: 5441655504905473347
+    second: Back_button_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +106,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sheep_01_0
+      name: Back_button_0
       rect:
         serializedVersion: 2
-        x: 29
-        y: 21
-        width: 949
-        height: 955
+        x: 281
+        y: 562
+        width: 15
+        height: 7
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +121,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b70bb71e23b56a8a0800000000000000
-      internalID: -6294243155114217349
+      spriteID: 90cf83076243cccf0800000000000000
+      internalID: -230752141206553591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Back_button_1
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 562
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab127a78bf7489b00800000000000000
+      internalID: 835496876515467706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Back_button_2
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 62
+        width: 491
+        height: 475
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d80ffb9d4a48b40800000000000000
+      internalID: 5441655504905473347
       vertices: []
       indices: 
       edges: []
@@ -135,7 +185,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sheep_01_0: -6294243155114217349
+      Back_button_0: -230752141206553591
+      Back_button_1: 835496876515467706
+      Back_button_2: 5441655504905473347
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

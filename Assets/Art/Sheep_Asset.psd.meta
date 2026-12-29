@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 2bb17f673f901a74bb4ccd9f33977764
+guid: 2047821369bb9ae419cdc2b0ffa80f6f
 importerOverride:
   nativeImporterType: 2089858483
   scriptedImporterType:
@@ -88,7 +88,7 @@ ScriptedImporter:
       y: 0
       width: 0
       height: 0
-    spriteID: 748245ea23e65b24eae6842e1676e200
+    spriteID: 394609367f8b3e447861498419dc72de
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -100,7 +100,7 @@ ScriptedImporter:
     spritePosition: {x: 0, y: 0}
   multiSpriteImportData: []
   layeredSpriteImportData:
-  - name: 001_facehair
+  - name: 01_facehair
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -108,11 +108,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 608
-      y: 965
-      width: 356
-      height: 157
-    spriteID: 1b8ec28572a072f41b28d98c5eb6e952
+      x: 4
+      y: 1848
+      width: 385
+      height: 172
+    spriteID: 72d66eff6ade67748ab87ec2faee7e5d
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -120,9 +120,9 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 608, y: 965}
-    spritePosition: {x: 325, y: 460}
-  - name: eye2
+    uvTransform: {x: 4, y: 1848}
+    spritePosition: {x: 371, y: 512}
+  - name: eye1
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -130,11 +130,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 608
-      y: 1192
-      width: 284
-      height: 33
-    spriteID: 9b39d2eb7ea562d4eaf286e6f1e1d260
+      x: 748
+      y: 1824
+      width: 271
+      height: 32
+    spriteID: 687144e481af3c14ca881fe6c07f6397
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -142,8 +142,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 608, y: 1192}
-    spritePosition: {x: 358, y: 408}
+    uvTransform: {x: 748, y: 1824}
+    spritePosition: {x: 427, y: 447}
   - name: eye_w
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -152,11 +152,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 608
-      y: 1130
-      width: 304
-      height: 54
-    spriteID: 6cd8274b8d4bc274cac81b9fd98619a7
+      x: 447
+      y: 1824
+      width: 293
+      height: 55
+    spriteID: 71bc7ee25e6d3c24fa19f5bf5a067e22
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -164,8 +164,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 608, y: 1130}
-    spritePosition: {x: 348, y: 398}
+    uvTransform: {x: 447, y: 1824}
+    spritePosition: {x: 416, y: 436}
   - name: nose
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -174,11 +174,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 920
-      y: 1130
+      x: 857
+      y: 1561
       width: 54
-      height: 49
-    spriteID: 19e48d6890d374c479f60d5bdab58d87
+      height: 50
+    spriteID: 97e4d35dd77a2eb4391db880804509af
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -186,9 +186,9 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 920, y: 1130}
-    spritePosition: {x: 473, y: 316}
-  - name: "face_color \uBCF5\uC0AC"
+    uvTransform: {x: 857, y: 1561}
+    spritePosition: {x: 536, y: 358}
+  - name: face
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -197,10 +197,10 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 1468
-      width: 456
-      height: 291
-    spriteID: 23f36b87df11edf4091443b69625ca3e
+      y: 1561
+      width: 435
+      height: 279
+    spriteID: cb0305c990ae97a43af8a83335c92c37
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -208,9 +208,9 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 1468}
-    spritePosition: {x: 272, y: 294}
-  - name: 001_bodyhair
+    uvTransform: {x: 4, y: 1561}
+    spritePosition: {x: 345, y: 338}
+  - name: 02_bodyhair
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -219,10 +219,10 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 965
-      width: 596
-      height: 495
-    spriteID: 3cc9b1d21993dd64eb525e8ef2ba5f04
+      y: 1026
+      width: 635
+      height: 527
+    spriteID: 0b6f94ba34b53a24cad4097b91f260f9
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -230,9 +230,9 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 965}
-    spritePosition: {x: 196, y: 220}
-  - name: 001_hair
+    uvTransform: {x: 4, y: 1026}
+    spritePosition: {x: 237, y: 259}
+  - name: 03_hair
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -242,9 +242,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 947
-      height: 953
-    spriteID: f6fd4fe3a46d9de45a5087f8fb84e1b1
+      width: 1008
+      height: 1014
+    spriteID: 8fc805bdfdab7294d8c300fc9625d6da
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -253,8 +253,8 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
-    spritePosition: {x: 30, y: 22}
-  - name: body_color
+    spritePosition: {x: 60, y: 49}
+  - name: body
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -262,11 +262,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 468
-      y: 1468
-      width: 428
-      height: 270
-    spriteID: 61168ec739520d14fb7d0fa804e3b31d
+      x: 447
+      y: 1561
+      width: 402
+      height: 255
+    spriteID: 68f752ba65058da41bae9d57d6216c60
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -274,8 +274,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 468, y: 1468}
-    spritePosition: {x: 286, y: 50}
+    uvTransform: {x: 447, y: 1561}
+    spritePosition: {x: 356, y: 112}
   spriteImportData: []
   rigSpriteImportData: []
   sharedRigSpriteImportData: []
@@ -351,99 +351,199 @@ ScriptedImporter:
     spriteName: 
     isGroup: 1
     parentIndex: -1
-    spriteID: 5fdbe1bffd213564e9c9742dd47efe81
+    spriteID: 0c794248897088b4db4a83b3291371d9
     layerID: 0
     mosaicPosition: {x: 0, y: 0}
     flatten: 0
     isImported: 0
     isVisible: 1
-  - name: 001_facehair
-    spriteName: 001_facehair
+  - name: 01_facehair
+    spriteName: 01_facehair
     isGroup: 0
     parentIndex: 0
-    spriteID: 1b8ec28572a072f41b28d98c5eb6e952
-    layerID: -1725822895
-    mosaicPosition: {x: 608, y: 965}
+    spriteID: 72d66eff6ade67748ab87ec2faee7e5d
+    layerID: 869439565
+    mosaicPosition: {x: 4, y: 1848}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: eye2
-    spriteName: eye2
-    isGroup: 0
+  - name: "\uD3F4\uB354 3 \uBCF5\uC0AC"
+    spriteName: 
+    isGroup: 1
     parentIndex: 0
-    spriteID: 9b39d2eb7ea562d4eaf286e6f1e1d260
-    layerID: -1475745781
-    mosaicPosition: {x: 608, y: 1192}
+    spriteID: aa49c25de7b73fb45a3092134ed2de5d
+    layerID: 1890412144
+    mosaicPosition: {x: 0, y: 0}
     flatten: 0
-    isImported: 1
+    isImported: 0
     isVisible: 1
   - name: eye
     spriteName: 
     isGroup: 0
-    parentIndex: 0
-    spriteID: 0b793542f6085564c9d9912766ae9a74
+    parentIndex: 2
+    spriteID: c232783112b012d438cf9655bad780f3
     layerID: -372661903
     mosaicPosition: {x: 0, y: 0}
     flatten: 0
     isImported: 0
     isVisible: 0
+  - name: eye3
+    spriteName: 
+    isGroup: 0
+    parentIndex: 2
+    spriteID: fce29cca334a8a7408d46e52bc59c05d
+    layerID: 90338160
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: eye_w3
+    spriteName: 
+    isGroup: 0
+    parentIndex: 2
+    spriteID: 83a9630f6c496fc45ab16b6fd3c687bd
+    layerID: 929687234
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: nose3
+    spriteName: 
+    isGroup: 0
+    parentIndex: 2
+    spriteID: e89710a911407154db3d2bcc52d26549
+    layerID: 1601803830
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: eye2
+    spriteName: 
+    isGroup: 0
+    parentIndex: 2
+    spriteID: 621c57e800d2e07478b6f50610bce345
+    layerID: -1475745781
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: eye_w2
+    spriteName: 
+    isGroup: 0
+    parentIndex: 2
+    spriteID: 7ebf05e3861f4b5409389fd17a3d6257
+    layerID: -1799196121
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: nose2
+    spriteName: 
+    isGroup: 0
+    parentIndex: 2
+    spriteID: 578e177569f464a4ea611ba211622c81
+    layerID: 1601803829
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: eye1
+    spriteName: eye1
+    isGroup: 0
+    parentIndex: 2
+    spriteID: 687144e481af3c14ca881fe6c07f6397
+    layerID: 1253137574
+    mosaicPosition: {x: 748, y: 1824}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
   - name: eye_w
     spriteName: eye_w
     isGroup: 0
-    parentIndex: 0
-    spriteID: 6cd8274b8d4bc274cac81b9fd98619a7
+    parentIndex: 2
+    spriteID: 71bc7ee25e6d3c24fa19f5bf5a067e22
     layerID: -1355458207
-    mosaicPosition: {x: 608, y: 1130}
+    mosaicPosition: {x: 447, y: 1824}
     flatten: 0
     isImported: 1
     isVisible: 1
   - name: nose
     spriteName: nose
     isGroup: 0
-    parentIndex: 0
-    spriteID: 19e48d6890d374c479f60d5bdab58d87
+    parentIndex: 2
+    spriteID: 97e4d35dd77a2eb4391db880804509af
     layerID: 1414245155
-    mosaicPosition: {x: 920, y: 1130}
+    mosaicPosition: {x: 857, y: 1561}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: "face_color \uBCF5\uC0AC"
-    spriteName: "face_color \uBCF5\uC0AC"
-    isGroup: 0
+  - name: "\uD3F4\uB354 2 \uBCF5\uC0AC"
+    spriteName: 
+    isGroup: 1
     parentIndex: 0
-    spriteID: 23f36b87df11edf4091443b69625ca3e
-    layerID: -1895277376
-    mosaicPosition: {x: 4, y: 1468}
+    spriteID: 495b577f173728c4caae9f6c80b3989c
+    layerID: 1749249643
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: face3
+    spriteName: 
+    isGroup: 0
+    parentIndex: 13
+    spriteID: d72d196b266ee4b438250c380dc528fb
+    layerID: -1779198856
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: face2
+    spriteName: 
+    isGroup: 0
+    parentIndex: 13
+    spriteID: 537657af1979b9847839edd2a2b1aecf
+    layerID: -1779198857
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: face
+    spriteName: face
+    isGroup: 0
+    parentIndex: 13
+    spriteID: cb0305c990ae97a43af8a83335c92c37
+    layerID: -1966748603
+    mosaicPosition: {x: 4, y: 1561}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: 001_bodyhair
-    spriteName: 001_bodyhair
+  - name: 02_bodyhair
+    spriteName: 02_bodyhair
     isGroup: 0
     parentIndex: 0
-    spriteID: 3cc9b1d21993dd64eb525e8ef2ba5f04
-    layerID: 734102542
-    mosaicPosition: {x: 4, y: 965}
+    spriteID: 0b6f94ba34b53a24cad4097b91f260f9
+    layerID: 1210435327
+    mosaicPosition: {x: 4, y: 1026}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: 001_hair
-    spriteName: 001_hair
+  - name: 03_hair
+    spriteName: 03_hair
     isGroup: 0
     parentIndex: 0
-    spriteID: f6fd4fe3a46d9de45a5087f8fb84e1b1
-    layerID: 1715242786
+    spriteID: 8fc805bdfdab7294d8c300fc9625d6da
+    layerID: 1037972204
     mosaicPosition: {x: 4, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: body_color
-    spriteName: body_color
+  - name: body
+    spriteName: body
     isGroup: 0
     parentIndex: 0
-    spriteID: 61168ec739520d14fb7d0fa804e3b31d
-    layerID: 860258242
-    mosaicPosition: {x: 468, y: 1468}
+    spriteID: 68f752ba65058da41bae9d57d6216c60
+    layerID: -911353822
+    mosaicPosition: {x: 447, y: 1561}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -451,17 +551,17 @@ ScriptedImporter:
     spriteName: 
     isGroup: 0
     parentIndex: -1
-    spriteID: 98fccdf86dfa14745b443dae0e8be0d2
+    spriteID: a07ab5ba354b2b74b9505122cf41328a
     layerID: 1553084317
     mosaicPosition: {x: 0, y: 0}
     flatten: 0
     isImported: 0
-    isVisible: 1
+    isVisible: 0
   - name: "\uC6A9\uC9C0"
     spriteName: 
     isGroup: 0
     parentIndex: -1
-    spriteID: 95dc7a36322f74f4fb35a048874157ab
+    spriteID: ae6ec5a99746a434ebeddfaf0e54deb3
     layerID: -834642459
     mosaicPosition: {x: 0, y: 0}
     flatten: 0
