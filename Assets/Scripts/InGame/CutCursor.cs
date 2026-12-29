@@ -15,6 +15,8 @@ public class CutCursor : MonoBehaviour
     public Vector2 startDirection = Vector2.down;
     [Tooltip("옆으로 가다가 반대쪽으로 꺾으려면 앞으로 이만큼 나아가야 합니다.")]
     public float minTurnGap = 0.2f;
+    [Tooltip("화면 맨 아래보다 더 내려갈 수 있는 거리 (월드 단위)")]
+    public float bottomExtra = 1f;
     Vector2 moveDirection;
     float lastSide;          // 마지막으로 옆으로 간 쪽 (-1, 0, 1)
     float forwardSinceSide;  // 그 뒤로 앞으로 나아간 거리
@@ -268,7 +270,7 @@ public class CutCursor : MonoBehaviour
             float halfWidth = halfHeight * cam.aspect;
             Vector2 center = cam.transform.position;
             position.x = Mathf.Clamp(position.x, center.x - halfWidth, center.x + halfWidth);
-            position.y = Mathf.Clamp(position.y, center.y - halfHeight, center.y + halfHeight);
+            position.y = Mathf.Clamp(position.y, center.y - halfHeight - bottomExtra, center.y + halfHeight);
         }
 
         if (divider != null)

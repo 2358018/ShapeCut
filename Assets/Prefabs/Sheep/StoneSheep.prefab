@@ -136,7 +136,7 @@ Animator:
   m_GameObject: {fileID: 8386218929585768534}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 81ecd05db3fb3e947a12bdffc907c0b8, type: 2}
+  m_Controller: {fileID: 9100000, guid: 2041d7c5dd64cd94eb0f9c859d495fd6, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -166,7 +166,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: fc2771a45b91128439c1af8e165c42ac, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.8
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: fc2771a45b91128439c1af8e165c42ac, type: 3}
       propertyPath: m_LocalPosition.z
@@ -228,7 +228,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8653719598885068355, guid: f135295f71e42e148ac1e07b3dd86f26, type: 3}
       propertyPath: m_Name
-      value: Sheephair
+      value: SheepHair
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: f135295f71e42e148ac1e07b3dd86f26, type: 3}
       propertyPath: m_LocalScale.x

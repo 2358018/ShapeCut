@@ -130,7 +130,7 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 241
+      x: 240
       y: 344
       width: 229
       height: 41
@@ -142,7 +142,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 241, y: 344}
+    uvTransform: {x: 240, y: 344}
     spritePosition: {x: 102, y: 120}
   - name: eye_w9
     originalName: 
@@ -152,7 +152,7 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 241
+      x: 240
       y: 291
       width: 237
       height: 45
@@ -164,7 +164,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 241, y: 291}
+    uvTransform: {x: 240, y: 291}
     spritePosition: {x: 98, y: 118}
   - name: face9
     originalName: 
@@ -295,7 +295,7 @@ ScriptedImporter:
     parentIndex: 1
     spriteID: 5f7b2aaeb9495914b816ee2abc798c6d
     layerID: 1609367934
-    mosaicPosition: {x: 241, y: 344}
+    mosaicPosition: {x: 240, y: 344}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -305,7 +305,7 @@ ScriptedImporter:
     parentIndex: 1
     spriteID: 1abd8290c5a348a47a4b372218189093
     layerID: -589342540
-    mosaicPosition: {x: 241, y: 291}
+    mosaicPosition: {x: 240, y: 291}
     flatten: 0
     isImported: 1
     isVisible: 1

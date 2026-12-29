@@ -232,6 +232,7 @@ MonoBehaviour:
   moveSpeed: 3
   startDirection: {x: 0, y: -1}
   minTurnGap: 0.2
+  bottomExtra: 1
   pointSpacing: 0.05
   touchRadius: 0.08
   controls: 0
@@ -1102,6 +1103,7 @@ MonoBehaviour:
   moveSpeed: 3
   startDirection: {x: 0, y: -1}
   minTurnGap: 0.2
+  bottomExtra: 1
   pointSpacing: 0.05
   touchRadius: 0.08
   controls: 1
