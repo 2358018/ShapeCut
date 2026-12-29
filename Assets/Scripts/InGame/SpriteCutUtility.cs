@@ -243,6 +243,115 @@ public static class SpriteCutUtility
         pieceB = Combine(chainB, cutPath);
         return pieceA.Count >= 3 && pieceB.Count >= 3;
     }
+
+    // 중심축을 따라 양 끝에 붙은 얇은 띠를 잘라냅니다. 전체가 얇으면 false를 돌려줍니다.
+    // along: 중심축 방향, normal: 중심축에 수직인 방향, halfLimit: 중심축에서 한쪽으로 허용하는 굵기
+    public static bool TryTrimThinEnds(
+        List<Vector2> polygon,
+        Vector2 origin,
+        Vector2 along,
+        Vector2 normal,
+        float halfLimit,
+        float minTrim,
+        float bumpWidth,
+        float bumpHeight,
+        out List<Vector2> trimmed)
+    {
+        trimmed = polygon;
+        if (!GetThickRange(polygon, origin, along, normal, halfLimit, out float thickMin, out float thickMax))
+            return false;
+
+        // 끝에서 bumpHeight 안에 옆으로 넓게 퍼지면, 꺾는 모서리에 남은 작은 턱입니다.
+        // 턱까지 잘라서 옆의 잘린 선과 한 줄로 이어지게 합니다.
+        if (GetThickRange(polygon, origin, along, normal, halfLimit + bumpWidth, out float wideMin, out float wideMax))
+        {
+            if (thickMax - wideMax <= bumpHeight)
+                thickMax = wideMax;
+            if (wideMin - thickMin <= bumpHeight)
+                thickMin = wideMin;
+        }
+
+        float allMin = float.MaxValue;
+        float allMax = float.MinValue;
+        foreach (Vector2 point in polygon)
+        {
+            float high = Vector2.Dot(point - origin, along);
+            allMin = Mathf.Min(allMin, high);
+            allMax = Mathf.Max(allMax, high);
+        }
+
+        if (allMax - thickMax > minTrim)
+            trimmed = ClipEnd(trimmed, origin, along, thickMax);
+        if (thickMin - allMin > minTrim)
+            trimmed = ClipEnd(trimmed, origin, -along, -thickMin);
+
+        return trimmed.Count >= 3;
+    }
+
+    // 중심축에서 halfLimit보다 멀리 뻗은 부분의 위아래 범위를 구합니다. 없으면 false입니다.
+    static bool GetThickRange(
+        List<Vector2> polygon,
+        Vector2 origin,
+        Vector2 along,
+        Vector2 normal,
+        float halfLimit,
+        out float thickMin,
+        out float thickMax)
+    {
+        thickMin = float.MaxValue;
+        thickMax = float.MinValue;
+
+        for (int i = 0; i < polygon.Count; i++)
+        {
+            Vector2 a = polygon[i] - origin;
+            Vector2 b = polygon[(i + 1) % polygon.Count] - origin;
+            float sideA = Vector2.Dot(a, normal);
+            float sideB = Vector2.Dot(b, normal);
+            float highA = Vector2.Dot(a, along);
+            float highB = Vector2.Dot(b, along);
+
+            if (Mathf.Abs(sideA) > halfLimit)
+            {
+                thickMin = Mathf.Min(thickMin, highA);
+                thickMax = Mathf.Max(thickMax, highA);
+            }
+
+            // 변이 기준 굵기를 넘나드는 정확한 위치도 포함합니다.
+            for (int s = -1; s <= 1; s += 2)
+            {
+                float limit = halfLimit * s;
+                if ((sideA > limit) == (sideB > limit))
+                    continue;
+
+                float high = Mathf.Lerp(highA, highB, (limit - sideA) / (sideB - sideA));
+                thickMin = Mathf.Min(thickMin, high);
+                thickMax = Mathf.Max(thickMax, high);
+            }
+        }
+
+        return thickMin <= thickMax;
+    }
+
+    // direction 쪽으로 limit을 넘는 부분을 잘라냅니다.
+    static List<Vector2> ClipEnd(List<Vector2> polygon, Vector2 origin, Vector2 direction, float limit)
+    {
+        var result = new List<Vector2>();
+        for (int i = 0; i < polygon.Count; i++)
+        {
+            Vector2 a = polygon[i];
+            Vector2 b = polygon[(i + 1) % polygon.Count];
+            float insideA = limit - Vector2.Dot(a - origin, direction);
+            float insideB = limit - Vector2.Dot(b - origin, direction);
+
+            if (insideA >= 0f)
+                result.Add(a);
+            if ((insideA >= 0f) != (insideB >= 0f))
+                result.Add(Vector2.Lerp(a, b, insideA / (insideA - insideB)));
+        }
+
+        return CleanPolygon(result);
+    }
+
     // 조각의 테두리 중에서 '새로 잘린 면'만 골라 돌려줍니다.
     public static List<List<Vector2>> GetCutEdges(IList<Vector2> piece, IList<Vector2> originalOutline)
     {

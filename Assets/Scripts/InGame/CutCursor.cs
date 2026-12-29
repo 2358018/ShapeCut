@@ -42,6 +42,10 @@ public class CutCursor : MonoBehaviour
     public SpriteRenderer sketch;
     [Tooltip("중심 띠로 인정할 여유값 (0.01 = 1px)")]
     public float stripTolerance = 0.01f;
+    [Tooltip("이 굵기 이하인 위아래 끝부분을 재봉선으로 보고 지웁니다. 두 커서에 같은 값을 넣으세요.")]
+    public float seamThickness = 0.12f;
+    [Tooltip("이보다 짧은 끝부분은 재봉선으로 보지 않고 그대로 둡니다.")]
+    public float minSeamLength = 0.05f;
     [Header("가위 모양")]
     public GameObject scissorsPrefab;
     [Tooltip("가위 크기")]
@@ -149,21 +153,27 @@ public class CutCursor : MonoBehaviour
         return cursorRadius + divider.lineWidth * 0.5f;
     }
 
-    // 조각의 모든 점이 중심축 근처에 있으면, 더 자를 수 없는 띠입니다.
-    bool IsCenterStrip(List<Vector2> piece)
+    // 몸통 위아래에 붙은 얇은 재봉선을 지웁니다. 남길 몸통이 없으면 false를 돌려줍니다.
+    bool TryRemoveSeam(List<Vector2> piece, out List<Vector2> body)
     {
+        body = piece;
         if (divider == null || piece == null)
-            return false;
+            return true;
 
-        float limit = GetCenterMargin() + stripTolerance;
-        foreach (Vector2 point in piece)
-        {
-            if (Mathf.Abs(divider.GetSide(point)) > limit)
-                return false;
-        }
-
-        return true;
+        // 커서가 다가갈 수 없는 띠보다 기준이 얇아지지 않게 합니다.
+        float halfLimit = Mathf.Max(seamThickness * 0.5f, GetCenterMargin() + stripTolerance);
+        return SpriteCutUtility.TryTrimThinEnds(
+            piece,
+            divider.transform.position,
+            divider.GetLineDirection(),
+            divider.GetNormal(),
+            halfLimit,
+            minSeamLength,
+            pointSpacing * 2f,    // 경로를 pointSpacing마다 기록하므로, 꺾는 곳의 턱도 이 정도 크기입니다.
+            pointSpacing * 1.2f,
+            out body);
     }
+
     // 키를 누르면 방향을 바꿉니다. 안 누르면 가던 방향을 유지합니다.
     void UpdateMoveDirection(Vector2 input)
     {
@@ -387,7 +397,8 @@ public class CutCursor : MonoBehaviour
         }
 
         // 준비된 그림이 있으면 한 번의 동작으로 모두 자릅니다.
-        List<Vector2> similarityPiece = null;
+        var remainingPieces = new List<List<Vector2>>();
+        List<Vector2> largestPiece = null;  // 기존 방식 점수를 비교 출력할 때만 씁니다.
         float bestArea = -1f;
 
         foreach (Cuttable target in readyTargets)
@@ -398,21 +409,27 @@ public class CutCursor : MonoBehaviour
             if (kept == null || kept.Count < 3)
                 continue;
 
+            remainingPieces.Add(kept);
+
             float area = Mathf.Abs(GetArea(kept));
             if (area > bestArea)
             {
                 bestArea = area;
-                similarityPiece = kept;
+                largestPiece = kept;
             }
         }
 
         if (performedAny)
         {
-            SimilarityPercent = similarityPiece != null ? GetSimilarity(similarityPiece) : 0f;
+            // 잘리지 않은 그림도 화면에 그대로 남으므로 함께 채점합니다.
+            AddUncutOutlines(targets, remainingPieces);
+
+            SimilarityResult result = GetSimilarity(remainingPieces, largestPiece);
+            SimilarityPercent = result.Similarity;
             CutCompleted = true;
 
             if (SimilarityDisplay.Instance != null)
-                SimilarityDisplay.Instance.Show(SimilarityPercent);
+                SimilarityDisplay.Instance.Show(result);
 
             ClearAllCutLines();
         }
@@ -465,8 +482,8 @@ public class CutCursor : MonoBehaviour
             rightPiece.SetActive(false);
         }
 
-        // 중심축의 얇은 띠만 남았다면 조각을 만들지 않고 모두 지웁니다.
-        bool removeAll = IsCenterStrip(kept);
+        // 위아래 재봉선을 지웁니다. 얇은 띠만 남았다면 조각을 만들지 않고 모두 지웁니다.
+        bool removeAll = !TryRemoveSeam(kept, out kept);
         if (!removeAll)
         {
             GameObject keptPiece = CreatePiece(target.gameObject, renderer, kept, "Kept");
@@ -696,17 +713,45 @@ public class CutCursor : MonoBehaviour
         renderer.sharedMaterial.color = cursorColor;
         renderer.sortingOrder = 31;
     }
-    float GetSimilarity(List<Vector2> keptPiece)
+    // 잘리지 않고 남은 그림의 외곽선을 채점 목록에 더합니다.
+    void AddUncutOutlines(Cuttable[] targets, List<List<Vector2>> pieces)
+    {
+        foreach (Cuttable target in targets)
+        {
+            // 방금 잘린 그림은 cut이 true이므로 여기서 빠집니다.
+            if (target == null || target.cut)
+                continue;
+
+            SpriteRenderer renderer = target.GetComponent<SpriteRenderer>();
+            if (renderer == null || !renderer.enabled || renderer.sprite == null)
+                continue;
+
+            List<Vector2> outline = SpriteCutUtility.GetWorldOutline(renderer);
+            if (outline.Count >= 3)
+                pieces.Add(outline);
+        }
+    }
+
+    SimilarityResult GetSimilarity(List<List<Vector2>> pieces, List<Vector2> largestPiece)
     {
         if (sketch == null)
         {
             Debug.LogWarning("밑그림(sketch)이 비어 있어 유사도를 0%로 계산합니다.");
-            return 0f;
+            return new SimilarityResult();
         }
 
         List<Vector2> sketchOutline = SpriteCutUtility.GetWorldOutline(sketch);
-        float percent = ShapeSimilarity.Compare(keptPiece, sketchOutline);
-        Debug.Log("유사도: " + percent.ToString("0.0") + "%");
-        return percent;
+        SimilarityResult result = ShapeSimilarity.Compare(pieces, sketchOutline);
+
+        // 기준값을 조정할 때 참고하도록 기존 방식(가장 넓은 조각 하나)의 점수도 출력합니다.
+        float oldPercent = 0f;
+        if (largestPiece != null)
+            oldPercent = ShapeSimilarity.Compare(new List<List<Vector2>> { largestPiece }, sketchOutline).Similarity;
+
+        Debug.Log("유사도: " + result.Similarity.ToString("0.0") + "%"
+            + " / 덜 자름: " + result.UnderCut.ToString("0.0") + "%"
+            + " / 더 자름: " + result.OverCut.ToString("0.0") + "%"
+            + " (기존 방식: " + oldPercent.ToString("0.0") + "%, 채점한 조각: " + pieces.Count + "개)");
+        return result;
     }
 }

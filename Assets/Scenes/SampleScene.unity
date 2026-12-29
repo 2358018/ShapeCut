@@ -146,7 +146,7 @@ Transform:
   m_GameObject: {fileID: 280011159}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.05, y: 5, z: 0}
+  m_LocalPosition: {x: -0.0001, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -172,10 +172,12 @@ MonoBehaviour:
   controls: 0
   cursorColor: {r: 0.8901961, g: 0.3019608, b: 0.3019608, a: 1}
   lineWidth: 0.1
-  cutOutlinePixels: 2
+  cutOutlinePixels: 3
   cutOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   sketch: {fileID: 1354932095}
   stripTolerance: 0
+  seamThickness: 0.12
+  minSeamLength: 0.05
   scissorsPrefab: {fileID: 6815112033310359188, guid: 1ab0cd21a5fcddd408e9f1144c8c09e1, type: 3}
   scissorsScale: 0.2
   scissorsTip: {x: 0, y: 2.9}
@@ -215,7 +217,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.01
+  m_Radius: 0.0001
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,7 +755,7 @@ Transform:
   m_GameObject: {fileID: 880011159}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 5, z: 0}
+  m_LocalPosition: {x: 0.0001, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -779,10 +781,12 @@ MonoBehaviour:
   controls: 1
   cursorColor: {r: 0.3019608, g: 0.6745098, b: 0.8901961, a: 1}
   lineWidth: 0.1
-  cutOutlinePixels: 2
+  cutOutlinePixels: 3
   cutOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   sketch: {fileID: 1354932095}
   stripTolerance: 0
+  seamThickness: 0.12
+  minSeamLength: 0.05
   scissorsPrefab: {fileID: 6815112033310359188, guid: 1ab0cd21a5fcddd408e9f1144c8c09e1, type: 3}
   scissorsScale: 0.2
   scissorsTip: {x: 0, y: 2.9}
@@ -822,7 +826,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.01
+  m_Radius: 0.0001
 --- !u!1 &1323942105
 GameObject:
   m_ObjectHideFlags: 0
@@ -1116,7 +1120,7 @@ EdgeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_EdgeRadius: 0.01
+  m_EdgeRadius: 0.000001
   m_Points:
   - {x: -0.5, y: 0}
   - {x: 0.5, y: 0}
@@ -1369,6 +1373,10 @@ PrefabInstance:
     - target: {fileID: 5232077397791387913, guid: b44b8ade10b5fdb40bffef8aacbab4b2, type: 3}
       propertyPath: m_Name
       value: Panel
+      objectReference: {fileID: 0}
+    - target: {fileID: 5232077397791387913, guid: b44b8ade10b5fdb40bffef8aacbab4b2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9117657150307263467, guid: b44b8ade10b5fdb40bffef8aacbab4b2, type: 3}
       propertyPath: m_Pivot.x
