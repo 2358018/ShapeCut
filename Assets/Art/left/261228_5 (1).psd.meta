@@ -279,20 +279,10 @@ ScriptedImporter:
   resliceFromLayer: 0
   pSDLayerImportSetting: []
   psdLayers:
-  - name: "\uD3F4\uB354 1"
-    spriteName: 
-    isGroup: 1
-    parentIndex: -1
-    spriteID: 0641b537fbc23c940bde8617bef4b387
-    layerID: 15
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
   - name: facehair
     spriteName: facehair
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: 509cb85011920514baf176553efed084
     layerID: 14
     mosaicPosition: {x: 4, y: 1058}
@@ -302,7 +292,7 @@ ScriptedImporter:
   - name: body_1
     spriteName: body_1
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: 1d30bf69db773c14e8b298a28b8eed18
     layerID: 13
     mosaicPosition: {x: 826, y: 265}
@@ -312,7 +302,7 @@ ScriptedImporter:
   - name: giga
     spriteName: 
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: bf4a0572585e44e4283aa484868942d9
     layerID: 12
     mosaicPosition: {x: 0, y: 0}
@@ -322,7 +312,7 @@ ScriptedImporter:
   - name: glasses
     spriteName: 
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: 1d4bbb5f968f7c3429169728ee100645
     layerID: 11
     mosaicPosition: {x: 0, y: 0}
@@ -332,7 +322,7 @@ ScriptedImporter:
   - name: dump
     spriteName: 
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: a097b1341b7a9ef46bb361d08bde87e8
     layerID: 10
     mosaicPosition: {x: 0, y: 0}
@@ -342,7 +332,7 @@ ScriptedImporter:
   - name: angry
     spriteName: 
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: 1e4e020d432aae844b6b9e4ad097f035
     layerID: 9
     mosaicPosition: {x: 0, y: 0}
@@ -352,7 +342,7 @@ ScriptedImporter:
   - name: baisc
     spriteName: 
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: f6b48f10df629bc43b055dd05e7bbc3c
     layerID: 8
     mosaicPosition: {x: 0, y: 0}
@@ -362,7 +352,7 @@ ScriptedImporter:
   - name: hair_1
     spriteName: hair_1
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: e52da6b2935a2a04383d2021acfd06d6
     layerID: 7
     mosaicPosition: {x: 4, y: 642}
@@ -372,7 +362,7 @@ ScriptedImporter:
   - name: hair_2
     spriteName: hair_2
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: f0b73bf727c03564180dbabc83387ddc
     layerID: 6
     mosaicPosition: {x: 4, y: 4}
@@ -382,7 +372,7 @@ ScriptedImporter:
   - name: body_3
     spriteName: body_3
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: edb29e87fc0175949883f07b4d73e71c
     layerID: 5
     mosaicPosition: {x: 826, y: 137}
@@ -392,23 +382,13 @@ ScriptedImporter:
   - name: body_2
     spriteName: body_2
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: f578dc19c87953f449827d3fecf781c6
     layerID: 4
     mosaicPosition: {x: 826, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: "\uC6A9\uC9C0"
-    spriteName: 
-    isGroup: 0
-    parentIndex: -1
-    spriteID: e8a6c438df0d9a24fb6e31a8dad15c00
-    layerID: 2
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
   mosaicPSDLayers: []
   rigPSDLayers: []
   sharedRigPSDLayers: []

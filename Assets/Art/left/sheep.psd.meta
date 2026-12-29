@@ -108,8 +108,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 1260
+      x: 788
+      y: 1058
       width: 216
       height: 114
     spriteID: 51abb0387bd86a94d9f4680357ece158
@@ -611,7 +611,7 @@ ScriptedImporter:
     - {x: 40, y: 41}
     - {x: 41, y: 42}
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 1260}
+    uvTransform: {x: 788, y: 1058}
     spritePosition: {x: 51, y: 341}
   - name: body_1
     originalName: 
@@ -621,8 +621,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 221
-      y: 1191
+      x: 575
+      y: 775
       width: 81
       height: 59
     spriteID: e557b8826303648408a53f24c66c074c
@@ -961,7 +961,7 @@ ScriptedImporter:
     - {x: 26, y: 27}
     - {x: 27, y: 28}
     tessellationDetail: 0
-    uvTransform: {x: 221, y: 1191}
+    uvTransform: {x: 575, y: 775}
     spritePosition: {x: 224, y: 346}
   - name: baisc
     originalName: 
@@ -971,8 +971,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 1058
+      x: 358
+      y: 642
       width: 209
       height: 194
     spriteID: e424e6d2525aa1c4384ab3a2072fab29
@@ -1533,7 +1533,7 @@ ScriptedImporter:
     - {x: 47, y: 48}
     - {x: 48, y: 49}
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 1058}
+    uvTransform: {x: 358, y: 642}
     spritePosition: {x: 31, y: 216}
   - name: hair_1
     originalName: 
@@ -3632,8 +3632,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 826
-      y: 4
+      x: 671
+      y: 642
       width: 80
       height: 120
     spriteID: 70b593a7f48c08846b2dff398ee65c2e
@@ -4181,7 +4181,7 @@ ScriptedImporter:
     - {x: 45, y: 46}
     - {x: 46, y: 47}
     tessellationDetail: 0
-    uvTransform: {x: 826, y: 4}
+    uvTransform: {x: 671, y: 642}
     spritePosition: {x: 190, y: 36}
   - name: body_2
     originalName: 
@@ -4191,8 +4191,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 221
-      y: 1058
+      x: 575
+      y: 642
       width: 88
       height: 125
     spriteID: 1d7638992d6ca3949b6cd50ecf7c41e4
@@ -4674,8 +4674,30 @@ ScriptedImporter:
     - {x: 39, y: 40}
     - {x: 40, y: 41}
     tessellationDetail: 0
-    uvTransform: {x: 221, y: 1058}
+    uvTransform: {x: 575, y: 642}
     spritePosition: {x: 621, y: 27}
+  - name: SheepShadow
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1058
+      width: 776
+      height: 178
+    spriteID: e873743f146cae240b80ff0d98b28889
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1058}
+    spritePosition: {x: 69, y: 9}
   spriteImportData: []
   rigSpriteImportData: []
   sharedRigSpriteImportData: []
@@ -4894,50 +4916,40 @@ ScriptedImporter:
   resliceFromLayer: 0
   pSDLayerImportSetting: []
   psdLayers:
-  - name: "\uD3F4\uB354 1"
-    spriteName: 
-    isGroup: 1
-    parentIndex: -1
-    spriteID: d7f9a4d50405bb04984c2e4cf1535f9e
-    layerID: 15
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
   - name: facehair
     spriteName: facehair
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: 51abb0387bd86a94d9f4680357ece158
     layerID: 14
-    mosaicPosition: {x: 4, y: 1260}
+    mosaicPosition: {x: 788, y: 1058}
     flatten: 0
     isImported: 1
     isVisible: 1
   - name: body_1
     spriteName: body_1
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: e557b8826303648408a53f24c66c074c
     layerID: 13
-    mosaicPosition: {x: 221, y: 1191}
+    mosaicPosition: {x: 575, y: 775}
     flatten: 0
     isImported: 1
     isVisible: 1
   - name: baisc
     spriteName: baisc
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: e424e6d2525aa1c4384ab3a2072fab29
     layerID: 8
-    mosaicPosition: {x: 4, y: 1058}
+    mosaicPosition: {x: 358, y: 642}
     flatten: 0
     isImported: 1
     isVisible: 1
   - name: hair_1
     spriteName: hair_1
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: d0081755c8d437348910fb44cdac9071
     layerID: 7
     mosaicPosition: {x: 4, y: 642}
@@ -4947,7 +4959,7 @@ ScriptedImporter:
   - name: hair_2
     spriteName: hair_2
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: 20236fc12116ad14f95c0ea18b95965b
     layerID: 6
     mosaicPosition: {x: 4, y: 4}
@@ -4957,33 +4969,33 @@ ScriptedImporter:
   - name: body_3
     spriteName: body_3
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: 70b593a7f48c08846b2dff398ee65c2e
     layerID: 5
-    mosaicPosition: {x: 826, y: 4}
+    mosaicPosition: {x: 671, y: 642}
     flatten: 0
     isImported: 1
     isVisible: 1
   - name: body_2
     spriteName: body_2
     isGroup: 0
-    parentIndex: 0
+    parentIndex: -1
     spriteID: 1d7638992d6ca3949b6cd50ecf7c41e4
     layerID: 4
-    mosaicPosition: {x: 221, y: 1058}
+    mosaicPosition: {x: 575, y: 642}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: "\uC6A9\uC9C0"
-    spriteName: 
+  - name: SheepShadow
+    spriteName: SheepShadow
     isGroup: 0
     parentIndex: -1
-    spriteID: be8a91379fffaa149b02b5b011feca63
-    layerID: 2
-    mosaicPosition: {x: 0, y: 0}
+    spriteID: e873743f146cae240b80ff0d98b28889
+    layerID: 18
+    mosaicPosition: {x: 4, y: 1058}
     flatten: 0
-    isImported: 0
-    isVisible: 0
+    isImported: 1
+    isVisible: 1
   mosaicPSDLayers: []
   rigPSDLayers: []
   sharedRigPSDLayers: []

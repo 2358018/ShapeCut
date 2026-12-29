@@ -112,7 +112,7 @@ ScriptedImporter:
       y: 4
       width: 138
       height: 216
-    spriteID: 3357a2d8d4650c7458bb4401ab502e54
+    spriteID: d8bf6be89a74f4345a6c950bc716985b
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -134,7 +134,7 @@ ScriptedImporter:
       y: 228
       width: 130
       height: 210
-    spriteID: e2d0f37eb8a8a544bb892113bdf356fb
+    spriteID: ac8c2a3a199459e45acf305d97a244d1
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -144,7 +144,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 233, y: 228}
     spritePosition: {x: 296, y: 47}
-  - name: "\uB808\uC774\uC5B4 1"
+  - name: 2
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -156,7 +156,7 @@ ScriptedImporter:
       y: 4
       width: 108
       height: 362
-    spriteID: 92bee102a66b6f641b28cc5442c707af
+    spriteID: 7df767fc263c2de47994c3695c0b8778
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -166,7 +166,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
     spritePosition: {x: 213, y: 229}
-  - name: "\uB808\uC774\uC5B4 2"
+  - name: 1
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -178,7 +178,7 @@ ScriptedImporter:
       y: 4
       width: 105
       height: 353
-    spriteID: 0c1ef0e9089d1ae4e85d46d04dcd61cd
+    spriteID: 114ba990668656244832dc349112fa61
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -263,8 +263,8 @@ ScriptedImporter:
     spriteName: 
     isGroup: 1
     parentIndex: -1
-    spriteID: dcb19710b16112b4f8cd77cfc9e6820d
-    layerID: 0
+    spriteID: b2d68374a0a6bf64ebc72290b1814a6d
+    layerID: 14
     mosaicPosition: {x: 0, y: 0}
     flatten: 0
     isImported: 0
@@ -273,8 +273,8 @@ ScriptedImporter:
     spriteName: 
     isGroup: 0
     parentIndex: 0
-    spriteID: 7289c99347224514fb0e673616a7dba5
-    layerID: 72261896
+    spriteID: 34fe6747b723cca47bb9c38793ce186f
+    layerID: 13
     mosaicPosition: {x: 0, y: 0}
     flatten: 0
     isImported: 0
@@ -283,8 +283,8 @@ ScriptedImporter:
     spriteName: 
     isGroup: 0
     parentIndex: 0
-    spriteID: 1f5dfcbffd4c4634e96004652b4f0dc5
-    layerID: 1144011567
+    spriteID: ba0e654ca62665643bc98eee143373e4
+    layerID: 12
     mosaicPosition: {x: 0, y: 0}
     flatten: 0
     isImported: 0
@@ -293,8 +293,8 @@ ScriptedImporter:
     spriteName: 
     isGroup: 1
     parentIndex: -1
-    spriteID: 297151a2b7ae0fb4fb9ce676b7344bfa
-    layerID: -453846824
+    spriteID: 28e693fcefab53446ac275b3d19462da
+    layerID: 10
     mosaicPosition: {x: 0, y: 0}
     flatten: 0
     isImported: 0
@@ -303,8 +303,8 @@ ScriptedImporter:
     spriteName: "\uB808\uC774\uC5B4 1 \uBCF5\uC0AC"
     isGroup: 0
     parentIndex: 3
-    spriteID: 3357a2d8d4650c7458bb4401ab502e54
-    layerID: 1144011662
+    spriteID: d8bf6be89a74f4345a6c950bc716985b
+    layerID: 9
     mosaicPosition: {x: 233, y: 4}
     flatten: 0
     isImported: 1
@@ -313,52 +313,32 @@ ScriptedImporter:
     spriteName: "\uB808\uC774\uC5B4 2 \uBCF5\uC0AC 2"
     isGroup: 0
     parentIndex: 3
-    spriteID: e2d0f37eb8a8a544bb892113bdf356fb
-    layerID: 72258761
+    spriteID: ac8c2a3a199459e45acf305d97a244d1
+    layerID: 8
     mosaicPosition: {x: 233, y: 228}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: "\uD3F4\uB354 1"
-    spriteName: 
-    isGroup: 1
-    parentIndex: -1
-    spriteID: fecf4a1fb3f0a1d438c7269ad6a665dd
-    layerID: -803473935
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 1
-  - name: "\uB808\uC774\uC5B4 1"
-    spriteName: "\uB808\uC774\uC5B4 1"
+  - name: 2
+    spriteName: 2
     isGroup: 0
-    parentIndex: 6
-    spriteID: 92bee102a66b6f641b28cc5442c707af
-    layerID: 1553084317
+    parentIndex: -1
+    spriteID: 7df767fc263c2de47994c3695c0b8778
+    layerID: 5
     mosaicPosition: {x: 4, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: "\uB808\uC774\uC5B4 2"
-    spriteName: "\uB808\uC774\uC5B4 2"
+  - name: 1
+    spriteName: 1
     isGroup: 0
-    parentIndex: 6
-    spriteID: 0c1ef0e9089d1ae4e85d46d04dcd61cd
-    layerID: 1553084320
+    parentIndex: -1
+    spriteID: 114ba990668656244832dc349112fa61
+    layerID: 4
     mosaicPosition: {x: 120, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: "\uC6A9\uC9C0"
-    spriteName: 
-    isGroup: 0
-    parentIndex: -1
-    spriteID: 66b8e72bc5a6a634d9ccb403ae9d1e86
-    layerID: -834642459
-    mosaicPosition: {x: 0, y: 0}
-    flatten: 0
-    isImported: 0
-    isVisible: 0
   mosaicPSDLayers: []
   rigPSDLayers: []
   sharedRigPSDLayers: []
