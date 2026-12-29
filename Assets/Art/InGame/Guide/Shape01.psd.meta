@@ -138,7 +138,20 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 101, y: -102}
+      - {x: 151, y: -102}
+      - {x: 151, y: 102}
+      - {x: 102, y: 102}
+      - {x: 102, y: 151}
+      - {x: -102, y: 151}
+      - {x: -102, y: 102}
+      - {x: -151, y: 102}
+      - {x: -151, y: -103}
+      - {x: -101, y: -103}
+      - {x: -101, y: -151}
+      - {x: 101, y: -151}
     indices: 
     edges: []
     tessellationDetail: 0

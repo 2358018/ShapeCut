@@ -53,6 +53,8 @@ public class CutCursor : MonoBehaviour
     public float minTurnGap = 0.2f;
     [Tooltip("화면 맨 아래보다 더 내려갈 수 있는 거리 (월드 단위)")]
     public float bottomExtra = 1f;
+    [Tooltip("털이 애니메이션으로 커져도 잘리도록 판정용 선의 양끝을 늘리는 길이")]
+    public float endExtension = 0.3f;
     Vector2 moveDirection;
     float lastSide;          // 마지막으로 옆으로 간 쪽 (-1, 0, 1)
     float forwardSinceSide;  // 그 뒤로 앞으로 나아간 거리
@@ -492,19 +494,20 @@ public class CutCursor : MonoBehaviour
         var readyTargets = new List<Cuttable>();
 
         Cuttable[] targets = FindObjectsByType<Cuttable>(FindObjectsSortMode.None);
+        List<Vector2> cutLine = ExtendEnds(path);  
         foreach (Cuttable target in targets)
         {
             if (target == null || target.cut || target.AlreadyCutBy(controls))
                 continue;
 
             // 같은 커서 선이라도, 그림마다 외곽선이 다르므로 따로 검사합니다.
-            if (!CanCut(target, path))
+            if (!CanCut(target, cutLine))
             {
                 Debug.Log(target.name + " 은(는) 이번 선으로 잘리지 않습니다.");
                 continue;
             }
 
-            target.SaveCut(controls, path);
+            target.SaveCut(controls, cutLine);
             registeredAny = true;
             HasRegisteredCut = true;
             Debug.Log(target.name + " 에 이번 커서 선을 저장했습니다.");
@@ -878,17 +881,30 @@ public class CutCursor : MonoBehaviour
         }
 
         List<Vector2> sketchOutline = SpriteCutUtility.GetWorldOutline(sketch);
-        SimilarityResult result = ShapeSimilarity.Compare(pieces, sketchOutline);
+        // 덜 자름 가중치는 두 커서가 같아야 하므로 StageManager의 값을 함께 씁니다.
+        StageManager stage = FindFirstObjectByType<StageManager>();
+        float underCutWeight = stage != null ? stage.underCutWeight : 1f;
+        SimilarityResult result = ShapeSimilarity.Compare(pieces, sketchOutline, underCutWeight);
 
-        // 기준값을 조정할 때 참고하도록 기존 방식(가장 넓은 조각 하나)의 점수도 출력합니다.
+        // 기준값을 조정할 때 참고하도록 가장 넓은 조각 하나만 채점한 점수도 출력합니다.
         float oldPercent = 0f;
         if (largestPiece != null)
-            oldPercent = ShapeSimilarity.Compare(new List<List<Vector2>> { largestPiece }, sketchOutline).Similarity;
+            oldPercent = ShapeSimilarity.Compare(new List<List<Vector2>> { largestPiece }, sketchOutline, underCutWeight).Similarity;
 
         Debug.Log("유사도: " + result.Similarity.ToString("0.0") + "%"
             + " / 덜 자름: " + result.UnderCut.ToString("0.0") + "%"
             + " / 더 자름: " + result.OverCut.ToString("0.0") + "%"
-            + " (기존 방식: " + oldPercent.ToString("0.0") + "%, 채점한 조각: " + pieces.Count + "개)");
+            + " (가장 넓은 조각만: " + oldPercent.ToString("0.0") + "%, 채점한 조각: " + pieces.Count + "개)");
+        return result;
+    }
+    List<Vector2> ExtendEnds(List<Vector2> source)
+    {
+        var result = new List<Vector2>(source);
+        int last = source.Count - 1;
+        Vector2 startDir = (source[0] - source[1]).normalized;
+        Vector2 endDir = (source[last] - source[last - 1]).normalized;
+        result.Insert(0, source[0] + startDir * endExtension);
+        result.Add(source[last] + endDir * endExtension);
         return result;
     }
 }

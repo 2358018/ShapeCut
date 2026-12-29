@@ -15,12 +15,13 @@ public class SimilarityDisplay : MonoBehaviour
 
     public void Show(SimilarityResult result)
     {
-        if (label == null)
-            return;
+        SetPercent(result.Similarity);
+    }
 
-        // 둘째 줄은 작게 표시해 기존 텍스트 상자 근처에 들어가게 합니다.
-        label.text = "Similar " + result.Similarity.ToString("0") + "%\n"
-            + "<size=60%>Under " + result.UnderCut.ToString("0") + "% / Over "
-            + result.OverCut.ToString("0") + "%</size>";
+    // 결과 판넬이 숫자를 0%부터 올릴 때도 사용합니다.
+    public void SetPercent(float percent)
+    {
+        if (label != null)
+            label.text = percent.ToString("0.0") + "%";
     }
 }

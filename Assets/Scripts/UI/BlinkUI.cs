@@ -50,6 +50,12 @@ public class BlinkUI : MonoBehaviour
         foreach (SpriteRenderer arrow in arrows)
             arrow.gameObject.SetActive(visible);
         foreach (CanvasGroup guide in keyGuides)
+        {
+            // 부모가 꺼져 있으면 자식을 켜도 보이지 않으므로 함께 켭니다. (Arrow 묶음)
+            Transform parent = guide.transform.parent;
+            if (visible && parent != null && !parent.gameObject.activeSelf)
+                parent.gameObject.SetActive(true);
             guide.gameObject.SetActive(visible);
+        }
     }
 }

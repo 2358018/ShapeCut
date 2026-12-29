@@ -13,8 +13,9 @@ public class StageManager : MonoBehaviour
     [Range(0f, 100f)]
     [Tooltip("유사도가 이 값(%) 이하이면 실패합니다.")]
     public float failSimilarity = 60f;
-    [Tooltip("실패한 뒤 다시 시작할 때까지 기다리는 시간(초)")]
-    public float restartDelay = 1.5f;
+    [Range(0f, 2f)]
+    [Tooltip("덜 자른 털의 감점 배율. 1이면 더 자른 경우와 똑같이 감점하고, 작을수록 털이 남아도 너그럽습니다.")]
+    public float underCutWeight = 1f;
     [Tooltip("누르면 언제든지 스테이지를 처음부터 다시 시작하는 키")]
     public Key restartKey = Key.R;
 
@@ -24,11 +25,28 @@ public class StageManager : MonoBehaviour
     [Tooltip("켜면 카운트다운 중에만 바꿀 수 있고, 끄면 플레이 중에도 바꿀 수 있습니다.")]
     public bool switchOnlyDuringCountdown = true;
 
+    [Header("결과 연출")]
+    [Tooltip("자른 뒤 카메라가 움직이기 전까지 멈춰 있는 시간(초). 잘린 털이 사라지는 시간과 맞춥니다.")]
+    public float resultHoldSeconds = 0.6f;
+    [Tooltip("카메라가 오른쪽으로 이동하는 거리 (월드 단위). 클수록 양이 화면 왼쪽으로 갑니다.")]
+    public float cameraOffsetX = 4.5f;
+    [Tooltip("카메라가 이동하는 시간(초)")]
+    public float cameraMoveSeconds = 0.7f;
+    [Tooltip("카메라가 멈추기 몇 초 전에 판넬을 띄울지")]
+    public float panelLeadSeconds = 0.2f;
+    [Tooltip("비워 두면 씬에서 찾습니다.")]
+    public ResultPanel resultPanel;
+
     [Header("연결")]
     public SceneDivider divider;
     public CutCursor[] cursors;
     public TextMeshProUGUI countdownText;
     public BlinkUI blinkUI;
+
+    [Header("밑그림")]
+    public SketchView sketchView;
+    public GameObject sketchButton;
+    public Key sketchKey = Key.H;
     const float StartTextSeconds = 0.7f;
 
     enum Phase
@@ -53,7 +71,9 @@ public class StageManager : MonoBehaviour
             RestartStage();
             return;
         }
-
+        if (phase == Phase.Result && sketchView != null
+            && sketchKey != Key.None && keyboard[sketchKey].wasPressedThisFrame)
+            sketchView.Toggle();
         bool canSwitch = phase == Phase.Countdown
             || (phase == Phase.Playing && !switchOnlyDuringCountdown);
         if (!canSwitch || switchKey == Key.None)
@@ -72,6 +92,11 @@ public class StageManager : MonoBehaviour
 
     IEnumerator Start()
     {
+        if (sketchButton != null) sketchButton.SetActive(false);
+        if (resultPanel == null)
+            resultPanel = FindFirstObjectByType<ResultPanel>(FindObjectsInactive.Include);
+        if (resultPanel != null && resultPanel.restartButton != null)
+            resultPanel.restartButton.onClick.AddListener(RestartStage);
         // 1) 예고: 커서를 멈추고 밑그림을 보여줍니다.
         SetCursors(false);
         blinkUI.SetVisible(true);
@@ -104,18 +129,62 @@ public class StageManager : MonoBehaviour
 
         // 4) 결과: 커서를 멈추고 성공/실패를 표시합니다.
         phase = Phase.Result;
+        if (sketchView != null) sketchView.SetVisible(false);
+        if (sketchButton != null) sketchButton.SetActive(true);
         SetCursors(false);
         countdownText.gameObject.SetActive(true);
         countdownText.text = success ? "SUCCESS!" : "FAIL";
 
         if (success && divider != null)
             divider.Hide();
-        // 5) 실패하면 잠시 뒤 스테이지를 처음부터 다시 시작합니다.
-        if (!success)
+
+        // 5) 잠깐 멈춘 뒤 카메라를 옮기고 판넬을 띄웁니다. 재시작은 판넬의 버튼으로 합니다.
+        yield return new WaitForSeconds(resultHoldSeconds);
+        if (resultPanel == null)
         {
-            yield return new WaitForSeconds(restartDelay);
-            RestartStage();
+            Debug.LogWarning("ResultPanel을 찾지 못해 결과 판넬을 띄우지 않습니다.");
+            yield break;
         }
+        countdownText.gameObject.SetActive(false);
+        yield return MoveCameraAndShowPanel(success);
+    }
+
+    // 카메라를 오른쪽으로 부드럽게 옮기고, 멈추기 조금 전에 판넬을 띄웁니다.
+    IEnumerator MoveCameraAndShowPanel(bool success)
+    {
+        Camera cam = Camera.main;
+        float similarity = GetFinalSimilarity();
+        bool panelShown = false;
+
+        if (cam != null)
+        {
+            Vector3 from = cam.transform.position;
+            Vector3 to = from + Vector3.right * cameraOffsetX;
+            for (float time = 0f; time < cameraMoveSeconds; time += Time.deltaTime)
+            {
+                float progress = Mathf.SmoothStep(0f, 1f, time / cameraMoveSeconds);
+                cam.transform.position = Vector3.Lerp(from, to, progress);
+                if (!panelShown && time >= cameraMoveSeconds - panelLeadSeconds)
+                {
+                    resultPanel.Show(success, similarity);
+                    panelShown = true;
+                }
+                yield return null;
+            }
+            cam.transform.position = to;
+        }
+
+        if (!panelShown)
+            resultPanel.Show(success, similarity);
+    }
+
+    // 자르기를 끝내지 못했으면 0%입니다.
+    float GetFinalSimilarity()
+    {
+        foreach (CutCursor cursor in cursors)
+            if (cursor.CutCompleted)
+                return cursor.SimilarityPercent;
+        return 0f;
     }
 
     // 지금 스테이지를 처음부터 다시 시작합니다.
