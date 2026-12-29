@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d777591524dc51647b4db3fd719ed113, type: 3}
   m_Name: StoneSheep
   m_EditorClassIdentifier: Assembly-CSharp::SheepData
-  displayName: "\uB3CC \uC591"
+  displayName: "\u3131- \uC591"
   sheepPrefab: {fileID: 8386218929585768534, guid: 4d07955313e8d8c47a6299ffb60ce9b2, type: 3}
   sketch: {fileID: 2059814807841768054, guid: a9a55e792760b654ea0850c7948b2c4a, type: 3}
   sketchFill: {fileID: -3892584975808575207, guid: a9a55e792760b654ea0850c7948b2c4a, type: 3}

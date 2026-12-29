@@ -43,7 +43,7 @@ public class CutCursor : MonoBehaviour
     [Tooltip("키를 뗐을 때 1초에 직진 쪽으로 돌아오는 각도. 0이면 꺾인 각도를 그대로 유지합니다.")]
     public float steerReturnSpeed = 240f;
     [Min(0f)]
-    [Tooltip("S나 아래 방향키를 누르는 동안 1초에 직진 쪽으로 맞춰지는 각도. 0이면 보정하지 않습니다.")]
+    [Tooltip("진행 방향 키를 누르는 동안 1초에 직진 쪽으로 맞춰지는 각도. 0이면 보정하지 않습니다.")]
     public float steerAlignSpeed = 360f;
 
     [Header("이동 공통")]
@@ -72,6 +72,30 @@ public class CutCursor : MonoBehaviour
     {
         get { return startDirection.sqrMagnitude > 0.0001f ? startDirection.normalized : Vector2.down; }
     }
+
+    // 진행 방향이 세로보다 가로에 가까우면 true (45도가 경계)
+    public bool MovesHorizontally
+    {
+        get { return Mathf.Abs(Forward.x) > Mathf.Abs(Forward.y); }
+    }
+
+    // 앞으로 가는 키의 화면 방향. StartGuide도 이 값으로 키를 강조합니다.
+    public Vector2 ForwardKeyDirection
+    {
+        get
+        {
+            return MovesHorizontally
+                ? new Vector2(Mathf.Sign(Forward.x), 0f)
+                : new Vector2(0f, Mathf.Sign(Forward.y));
+        }
+    }
+
+    // 옆으로 꺾는 키의 화면 방향. 세로로 가면 오른쪽(A/D), 가로로 가면 위쪽(W/S)입니다.
+    Vector2 SideKeyDirection
+    {
+        get { return MovesHorizontally ? Vector2.up : Vector2.right; }
+    }
+
     public float pointSpacing = 0.05f;
     public float touchRadius = 0.08f;
     public ControlScheme controls = ControlScheme.Wasd;
@@ -151,7 +175,9 @@ public class CutCursor : MonoBehaviour
         Vector2 input = ReadMoveInput(keyboard);
         if (activeMoveMode == MoveMode.Steer)
         {
-            MoveWithSteering(input.x, input.y < 0f, Time.deltaTime);
+            float sideInput = Vector2.Dot(input, SideKeyDirection);
+            bool align = Vector2.Dot(input, ForwardKeyDirection) > 0f;
+            MoveWithSteering(sideInput, align, Time.deltaTime);
         }
         else
         {
@@ -294,13 +320,14 @@ public class CutCursor : MonoBehaviour
     }
 
     // 각도 회전 방식: 진행 각도를 서서히 돌립니다. 이동 속도는 항상 moveSpeed로 일정합니다.
-    // align: S나 아래 방향키를 누르고 있으면 true. 중심축과 평행한 직진 방향으로 서서히 맞춥니다.
+    // sideInput: 꺾는 키 입력. 오른쪽(가로로 갈 때는 위쪽)이 양수입니다.
+    // align: 진행 방향 키를 누르고 있으면 true. 중심축과 평행한 직진 방향으로 서서히 맞춥니다.
     void MoveWithSteering(float sideInput, bool align, float deltaTime)
     {
-        // 앞 방향에 수직이면서 화면 오른쪽을 향하는 방향
+        // 앞 방향에 수직이면서, 꺾는 키의 화면 방향(오른쪽 또는 위쪽)을 향하는 방향
         Vector2 forward = Forward;
         Vector2 side = new Vector2(-forward.y, forward.x);
-        if (side.x < 0f)
+        if (Vector2.Dot(side, SideKeyDirection) < 0f)
             side = -side;
 
         float previousAngle = steerAngle;

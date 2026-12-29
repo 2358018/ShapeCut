@@ -88,11 +88,12 @@ public class SceneDivider : MonoBehaviour
         return new Vector2(-direction.y, direction.x);
     }
 
-    // 선에 수직이면서 화면 왼쪽을 향하는 방향. 선이 가로면 위쪽입니다.
+    // 선에 수직이면서 WASD 가위 쪽을 향하는 방향.
+    // 선이 세로에 가까우면 왼쪽, 가로에 가까우면 위쪽입니다. (45도가 경계)
     public Vector2 GetLeftNormal()
     {
         Vector2 normal = GetNormal();
-        bool pointsLeft = Mathf.Abs(normal.x) > 0.01f ? normal.x < 0f : normal.y > 0f;
+        bool pointsLeft = Mathf.Abs(normal.x) >= Mathf.Abs(normal.y) ? normal.x < 0f : normal.y > 0f;
         return pointsLeft ? normal : -normal;
     }
 

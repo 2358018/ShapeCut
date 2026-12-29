@@ -175,8 +175,93 @@ public static class LevelSetupTool
         EditorUtility.SetDirty(resultPanel);
         PrefabUtility.RecordPrefabInstancePropertyModifications(resultPanel);
 
+        bool guideReady = ConnectStartGuide();
         EditorSceneManager.MarkSceneDirty(scene);
-        return EditorSceneManager.SaveScene(scene);
+        return EditorSceneManager.SaveScene(scene) && guideReady;
+    }
+
+    // ---------------------------------------------------------------- 시작 안내 (화살표, 키 이미지)
+
+    [MenuItem("ShapeCut/시작 안내 연결")]
+    static void InstallStartGuide()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            EditorUtility.DisplayDialog("ShapeCut", "플레이를 멈춘 뒤 다시 눌러 주세요.", "확인");
+            return;
+        }
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
+        Scene scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
+        bool success = ConnectStartGuide();
+        if (success)
+        {
+            EditorSceneManager.MarkSceneDirty(scene);
+            success = EditorSceneManager.SaveScene(scene);
+        }
+        EditorUtility.DisplayDialog("ShapeCut", success
+            ? "연결이 끝났습니다. LevelLoader의 Test Level을 바꿔 가며 플레이해 보세요."
+            : "연결하지 못했습니다. Console의 빨간 메시지를 확인해 주세요.", "확인");
+    }
+
+    static bool ConnectStartGuide()
+    {
+        Canvas canvas = Object.FindFirstObjectByType<Canvas>();
+        SceneDivider divider = Object.FindFirstObjectByType<SceneDivider>();
+        CutCursor[] cursors = Object.FindObjectsByType<CutCursor>(FindObjectsSortMode.None);
+        CutCursor wasd = cursors.FirstOrDefault(c => c.controls == CutCursor.ControlScheme.Wasd);
+        CutCursor arrowKeys = cursors.FirstOrDefault(c => c.controls == CutCursor.ControlScheme.ArrowKeys);
+        if (canvas == null || divider == null || wasd == null || arrowKeys == null)
+        {
+            Debug.LogError("SampleScene에서 Canvas, 중심선, 가위 2개 중 일부를 찾지 못했습니다.");
+            return false;
+        }
+
+        var guides = new[]
+        {
+            CreateGuide(canvas, wasd, "Arrow/ArrowLeft", "KeyBoard", "W", "S", "A", "D"),
+            CreateGuide(canvas, arrowKeys, "Arrow/ArrowRight", "ArrowKey", "Up", "Down", "Left", "Right"),
+        };
+        if (guides.Any(guide => guide == null))
+            return false;
+
+        // 값을 조절해 둔 StartGuide가 있으면 연결만 새로 합니다.
+        StartGuide startGuide = Object.FindFirstObjectByType<StartGuide>();
+        if (startGuide == null)
+            startGuide = new GameObject("StartGuide").AddComponent<StartGuide>();
+        startGuide.canvas = canvas;
+        startGuide.divider = divider;
+        startGuide.guides = guides;
+        EditorUtility.SetDirty(startGuide);
+        return true;
+    }
+
+    static StartGuide.CursorGuide CreateGuide(Canvas canvas, CutCursor cursor, string arrowPath, string keysPath,
+        string up, string down, string left, string right)
+    {
+        var guide = new StartGuide.CursorGuide
+        {
+            cursor = cursor,
+            arrow = FindInCanvas<RectTransform>(canvas, arrowPath),
+            keys = FindInCanvas<RectTransform>(canvas, keysPath),
+            up = FindInCanvas<Graphic>(canvas, keysPath + "/" + up),
+            down = FindInCanvas<Graphic>(canvas, keysPath + "/" + down),
+            left = FindInCanvas<Graphic>(canvas, keysPath + "/" + left),
+            right = FindInCanvas<Graphic>(canvas, keysPath + "/" + right),
+        };
+        bool complete = guide.arrow != null && guide.keys != null
+            && guide.up != null && guide.down != null && guide.left != null && guide.right != null;
+        return complete ? guide : null;
+    }
+
+    static T FindInCanvas<T>(Canvas canvas, string path) where T : Component
+    {
+        Transform item = canvas.transform.Find(path);
+        T component = item != null ? item.GetComponent<T>() : null;
+        if (component == null)
+            Debug.LogError("SampleScene의 Canvas에서 " + path + "을(를) 찾지 못했습니다.");
+        return component;
     }
 
     // ---------------------------------------------------------------- 레벨 선택 씬

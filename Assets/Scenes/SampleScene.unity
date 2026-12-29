@@ -1655,6 +1655,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sketch
       objectReference: {fileID: 0}
+    - target: {fileID: 5328045949397424543, guid: 69741b64fb809194c845584ef73b3023, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8118815872013820467, guid: 69741b64fb809194c845584ef73b3023, type: 3}
       propertyPath: m_LocalScale.x
       value: 2

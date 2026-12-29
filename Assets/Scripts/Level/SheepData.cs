@@ -9,7 +9,7 @@ public class LevelSettings
     [Tooltip("중심축의 각도. 가위는 축의 끝에서 출발합니다.\n0 = 위에서 아래로, 90 = 오른쪽에서, 180 = 아래에서 위로, -90 = 왼쪽에서")]
     public float axisAngle;
     [Range(-2f, 2f)]
-    [Tooltip("중심축과 가위 시작 위치를 옆으로 옮기는 거리 (월드 단위). 양수면 오른쪽입니다.")]
+    [Tooltip("중심축과 가위 시작 위치를 옆으로 옮기는 거리 (월드 단위). 양수면 오른쪽, 축이 가로에 가까우면 아래쪽입니다.")]
     public float axisOffset;
     [Range(-180f, 180f)]
     [Tooltip("밑그림을 돌리는 각도. 양수면 시계 반대 방향입니다.")]
