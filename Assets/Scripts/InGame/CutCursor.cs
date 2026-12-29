@@ -123,7 +123,7 @@ public class CutCursor : MonoBehaviour
     [Tooltip("가위 크기")]
     public float scissorsScale = 0.2f;
     [Tooltip("프리팹 중심에서 날 끝까지의 거리")]
-    public Vector2 scissorsTip = new Vector2(0f, 2.9f);
+    public Vector2 scissorsTip = new Vector2(0f, 0f);
     [Tooltip("1초에 회전하는 각도. 클수록 빨리 돕니다.")]
     public float turnSpeed = 720f;
     [Tooltip("가위질 속도. 2면 0.4초에 한 번 싹뚝합니다.")]

@@ -1819,26 +1819,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
-    - target: {fileID: 781501743126368184, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: floorHeight
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3233846607436821796, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: arrows.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3233846607436821796, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: 'arrows.Array.data[0]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3233846607436821796, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: 'arrows.Array.data[1]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3233846607436821796, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: keyGuides.Array.size
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 3233846607436821796, guid: 0638ae97289530143b44db884aa704f9, type: 3}
       propertyPath: 'keyGuides.Array.data[0]'
       value: 
@@ -1859,38 +1839,6 @@ PrefabInstance:
       propertyPath: sketch
       value: 
       objectReference: {fileID: 1354932095}
-    - target: {fileID: 5592646239491717393, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: moveSpeed
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592646239491717393, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: steerSpeed
-      value: 360
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592646239491717393, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: maxSideSpeed
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592646239491717393, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: maxSteerAngle
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592646239491717393, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: steerAlignSpeed
-      value: 720
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592646239491717393, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: sideAcceleration
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592646239491717393, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: sideDeceleration
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592646239491717393, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: steerReturnSpeed
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6576443531365092811, guid: 0638ae97289530143b44db884aa704f9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1935,50 +1883,8 @@ PrefabInstance:
       propertyPath: sketch
       value: 
       objectReference: {fileID: 1354932095}
-    - target: {fileID: 6617887192916133671, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: moveSpeed
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6617887192916133671, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: steerSpeed
-      value: 360
-      objectReference: {fileID: 0}
-    - target: {fileID: 6617887192916133671, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: maxSideSpeed
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 6617887192916133671, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: maxSteerAngle
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 6617887192916133671, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: steerAlignSpeed
-      value: 720
-      objectReference: {fileID: 0}
-    - target: {fileID: 6617887192916133671, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: sideAcceleration
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6617887192916133671, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: sideDeceleration
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6617887192916133671, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: steerReturnSpeed
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6735401032945787976, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: ballRange.x
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 6735401032945787976, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-      propertyPath: ballRange.y
-      value: 50
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 3459780845040583617, guid: 0638ae97289530143b44db884aa704f9, type: 3}
-    - {fileID: 3386189159769167526, guid: 0638ae97289530143b44db884aa704f9, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0638ae97289530143b44db884aa704f9, type: 3}

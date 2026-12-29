@@ -98,7 +98,7 @@ MonoBehaviour:
   spinSpeed: 360
   popTime: 0.15
   landingDistance: {x: 4, y: 7.5}
-  floorHeight: 0
+  floorHeight: -1
   bounciness: 0.25
   friction: 0.6
   hairballLayer: 8
@@ -118,7 +118,7 @@ MonoBehaviour:
   fadeTime: 0.6
   endScale: 0.85
   fillRatio: 1
-  ballRange: {x: 5, y: 20}
+  ballRange: {x: 25, y: 50}
   popUpSpeed: {x: 2, y: 4}
   spread: {x: 0.3, y: 1.5}
 --- !u!1 &2874535008781758672
@@ -215,188 +215,6 @@ EdgeCollider2D:
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
   m_UseAdjacentEndPoint: 0
---- !u!1 &3386189159769167526
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5465852612837230463}
-  - component: {fileID: 2964650992279525690}
-  m_Layer: 0
-  m_Name: ArrowDir
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5465852612837230463
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3386189159769167526}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
-  m_LocalPosition: {x: 0.4, y: -0.5, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 635120557081633968}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
---- !u!212 &2964650992279525690
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3386189159769167526}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 99
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 3813978932674886025, guid: cbae9923e66f7744aa1d5b236230b233, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.63, y: 3.83}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
---- !u!1 &3459780845040583617
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3914026574383964683}
-  - component: {fileID: 4275541079276445461}
-  m_Layer: 0
-  m_Name: ArrowDir
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3914026574383964683
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3459780845040583617}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
-  m_LocalPosition: {x: -0.4, y: -0.5, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 377490616064151962}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
---- !u!212 &4275541079276445461
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3459780845040583617}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 99
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: -765150924802650856, guid: d0f54417be51f8b4dbaa35620a70e714, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.63, y: 3.83}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
 --- !u!1 &4050640594808185828
 GameObject:
   m_ObjectHideFlags: 0
@@ -565,8 +383,7 @@ Transform:
   m_LocalPosition: {x: 0.0001, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 5465852612837230463}
+  m_Children: []
   m_Father: {fileID: 6576443531365092811}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5592646239491717393
@@ -581,10 +398,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 580a6756c135180498621da3f68be3ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutCursor
-  moveSpeed: 3
+  moveSpeed: 2
+  maxSteerAngle: 180
+  steerSpeed: 360
+  steerReturnSpeed: 0
+  steerAlignSpeed: 720
   startDirection: {x: 0, y: -1}
   minTurnGap: 0.2
   bottomExtra: 1
+  endExtension: 0.3
   pointSpacing: 0.05
   touchRadius: 0.08
   controls: 1
@@ -598,7 +420,7 @@ MonoBehaviour:
   minSeamLength: 0.05
   scissorsPrefab: {fileID: 6815112033310359188, guid: 1ab0cd21a5fcddd408e9f1144c8c09e1, type: 3}
   scissorsScale: 0.2
-  scissorsTip: {x: 0, y: 2.9}
+  scissorsTip: {x: 0, y: 0}
   turnSpeed: 720
   snipSpeed: 2
 --- !u!58 &2359372275596582806
@@ -667,8 +489,7 @@ Transform:
   m_LocalPosition: {x: -0.0001, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3914026574383964683}
+  m_Children: []
   m_Father: {fileID: 6576443531365092811}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6617887192916133671
@@ -683,10 +504,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 580a6756c135180498621da3f68be3ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutCursor
-  moveSpeed: 3
+  moveSpeed: 2
+  maxSteerAngle: 180
+  steerSpeed: 360
+  steerReturnSpeed: 0
+  steerAlignSpeed: 720
   startDirection: {x: 0, y: -1}
   minTurnGap: 0.2
   bottomExtra: 1
+  endExtension: 0.3
   pointSpacing: 0.05
   touchRadius: 0.08
   controls: 0
@@ -700,7 +526,7 @@ MonoBehaviour:
   minSeamLength: 0.05
   scissorsPrefab: {fileID: 6815112033310359188, guid: 1ab0cd21a5fcddd408e9f1144c8c09e1, type: 3}
   scissorsScale: 0.2
-  scissorsTip: {x: 0, y: 2.9}
+  scissorsTip: {x: 0, y: 0}
   turnSpeed: 720
   snipSpeed: 2
 --- !u!58 &3198376101300547273
@@ -786,13 +612,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
   previewSeconds: 3
   failSimilarity: 60
-  restartDelay: 2.5
+  underCutWeight: 1
+  restartKey: 32
+  switchKey: 3
+  switchOnlyDuringCountdown: 1
+  resultHoldSeconds: 0.6
+  cameraOffsetX: 4.5
+  cameraMoveSeconds: 0.7
+  panelLeadSeconds: 0.2
+  resultPanel: {fileID: 0}
   divider: {fileID: 7408160984385889747}
   cursors:
   - {fileID: 6617887192916133671}
   - {fileID: 5592646239491717393}
   countdownText: {fileID: 0}
   blinkUI: {fileID: 3233846607436821796}
+  sketchView: {fileID: 0}
+  sketchButton: {fileID: 0}
+  sketchKey: 22
+  levelSelectSceneName: LevelSelect
+  endingSceneName: Ending
 --- !u!114 &3233846607436821796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -805,11 +644,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53431ef94d1d17e4a928acb7fe71584c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlinkUI
-  blinkSeconds: 1
+  blinkCount: 2
   minAlpha: 0.1
-  arrows:
-  - {fileID: 4275541079276445461}
-  - {fileID: 2964650992279525690}
+  arrows: []
   keyGuides:
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}

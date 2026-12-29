@@ -103,7 +103,7 @@ TextureImporter:
       name: button_short_0
       rect:
         serializedVersion: 2
-        x: 9
+        x: 20
         y: 22
         width: 342
         height: 114

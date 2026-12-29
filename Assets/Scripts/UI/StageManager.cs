@@ -64,6 +64,13 @@ public class StageManager : MonoBehaviour
 
     Phase phase = Phase.Countdown;
 
+    void Awake()
+    {
+        // 튜토리얼 씬은 TutorialManager가 흐름을 맡습니다.
+        if (SceneManager.GetActiveScene().name == "Tutorial")
+            enabled = false;
+    }
+
     // 전환 키는 여기서만 읽습니다. 커서마다 읽으면 한 번 눌러도 두 번 바뀝니다.
     void Update()
     {
