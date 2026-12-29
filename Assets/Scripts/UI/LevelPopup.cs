@@ -19,10 +19,14 @@ public class LevelPopup : MonoBehaviour
 
     SheepButton[] sheepButtons;
     SheepButton openedBy;   // 닫을 때 다시 선택할 양
+    SheepPageManager pageManager;
 
     void Awake()
     {
-        sheepButtons = FindObjectsByType<SheepButton>(FindObjectsSortMode.None);
+        sheepButtons = FindObjectsByType<SheepButton>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        pageManager = FindFirstObjectByType<SheepPageManager>();
+        if (pageManager == null)
+            pageManager = new GameObject("SheepPageManager").AddComponent<SheepPageManager>();
         foreach (SheepButton sheepButton in sheepButtons)
             sheepButton.Clicked += Open;
         if (closeButton != null)
@@ -39,6 +43,9 @@ public class LevelPopup : MonoBehaviour
 
     public void Open(SheepButton sheepButton)
     {
+        if (pageManager != null && (pageManager.IsTransitioning || !pageManager.IsSheepOnCurrentPage(sheepButton)))
+            return;
+
         SheepData sheep = database != null ? database.GetSheep(sheepButton.sheepIndex) : null;
         if (sheep == null)
         {
@@ -62,6 +69,8 @@ public class LevelPopup : MonoBehaviour
 
         // 팝업 뒤의 양은 키보드로도 고를 수 없게 합니다.
         SetSheepInteractable(false);
+        if (pageManager != null)
+            pageManager.SetPopupOpen(true);
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(selected);
     }
@@ -69,14 +78,26 @@ public class LevelPopup : MonoBehaviour
     public void Close()
     {
         window.SetActive(false);
-        SetSheepInteractable(true);
-        if (openedBy != null && EventSystem.current != null)
+        if (pageManager != null)
+            pageManager.SetPopupOpen(false);
+        else
+            SetSheepInteractable(true);
+
+        if (openedBy != null && EventSystem.current != null
+            && (pageManager == null || pageManager.IsSheepOnCurrentPage(openedBy)))
             EventSystem.current.SetSelectedGameObject(openedBy.gameObject);
     }
 
     void SetSheepInteractable(bool value)
     {
         foreach (SheepButton sheepButton in sheepButtons)
-            if (sheepButton != null) sheepButton.interactable = value;
+        {
+            if (sheepButton == null)
+                continue;
+            if (!value)
+                sheepButton.interactable = false;
+            else if (pageManager == null || pageManager.IsSheepOnCurrentPage(sheepButton))
+                sheepButton.interactable = true;
+        }
     }
 }
