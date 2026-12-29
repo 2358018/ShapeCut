@@ -54,12 +54,15 @@ public class CutCursor : MonoBehaviour
     public Vector2 scissorsTip = new Vector2(0f, 2.9f);
     [Tooltip("1초에 회전하는 각도. 클수록 빨리 돕니다.")]
     public float turnSpeed = 720f;
+    [Tooltip("가위질 속도. 2면 0.4초에 한 번 싹뚝합니다.")]
+    public float snipSpeed = 2f;
     // 가위 손잡이 레이어 이름에 들어 있는 글자 (PSD: "레이어 1 복사", "레이어 2 복사 2")
     const string HandleLayerKeyword = "복사";
 
     readonly List<SpriteRenderer> handleRenderers = new List<SpriteRenderer>();
     Transform scissorsPivot;
     Animator scissorsAnimator;
+    int lastSnip;    // 마지막으로 확인한 가위질 횟수
     float targetAngle;
     readonly List<Vector2> path = new List<Vector2>();
     LineRenderer line;
@@ -118,7 +121,7 @@ public class CutCursor : MonoBehaviour
         // 스프라이트 밖으로 나가면 자르기를 끝냅니다.
         if (cutting && !touchingNow)
             EndCut();
-
+        UpdateSnipEffect();   // 추가
         previousPosition = current;
 
         // 더 나아갈 수 없으면 끝에 도착한 것입니다.
@@ -143,9 +146,25 @@ public class CutCursor : MonoBehaviour
     void SetScissorsMoving(bool moving)
     {
         if (scissorsAnimator != null)
-            scissorsAnimator.speed = moving ? 1f : 0f;
+            scissorsAnimator.speed = moving ? snipSpeed : 0f;
     }
+    // 가위가 닫힐 때마다(애니메이션 한 바퀴) 헤어볼 이펙트를 냅니다.
+    void UpdateSnipEffect()
+    {
+        if (scissorsAnimator == null)
+            return;
 
+        float time = scissorsAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+        int snip = Mathf.FloorToInt(time);
+        if (snip == lastSnip)
+            return;
+
+        lastSnip = snip;
+        if (cutting && WoolCutEffect.Instance != null)
+            WoolCutEffect.Instance.Play(transform, moveDirection);
+        if (cutting && WoolPopcorn.Instance != null)             // 추가
+            WoolPopcorn.Instance.Play(transform.position);       // 추가
+    }
     // 커서 중심이 가운데 선에 가장 가까이 갈 수 있는 거리
     float GetCenterMargin()
     {

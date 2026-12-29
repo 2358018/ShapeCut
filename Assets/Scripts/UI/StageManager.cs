@@ -19,14 +19,14 @@ public class StageManager : MonoBehaviour
     public SceneDivider divider;
     public CutCursor[] cursors;
     public TextMeshProUGUI countdownText;
-    public GameObject[] directionArrows;
+    public BlinkUI blinkUI;
     const float StartTextSeconds = 0.7f;
 
     IEnumerator Start()
     {
         // 1) 예고: 커서를 멈추고 밑그림을 보여줍니다.
         SetCursors(false);
-        SetArrows(true);
+        blinkUI.SetVisible(true);
         countdownText.gameObject.SetActive(true);
 
         // 2) 대기: 남은 초를 표시합니다.
@@ -40,7 +40,7 @@ public class StageManager : MonoBehaviour
 
         // 3) 플레이: 결과가 나올 때까지 매 프레임 확인합니다.
         SetCursors(true);
-        SetArrows(false);
+        blinkUI.SetVisible(false);
         countdownText.text = "START!";
 
         float playTime = 0f;
@@ -100,10 +100,5 @@ public class StageManager : MonoBehaviour
     {
         foreach (CutCursor cursor in cursors)
             cursor.enabled = canMove;
-    }
-    void SetArrows(bool visible)
-    {
-        foreach (GameObject arrow in directionArrows)
-            arrow.SetActive(visible);
     }
 }
