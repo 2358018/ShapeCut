@@ -103,12 +103,12 @@ TextureImporter:
       name: Wool_Hover2_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 34
-        width: 159
+        x: 14
+        y: 32
+        width: 174
         height: 136
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 623a1ae833bd3b1488f20d5c95dd32f6
     internalID: 0
     vertices: []
     indices: 

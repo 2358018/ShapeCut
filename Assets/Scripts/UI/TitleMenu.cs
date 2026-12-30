@@ -27,6 +27,11 @@ public class TitleMenu : MonoBehaviour
         if (settingButton != null) settingButton.onClick.AddListener(OpenSetting);
         if (quitButton != null) quitButton.onClick.AddListener(QuitGame);
 
+        SetupTitleHover(startButton);
+        SetupTitleHover(tutorialButton);
+        SetupTitleHover(settingButton);
+        SetupTitleHover(quitButton);
+
         ResolveSettingPanel();
         if (settingPanel != null) settingPanel.SetActive(true);
     }
@@ -96,6 +101,25 @@ public class TitleMenu : MonoBehaviour
         }
 
         return null;
+    }
+
+    // 타이틀 버튼은 OFFIMG를 그대로 두고, 호버 때 ONIMGS만 켭니다.
+    static void SetupTitleHover(Button button)
+    {
+        if (button == null)
+            return;
+
+        ButtonHover hover = button.GetComponent<ButtonHover>();
+        if (hover == null)
+            return;
+
+        Transform onImages = button.transform.Find("ONIMGS");
+        Transform offImage = button.transform.Find("OFFIMG");
+        if (onImages != null)
+            hover.hoverImage = onImages.gameObject;
+        if (offImage != null)
+            hover.normalImage = offImage.gameObject;
+        hover.overlayHover = true;
     }
 
     static void SetButtonLocked(Button button, bool locked)
