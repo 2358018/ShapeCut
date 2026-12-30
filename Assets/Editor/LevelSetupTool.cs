@@ -476,6 +476,18 @@ public static class LevelSetupTool
             levelButton.levelIndex = i;
             levelButton.recordText = CreateText("Record", icon.transform, font, 26f, brown,
                 new Vector2(0f, -90f), new Vector2(170f, 36f));
+            Image hover = CreateImage("Image", icon.transform, UiFolder + "stage_" + (i + 1) + ".png",
+                Vector2.zero, Vector2.zero);
+            RectTransform hoverRect = hover.rectTransform;
+            hoverRect.anchorMin = Vector2.zero;
+            hoverRect.anchorMax = Vector2.one;
+            hoverRect.offsetMin = Vector2.zero;
+            hoverRect.offsetMax = Vector2.zero;
+            hoverRect.localScale = Vector3.one * 1.12f;
+            hover.raycastTarget = false;
+            hover.gameObject.SetActive(false);
+            hover.transform.SetAsFirstSibling();
+            levelButton.hoverImage = hover.gameObject;
             popup.levelButtons[i] = levelButton;
         }
 
