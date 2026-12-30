@@ -212,6 +212,7 @@ public class WoolPopcorn : MonoBehaviour
         body.linearVelocity = GetPopVelocity(position, radius, targetX, up);
         body.angularVelocity = spinSpeed * Random.Range(-1f, 1f);
         airborneBalls.Add(body);
+        ball.AddComponent<WoolLandingSound>();
 
         StartCoroutine(PopVisual(visual.transform, sprite.bounds.center, scale));
     }
@@ -242,6 +243,16 @@ public class WoolPopcorn : MonoBehaviour
             if (HasLanded(ballCollider))
                 airborneBalls.RemoveAt(i);
         }
+    }
+
+    // 이미 바닥에 쌓인 헤어볼인지 봅니다. 착지 효과음이 이 값을 씁니다.
+    public bool HasBallLanded(Collider2D ballCollider)
+    {
+        if (ballCollider == null || ballCollider.isTrigger)
+            return false;
+
+        Rigidbody2D body = ballCollider.attachedRigidbody;
+        return body != null && !airborneBalls.Contains(body);
     }
 
     // 바닥이나 이미 쌓인 헤어볼에 닿았는지 검사합니다. 공중에서 서로 부딪힌 것은 세지 않습니다.

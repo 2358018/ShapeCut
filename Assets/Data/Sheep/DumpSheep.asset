@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SheepData
   displayName: "\uBA4D\uD55C \uC591"
   sheepPrefab: {fileID: 6203676004512472999, guid: ed61c31a1caf2394f951cd62849ed8a7, type: 3}
-  sketch: {fileID: 7853720821685976752, guid: acc73fd6754087a4389a629d52ebc520, type: 3}
-  sketchFill: {fileID: 0}
+  sketch: {fileID: -8969378536539730538, guid: 0634636fb876fe343ab2770697a5cc37, type: 3}
+  sketchFill: {fileID: -6001702672773595801, guid: 0634636fb876fe343ab2770697a5cc37, type: 3}
   sketchScale: 2
   levels:
   - axisAngle: 0

@@ -32,6 +32,8 @@ public class ResultPanel : MonoBehaviour
     RectTransform rect;
     Vector2 shownPosition;   // 에디터에서 배치한 위치
     GameObject lastSelected; // 마지막으로 선택된 버튼. 버튼이 나타나기 전에는 비어 있습니다.
+    bool behindSettings;
+    bool[] buttonWasInteractable;
 
     void Awake()
     {
@@ -54,6 +56,7 @@ public class ResultPanel : MonoBehaviour
     {
         gameObject.SetActive(true);
         StopAllCoroutines();
+        SoundManager.PlayResult(success, similarity);
         StartCoroutine(ShowRoutine(success, similarity));
     }
 
@@ -106,11 +109,47 @@ public class ResultPanel : MonoBehaviour
         if (lastSelected == null || events == null)
             return;
 
+        if (behindSettings || SettingPanel.IsOpen)
+            return;
+
         GameObject selected = events.currentSelectedGameObject;
         if (selected == null)
             events.SetSelectedGameObject(lastSelected);
         else
             lastSelected = selected;
+    }
+
+    public void SetBehindSettings(bool hidden)
+    {
+        behindSettings = hidden;
+        if (buttons == null)
+            return;
+
+        if (hidden)
+        {
+            buttonWasInteractable = new bool[buttons.Length];
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                Button button = buttons[i] != null ? buttons[i].GetComponent<Button>() : null;
+                if (button == null)
+                    continue;
+                buttonWasInteractable[i] = button.interactable;
+                button.interactable = false;
+            }
+            return;
+        }
+
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            Button button = buttons[i] != null ? buttons[i].GetComponent<Button>() : null;
+            if (button == null)
+                continue;
+            if (buttonWasInteractable != null && i < buttonWasInteractable.Length)
+                button.interactable = buttonWasInteractable[i];
+        }
+
+        if (lastSelected != null && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(lastSelected);
     }
 
     // 처음에는 빠르게, 끝으로 갈수록 천천히 움직입니다.

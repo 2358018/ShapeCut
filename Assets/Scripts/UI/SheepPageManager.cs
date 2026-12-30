@@ -47,6 +47,7 @@ public class SheepPageManager : MonoBehaviour
     int currentPage;
     bool transitioning;
     bool popupOpen;
+    bool settingsOpen;
 
     public int CurrentPage { get { return currentPage; } }
     public bool IsTransitioning { get { return transitioning; } }
@@ -90,7 +91,15 @@ public class SheepPageManager : MonoBehaviour
     {
         popupOpen = open;
         ApplyInputLock();
-        if (!open)
+        if (!open && !settingsOpen)
+            SelectFirstSheepOnPage();
+    }
+
+    public void SetSettingsOpen(bool open)
+    {
+        settingsOpen = open;
+        ApplyInputLock();
+        if (!open && !popupOpen)
             SelectFirstSheepOnPage();
     }
 
@@ -106,7 +115,7 @@ public class SheepPageManager : MonoBehaviour
 
     bool CanTurnPage()
     {
-        return Application.isPlaying && !transitioning && !popupOpen;
+        return Application.isPlaying && !transitioning && !popupOpen && !settingsOpen;
     }
 
     void BindButtons()
@@ -154,6 +163,7 @@ public class SheepPageManager : MonoBehaviour
         transitioning = true;
         ApplyInputLock();
         ClearSelection();
+        SoundManager.StartSheepRun();
 
         int exitDir = nextPage > currentPage ? -1 : 1;     // 다음이면 왼쪽, 이전이면 오른쪽
         int enterFrom = -exitDir;                          // 나가는 쪽의 반대에서 들어옴
@@ -204,6 +214,7 @@ public class SheepPageManager : MonoBehaviour
         PlacePageOnSlots(currentPage);
         ParkOtherPage(currentPage, exitDir);
         transitioning = false;
+        SoundManager.StopSheepRun();
         ApplyInputLock();
         SelectFirstSheepOnPage();
     }
@@ -387,7 +398,7 @@ public class SheepPageManager : MonoBehaviour
 
     void ApplyInputLock()
     {
-        bool sheepUsable = Application.isPlaying && !transitioning && !popupOpen;
+        bool sheepUsable = Application.isPlaying && !transitioning && !popupOpen && !settingsOpen;
         CollectSheepIfNeeded();
 
         if (sheep != null)
@@ -400,8 +411,8 @@ public class SheepPageManager : MonoBehaviour
             }
         }
 
-        bool showPrev = Application.isPlaying && !transitioning && !popupOpen && currentPage > 0;
-        bool showNext = Application.isPlaying && !transitioning && !popupOpen && currentPage < 1;
+        bool showPrev = Application.isPlaying && !transitioning && !popupOpen && !settingsOpen && currentPage > 0;
+        bool showNext = Application.isPlaying && !transitioning && !popupOpen && !settingsOpen && currentPage < 1;
         SetButtonVisible(prevButtonRoot, prevButton, showPrev);
         SetButtonVisible(nextButtonRoot, nextButton, showNext);
 
@@ -500,9 +511,9 @@ public class SheepPageManager : MonoBehaviour
             button.gameObject.SetActive(visible);
     }
 
-    void SelectFirstSheepOnPage()
+    public void SelectFirstSheepOnPage()
     {
-        if (!Application.isPlaying || EventSystem.current == null || transitioning || popupOpen)
+        if (!Application.isPlaying || EventSystem.current == null || transitioning || popupOpen || settingsOpen)
             return;
 
         SheepButton[] pageSheep = GetSheepOnPage(currentPage);

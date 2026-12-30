@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// 레벨 선택 화면의 양입니다. 마우스로 누르거나, 키보드로 골라 Enter를 누를 수 있습니다.
+// 레벨 선택 화면의 양입니다. 마우스로 누르거나, 키보드로 골라 Enter나 Space를 누를 수 있습니다.
 // UI가 아닌 오브젝트라서 Collider2D와, 카메라의 Physics2DRaycaster가 필요합니다.
 public class SheepButton : Selectable, IPointerClickHandler, ISubmitHandler
 {
@@ -69,6 +69,8 @@ public class SheepButton : Selectable, IPointerClickHandler, ISubmitHandler
     {
         if (!IsActive() || !IsInteractable() || jumping || pageRunning)
             return;
+
+        SoundManager.PlaySheep();
 
         if (selectAnim != null)
         {

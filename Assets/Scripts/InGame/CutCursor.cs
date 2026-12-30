@@ -16,19 +16,67 @@ public class CutCursor : MonoBehaviour
         Steer     // 좌우 키로 진행 각도를 서서히 돌리는 방식
     }
 
-    // 두 커서가 함께 쓰는 이동 방식. static이라서 실패 후 다시 시작해도 유지됩니다.
+    const string MoveModeKey = "CutMoveMode";
+
+    // 두 커서가 함께 쓰는 이동 방식. 저장해 두면 게임을 다시 켜도 마지막 선택이 남습니다.
     public static MoveMode CurrentMoveMode { get; private set; }
+    public static bool CanChangeMoveMode { get; private set; }
+    public static event System.Action MoveModeChanged;
+
+    public static void SetCanChangeMoveMode(bool canChange)
+    {
+        CanChangeMoveMode = canChange;
+    }
 
     public static void ToggleMoveMode()
     {
-        CurrentMoveMode = CurrentMoveMode == MoveMode.Instant ? MoveMode.Steer : MoveMode.Instant;
+        if (!CanChangeMoveMode)
+            return;
+
+        SetMoveMode(CurrentMoveMode == MoveMode.Instant ? MoveMode.Steer : MoveMode.Instant);
     }
 
-    // 플레이를 새로 시작하면 항상 기존 방식부터 시작합니다.
+    public static void SetMoveMode(MoveMode mode)
+    {
+        if (!CanChangeMoveMode || CurrentMoveMode == mode)
+            return;
+
+        CurrentMoveMode = mode;
+        SaveMoveMode();
+        if (MoveModeChanged != null)
+            MoveModeChanged();
+    }
+
+    public static string GetMoveModeLabel()
+    {
+        return CurrentMoveMode == MoveMode.Steer ? "천천히 휘기" : "바로 꺾기";
+    }
+
+    // 처음 실행하면 Instant이고, 이후에는 마지막으로 쓴 방식을 불러옵니다.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetMoveMode()
     {
-        CurrentMoveMode = MoveMode.Instant;
+        CanChangeMoveMode = false;
+        MoveModeChanged = null;
+        LoadMoveMode();
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void LoadMoveModeBeforeScene()
+    {
+        LoadMoveMode();
+    }
+
+    static void LoadMoveMode()
+    {
+        int saved = PlayerPrefs.GetInt(MoveModeKey, (int)MoveMode.Instant);
+        CurrentMoveMode = saved == (int)MoveMode.Steer ? MoveMode.Steer : MoveMode.Instant;
+    }
+
+    static void SaveMoveMode()
+    {
+        PlayerPrefs.SetInt(MoveModeKey, (int)CurrentMoveMode);
+        PlayerPrefs.Save();
     }
 
     public float moveSpeed = 5f;
@@ -246,6 +294,8 @@ public class CutCursor : MonoBehaviour
             return;
 
         lastSnip = snip;
+        if (cutting)
+            SoundManager.PlayScissors();
         if (cutting && WoolCutEffect.Instance != null)
             WoolCutEffect.Instance.Play(transform, moveDirection);
         if (cutting && WoolPopcorn.Instance != null)             // 추가

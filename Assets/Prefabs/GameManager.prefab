@@ -615,7 +615,6 @@ MonoBehaviour:
   underCutWeight: 1
   restartKey: 32
   switchKey: 3
-  switchOnlyDuringCountdown: 1
   resultHoldSeconds: 0.6
   cameraOffsetX: 4.5
   cameraMoveSeconds: 0.7

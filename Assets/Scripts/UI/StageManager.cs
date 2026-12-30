@@ -20,10 +20,8 @@ public class StageManager : MonoBehaviour
     public Key restartKey = Key.R;
 
     [Header("이동 방식 전환")]
-    [Tooltip("두 커서의 이동 방식을 바꾸는 키")]
+    [Tooltip("두 커서의 이동 방식을 바꾸는 키. 카운트다운 중에만 바꿉니다.")]
     public Key switchKey = Key.Tab;
-    [Tooltip("켜면 카운트다운 중에만 바꿀 수 있고, 끄면 플레이 중에도 바꿀 수 있습니다.")]
-    public bool switchOnlyDuringCountdown = true;
 
     [Header("결과 연출")]
     [Tooltip("자른 뒤 카메라가 움직이기 전까지 멈춰 있는 시간(초). 잘린 털이 사라지는 시간과 맞춥니다.")]
@@ -68,14 +66,20 @@ public class StageManager : MonoBehaviour
     {
         // 튜토리얼 씬은 TutorialManager가 흐름을 맡습니다.
         if (SceneManager.GetActiveScene().name == "Tutorial")
+        {
             enabled = false;
+            return;
+        }
+
+        CutCursor.SetCanChangeMoveMode(false);
+        MoveModeHud.Ensure();
     }
 
     // 전환 키는 여기서만 읽습니다. 커서마다 읽으면 한 번 눌러도 두 번 바뀝니다.
     void Update()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null)
+        if (keyboard == null || SettingPanel.IsOpen)
             return;
 
         // 재시작 키는 카운트다운, 플레이, 결과 화면 어디서나 쓸 수 있습니다.
@@ -87,24 +91,22 @@ public class StageManager : MonoBehaviour
         if (phase == Phase.Result && sketchView != null
             && sketchKey != Key.None && keyboard[sketchKey].wasPressedThisFrame)
             sketchView.Toggle();
-        bool canSwitch = phase == Phase.Countdown
-            || (phase == Phase.Playing && !switchOnlyDuringCountdown);
-        if (!canSwitch || switchKey == Key.None)
+        // 이동 방식은 카운트다운 중에만 바꿉니다. 플레이가 시작되면 Tab을 무시합니다.
+        if (phase != Phase.Countdown || switchKey == Key.None)
             return;
 
         if (keyboard[switchKey].wasPressedThisFrame)
             CutCursor.ToggleMoveMode();
     }
 
-    // 카운트다운 숫자 아래에 지금 이동 방식을 작게 보여줍니다. (이 글꼴에는 한글이 없어 영어로 씁니다)
     string GetCountdownText(float remaining)
     {
-        string mode = CutCursor.CurrentMoveMode == CutCursor.MoveMode.Steer ? "STEER" : "INSTANT";
-        return Mathf.CeilToInt(remaining) + "\n<size=30%><nobr>[" + switchKey + "] " + mode + "</nobr></size>";
+        return Mathf.CeilToInt(remaining).ToString();
     }
 
     IEnumerator Start()
     {
+        MoveModeHud.Ensure();
         if (sketchButton != null) sketchButton.SetActive(false);
         if (resultPanel == null)
             resultPanel = FindFirstObjectByType<ResultPanel>(FindObjectsInactive.Include);
@@ -118,21 +120,33 @@ public class StageManager : MonoBehaviour
         SetCursors(false);
         blinkUI.Show(previewSeconds);
         countdownText.gameObject.SetActive(true);
+        CutCursor.SetCanChangeMoveMode(true);
+        MoveModeHud.ShowSelector();
 
         // 2) 대기: 남은 초를 표시합니다.
         float remaining = previewSeconds;
+        int lastCountdown = -1;
         while (remaining > 0f)
         {
-            countdownText.text = GetCountdownText(remaining);
+            int shown = Mathf.CeilToInt(remaining);
+            countdownText.text = shown.ToString();
+            if (shown != lastCountdown)
+            {
+                lastCountdown = shown;
+                SoundManager.PlayCountdown(shown);
+            }
             yield return null; // 다음 프레임까지 기다리기
             remaining -= Time.deltaTime;
         }
 
         // 3) 플레이: 결과가 나올 때까지 매 프레임 확인합니다.
         phase = Phase.Playing;
+        CutCursor.SetCanChangeMoveMode(false);
         SetCursors(true);
         blinkUI.Hide();
         countdownText.text = "START!";
+        SoundManager.PlayCountdownStart();
+        MoveModeHud.ShowBadge();
 
         float playTime = 0f;
         bool success;
@@ -146,6 +160,8 @@ public class StageManager : MonoBehaviour
 
         // 4) 결과: 커서를 멈추고 성공/실패를 표시합니다.
         phase = Phase.Result;
+        CutCursor.SetCanChangeMoveMode(false);
+        MoveModeHud.Hide();
         SaveResult(success);
         if (sketchView != null) sketchView.SetVisible(false);
         if (sketchButton != null) sketchButton.SetActive(true);
@@ -208,6 +224,7 @@ public class StageManager : MonoBehaviour
     // 지금 스테이지를 처음부터 다시 시작합니다.
     void RestartStage()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

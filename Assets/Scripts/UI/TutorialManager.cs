@@ -44,7 +44,7 @@ public class TutorialManager : MonoBehaviour
         "Tab을 누르면 바로 꺾는 방식이랑, 천천히 휘는 방식을 바꿀 수 있어.",
         "R을 누르면 양털과 가위가 다시 맞춰져. 다 자르고 나면 5초 뒤에 다시 맞춰질 거야.",
         "스페이스바를 짧게 누르면 다음 말로 넘어가고, 약 3초 동안 누르면 설명을 건너뛰고 바로 연습할 수 있어.",
-        "이제 마음껏 연습해 봐. 나가고 싶으면 Esc나 나가기 버튼을 누르면 돼."
+        "이제 마음껏 연습해 봐. 설정은 Esc, 나가기는 나가기 버튼이야."
     };
 
     // 연습 중에 씬을 다시 불러도 대사를 건너뛰고 바로 연습으로 돌아갑니다.
@@ -72,8 +72,6 @@ public class TutorialManager : MonoBehaviour
 
     GameObject dialogueRoot;
     TextMeshProUGUI lineText;
-    TextMeshProUGUI hintText;
-    Image skipFill;
     GameObject waitHint;
     TextMeshProUGUI waitHintText;
     Button exitButton;
@@ -103,6 +101,9 @@ public class TutorialManager : MonoBehaviour
         SetCursors(false);
         HideSketch();
         HideSimilarity();
+        CutCursor.SetCanChangeMoveMode(false);
+        MoveModeHud.Ensure();
+        MoveModeHud.Hide();
         if (countdownText != null)
             countdownText.gameObject.SetActive(false);
         if (blinkUI != null)
@@ -125,10 +126,12 @@ public class TutorialManager : MonoBehaviour
     void Update()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null)
+        if (keyboard == null || SettingPanel.IsOpen)
             return;
 
-        if (exitKey != Key.None && keyboard[exitKey].wasPressedThisFrame)
+        // ESC는 설정 판넬이 없을 때만 튜토리얼을 나갑니다.
+        if (exitKey != Key.None && keyboard[exitKey].wasPressedThisFrame
+            && SettingPanel.Instance == null && !SettingPanel.EscapeAlreadyHandled())
         {
             ExitTutorial();
             return;
@@ -146,6 +149,7 @@ public class TutorialManager : MonoBehaviour
             return;
         }
 
+        // 이동 방식은 출발 대기 중에만 바꿉니다. 연습이 시작되면 Tab을 무시합니다.
         if (phase == Phase.Waiting)
         {
             if (switchKey != Key.None && keyboard[switchKey].wasPressedThisFrame)
@@ -174,7 +178,6 @@ public class TutorialManager : MonoBehaviour
         if (keyboard[startKey].isPressed)
         {
             holdTime += Time.deltaTime;
-            SetSkipFill(holdTime / Mathf.Max(0.01f, skipHoldSeconds));
             if (!skipTriggered && holdTime >= skipHoldSeconds)
             {
                 skipTriggered = true;
@@ -185,7 +188,6 @@ public class TutorialManager : MonoBehaviour
         }
 
         holding = false;
-        SetSkipFill(0f);
         if (!skipTriggered && holdTime <= tapSeconds)
             AdvanceLine();
     }
@@ -208,29 +210,29 @@ public class TutorialManager : MonoBehaviour
         SetCursors(false);
         if (blinkUI != null)
             blinkUI.Hide();
-        if (dialogueRoot != null)
-            dialogueRoot.SetActive(true);
+        SetDialogueVisible(true);
         if (waitHint != null)
             waitHint.SetActive(false);
+        CutCursor.SetCanChangeMoveMode(false);
+        MoveModeHud.Hide();
         if (lineText != null)
             lineText.text = lines[index];
-        if (hintText != null)
-            hintText.text = "스페이스: 다음    스페이스를 길게: 건너뛰기";
-        SetSkipFill(0f);
     }
 
     void BeginPractice()
     {
         resumePractice = true;
-        if (dialogueRoot != null)
-            dialogueRoot.SetActive(false);
+        SetDialogueVisible(false);
         EnterWaiting();
     }
 
     void EnterWaiting()
     {
         phase = Phase.Waiting;
+        SetDialogueVisible(false);
         SetCursors(false);
+        CutCursor.SetCanChangeMoveMode(true);
+        MoveModeHud.ShowSelector();
         if (blinkUI != null)
             blinkUI.Show(3f);
         if (waitHint != null)
@@ -241,6 +243,9 @@ public class TutorialManager : MonoBehaviour
     void StartRun()
     {
         phase = Phase.Playing;
+        SetDialogueVisible(false);
+        CutCursor.SetCanChangeMoveMode(false);
+        MoveModeHud.ShowBadge();
         if (blinkUI != null)
             blinkUI.Hide();
         if (waitHint != null)
@@ -258,6 +263,9 @@ public class TutorialManager : MonoBehaviour
             yield break;
 
         phase = Phase.Resetting;
+        SetDialogueVisible(false);
+        CutCursor.SetCanChangeMoveMode(false);
+        MoveModeHud.Hide();
         SetCursors(false);
         if (waitHint != null)
         {
@@ -293,12 +301,14 @@ public class TutorialManager : MonoBehaviour
     void RestartPractice()
     {
         resumePractice = true;
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     void ExitTutorial()
     {
         resumePractice = false;
+        Time.timeScale = 1f;
         SceneManager.LoadScene(exitSceneName);
     }
 
@@ -307,8 +317,7 @@ public class TutorialManager : MonoBehaviour
         if (waitHintText == null)
             return;
 
-        string mode = CutCursor.CurrentMoveMode == CutCursor.MoveMode.Steer ? "STEER" : "INSTANT";
-        waitHintText.text = "스페이스바로 출발\n<size=60%>[Tab] " + mode + "    [R] 다시 맞추기</size>";
+        waitHintText.text = "스페이스바로 출발\n<size=60%>[R] 다시 맞추기</size>";
     }
 
     void SetCursors(bool canMove)
@@ -375,23 +384,83 @@ public class TutorialManager : MonoBehaviour
         waitHintText = CreateText(waitHint.transform, "WaitHintText", 36f, TextAlignmentOptions.Center);
         waitHint.SetActive(false);
 
-        dialogueRoot = CreatePanel(ui.transform, "Dialogue", new Vector2(0.5f, 0.16f), new Vector2(1100f, 260f));
-        lineText = CreateText(dialogueRoot.transform, "Line", 34f, TextAlignmentOptions.Center);
-        RectTransform lineRect = lineText.rectTransform;
-        lineRect.anchorMin = new Vector2(0.06f, 0.32f);
-        lineRect.anchorMax = new Vector2(0.94f, 0.92f);
-        lineRect.offsetMin = Vector2.zero;
-        lineRect.offsetMax = Vector2.zero;
+        BindDialogue(ui.transform);
+    }
 
-        hintText = CreateText(dialogueRoot.transform, "Hint", 22f, TextAlignmentOptions.Center);
-        RectTransform hintRect = hintText.rectTransform;
-        hintRect.anchorMin = new Vector2(0.06f, 0.16f);
-        hintRect.anchorMax = new Vector2(0.94f, 0.32f);
-        hintRect.offsetMin = Vector2.zero;
-        hintRect.offsetMax = Vector2.zero;
-        hintText.color = new Color(0.25f, 0.2f, 0.16f, 0.85f);
+    void BindDialogue(Transform parent)
+    {
+        dialogueRoot = FindSceneDialogue();
+        if (dialogueRoot == null)
+        {
+            GameObject prefab = LoadDialoguePrefab();
+            if (prefab == null)
+            {
+                Debug.LogWarning("Dialogue 프리팹을 찾지 못해 튜토리얼 대사를 띄우지 않습니다.");
+                return;
+            }
 
-        skipFill = CreateSkipBar(dialogueRoot.transform);
+            dialogueRoot = Instantiate(prefab, parent, false);
+        }
+
+        dialogueRoot.name = "Dialogue";
+        if (dialogueRoot.transform.parent != parent)
+            dialogueRoot.transform.SetParent(parent, false);
+
+        lineText = FindSentence(dialogueRoot.transform);
+        if (lineText == null)
+            Debug.LogWarning("Dialogue 프리팹에서 Sentence 텍스트를 찾지 못했습니다.");
+    }
+
+    static GameObject FindSceneDialogue()
+    {
+        Transform[] transforms = FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (Transform item in transforms)
+        {
+            if (item != null && (item.name == "Dialogue" || item.name == "Dialogue(Clone)"))
+                return item.gameObject;
+        }
+
+        return null;
+    }
+
+    void SetDialogueVisible(bool visible)
+    {
+        if (dialogueRoot != null)
+            dialogueRoot.SetActive(visible);
+
+        Transform[] transforms = FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (Transform item in transforms)
+        {
+            if (item == null)
+                continue;
+            if (item.name != "Dialogue" && item.name != "Dialogue(Clone)")
+                continue;
+
+            bool showThis = visible && (dialogueRoot == null || item.gameObject == dialogueRoot);
+            item.gameObject.SetActive(showThis);
+        }
+    }
+
+    static GameObject LoadDialoguePrefab()
+    {
+#if UNITY_EDITOR
+        GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Dialogue.prefab");
+        if (prefab != null)
+            return prefab;
+#endif
+        return Resources.Load<GameObject>("Dialogue");
+    }
+
+    static TextMeshProUGUI FindSentence(Transform root)
+    {
+        if (root == null)
+            return null;
+
+        Transform sentence = root.Find("Sentence");
+        if (sentence != null)
+            return sentence.GetComponent<TextMeshProUGUI>();
+
+        return root.GetComponentInChildren<TextMeshProUGUI>(true);
     }
 
     GameObject CreatePanel(Transform parent, string name, Vector2 anchor, Vector2 size)
@@ -450,35 +519,6 @@ public class TutorialManager : MonoBehaviour
         TextMeshProUGUI text = CreateText(buttonObject.transform, "Label", 30f, TextAlignmentOptions.Center);
         text.text = label;
         return button;
-    }
-
-    Image CreateSkipBar(Transform parent)
-    {
-        var track = new GameObject("SkipTrack", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        track.transform.SetParent(parent, false);
-        RectTransform trackRect = track.GetComponent<RectTransform>();
-        trackRect.anchorMin = new Vector2(0.2f, 0.06f);
-        trackRect.anchorMax = new Vector2(0.8f, 0.13f);
-        trackRect.offsetMin = Vector2.zero;
-        trackRect.offsetMax = Vector2.zero;
-        Image trackImage = track.GetComponent<Image>();
-        trackImage.color = new Color(0.35f, 0.28f, 0.2f, 0.25f);
-
-        var fill = new GameObject("SkipFill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        fill.transform.SetParent(track.transform, false);
-        Stretch(fill.GetComponent<RectTransform>());
-        Image fillImage = fill.GetComponent<Image>();
-        fillImage.color = new Color(0.86f, 0.55f, 0.22f, 0.95f);
-        fillImage.type = Image.Type.Filled;
-        fillImage.fillMethod = Image.FillMethod.Horizontal;
-        fillImage.fillAmount = 0f;
-        return fillImage;
-    }
-
-    void SetSkipFill(float amount)
-    {
-        if (skipFill != null)
-            skipFill.fillAmount = Mathf.Clamp01(amount);
     }
 
     static void Stretch(RectTransform rect)

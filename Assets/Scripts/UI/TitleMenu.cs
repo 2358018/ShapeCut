@@ -27,7 +27,8 @@ public class TitleMenu : MonoBehaviour
         if (settingButton != null) settingButton.onClick.AddListener(OpenSetting);
         if (quitButton != null) quitButton.onClick.AddListener(QuitGame);
 
-        if (settingPanel != null) settingPanel.SetActive(false);
+        ResolveSettingPanel();
+        if (settingPanel != null) settingPanel.SetActive(true);
     }
 
     void StartGame()
@@ -43,18 +44,70 @@ public class TitleMenu : MonoBehaviour
 
     void OpenSetting()
     {
-        if (settingPanel == null)
+        SettingPanel panel = ResolveSettingPanel();
+        if (panel == null)
         {
             Debug.Log("설정 판넬이 아직 연결되지 않았습니다.");
             return;
         }
-        settingPanel.SetActive(true);
+        panel.Open();
     }
 
     // 설정 판넬의 닫기 버튼 OnClick에 연결해서 씁니다.
     public void CloseSetting()
     {
-        if (settingPanel != null) settingPanel.SetActive(false);
+        SettingPanel panel = ResolveSettingPanel();
+        if (panel != null) panel.Close();
+    }
+
+    public void SetButtonsLocked(bool locked)
+    {
+        SetButtonLocked(startButton, locked);
+        SetButtonLocked(tutorialButton, locked);
+        SetButtonLocked(settingButton, locked);
+        SetButtonLocked(quitButton, locked);
+    }
+
+    SettingPanel ResolveSettingPanel()
+    {
+        if (settingPanel != null)
+        {
+            SettingPanel assigned = settingPanel.GetComponent<SettingPanel>();
+            if (assigned == null)
+                assigned = settingPanel.AddComponent<SettingPanel>();
+            return assigned;
+        }
+
+        SettingPanel found = FindFirstObjectByType<SettingPanel>(FindObjectsInactive.Include);
+        if (found != null)
+        {
+            settingPanel = found.gameObject;
+            return found;
+        }
+
+        GameObject named = GameObject.Find("SettingPanel");
+        if (named != null)
+        {
+            settingPanel = named;
+            SettingPanel panel = named.GetComponent<SettingPanel>();
+            if (panel == null)
+                panel = named.AddComponent<SettingPanel>();
+            return panel;
+        }
+
+        return null;
+    }
+
+    static void SetButtonLocked(Button button, bool locked)
+    {
+        if (button == null)
+            return;
+
+        ButtonHover hover = button.GetComponent<ButtonHover>();
+        if (hover != null)
+            hover.SetLocked(locked);
+        else
+            button.interactable = !locked;
     }
 
     // Application.Quit은 에디터에서 동작하지 않으므로, 에디터에서는 플레이 모드를 끝냅니다.

@@ -1,6 +1,7 @@
 using UnityEngine;
 
 // 양들의 순서입니다. 레벨 선택 화면과 '다음 레벨'이 이 순서를 따릅니다.
+// 다음 레벨은 같은 번호의 레벨을 양 순서대로 돈 뒤, 다음 번호로 넘어갑니다.
 [CreateAssetMenu(menuName = "ShapeCut/Level Database")]
 public class LevelDatabase : ScriptableObject
 {

@@ -23,20 +23,35 @@ public static class GameSession
         LevelIndex = levelIndex;
     }
 
-    // 다음 레벨로 넘어갑니다. 양의 마지막 레벨이면 다음 양의 첫 레벨로 가고,
+    // 다음 레벨로 넘어갑니다. 같은 레벨 번호의 다음 양으로 가고,
+    // 마지막 양이면 첫 양의 다음 레벨 번호로 갑니다.
+    // 예: 1-1 → 2-1 → … → 9-1 → 1-2 → …
     // 남은 레벨이 없으면 그대로 두고 false를 돌려줍니다.
     public static bool MoveNext(LevelDatabase database)
     {
-        if (database.GetLevel(SheepIndex, LevelIndex + 1) != null)
+        if (database == null || database.sheep == null || database.sheep.Length == 0)
+            return false;
+
+        int sheepCount = database.sheep.Length;
+        int maxLevelCount = 0;
+        for (int i = 0; i < sheepCount; i++)
         {
-            Select(SheepIndex, LevelIndex + 1);
-            return true;
+            SheepData sheep = database.sheep[i];
+            if (sheep != null && sheep.levels != null && sheep.levels.Length > maxLevelCount)
+                maxLevelCount = sheep.levels.Length;
         }
 
-        if (database.GetLevel(SheepIndex + 1, 0) != null)
+        for (int levelIndex = LevelIndex; levelIndex < maxLevelCount; levelIndex++)
         {
-            Select(SheepIndex + 1, 0);
-            return true;
+            int firstSheep = levelIndex == LevelIndex ? SheepIndex + 1 : 0;
+            for (int sheepIndex = firstSheep; sheepIndex < sheepCount; sheepIndex++)
+            {
+                if (database.GetLevel(sheepIndex, levelIndex) != null)
+                {
+                    Select(sheepIndex, levelIndex);
+                    return true;
+                }
+            }
         }
 
         return false;

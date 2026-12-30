@@ -20,6 +20,10 @@ public class LevelPopup : MonoBehaviour
     SheepButton[] sheepButtons;
     SheepButton openedBy;   // 닫을 때 다시 선택할 양
     SheepPageManager pageManager;
+    bool behindSettings;
+    bool[] buttonWasInteractable;
+
+    public bool IsOpen { get { return window != null && window.activeSelf; } }
 
     void Awake()
     {
@@ -37,8 +41,45 @@ public class LevelPopup : MonoBehaviour
     void Update()
     {
         Keyboard keyboard = Keyboard.current;
+        if (SettingPanel.IsOpen || SettingPanel.EscapeAlreadyHandled() || behindSettings)
+            return;
         if (window.activeSelf && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             Close();
+    }
+
+    public void SetBehindSettings(bool hidden)
+    {
+        behindSettings = hidden;
+        if (!IsOpen || levelButtons == null)
+            return;
+
+        if (hidden)
+        {
+            buttonWasInteractable = new bool[levelButtons.Length];
+            for (int i = 0; i < levelButtons.Length; i++)
+            {
+                Button button = levelButtons[i] != null ? levelButtons[i].GetComponent<Button>() : null;
+                if (button == null)
+                    continue;
+                buttonWasInteractable[i] = button.interactable;
+                button.interactable = false;
+            }
+            if (closeButton != null)
+                closeButton.interactable = false;
+            return;
+        }
+
+        for (int i = 0; i < levelButtons.Length; i++)
+        {
+            Button button = levelButtons[i] != null ? levelButtons[i].GetComponent<Button>() : null;
+            if (button == null)
+                continue;
+            button.interactable = buttonWasInteractable != null && i < buttonWasInteractable.Length
+                ? buttonWasInteractable[i]
+                : button.interactable;
+        }
+        if (closeButton != null)
+            closeButton.interactable = true;
     }
 
     public void Open(SheepButton sheepButton)

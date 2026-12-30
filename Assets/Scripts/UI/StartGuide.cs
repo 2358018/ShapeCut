@@ -41,16 +41,24 @@ public class StartGuide : MonoBehaviour
     [Tooltip("쓰지 않는 반대쪽 키의 불투명도. 0이면 완전히 숨깁니다.")]
     public float unusedKeyAlpha = 0.25f;
 
+    CutCursor.MoveMode shownMode;
+
     // LevelLoader가 Awake에서 가위를 옮긴 뒤이므로 여기서 방향을 읽어도 됩니다.
     void Start()
     {
-        foreach (CursorGuide guide in guides)
-            HighlightKeys(guide);
+        shownMode = CutCursor.CurrentMoveMode;
+        RefreshKeys();
     }
 
     // 화면 크기가 바뀌어도 맞도록, 안내가 보이는 동안 계속 맞춥니다.
     void LateUpdate()
     {
+        if (shownMode != CutCursor.CurrentMoveMode)
+        {
+            shownMode = CutCursor.CurrentMoveMode;
+            RefreshKeys();
+        }
+
         foreach (CursorGuide guide in guides)
         {
             if (guide.cursor == null)
@@ -60,6 +68,12 @@ public class StartGuide : MonoBehaviour
             if (guide.keys != null && guide.keys.gameObject.activeInHierarchy)
                 PlaceKeys(guide);
         }
+    }
+
+    void RefreshKeys()
+    {
+        foreach (CursorGuide guide in guides)
+            HighlightKeys(guide);
     }
 
     // WASD 가위는 축의 왼쪽(가로면 위쪽), 방향키 가위는 그 반대쪽입니다.
